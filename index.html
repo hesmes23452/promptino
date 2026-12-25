@@ -409,6 +409,8 @@
   .nav-in{flex-wrap:wrap;padding-block:6px}
   #navAuth{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
   .success-box .btn{margin:4px}
+  .logout-confirm{background:var(--amber-soft);color:var(--ink);border-radius:12px;padding:14px;margin-top:14px;font-size:.92rem;text-align:center}
+  .logout-confirm p{margin:0 0 10px}
   @media (max-width:420px){
     .wrap{padding:0 14px}
     .pro-wrap{padding:28px 14px 56px}
@@ -875,6 +877,10 @@
         <div class="a">مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید یا صدور کد. یعنی اگر کد را چند روز بعد از خرید وارد کنی، چیزی از اشتراکت کم نمی‌شود و کل مدت پلنت (ماهانه یا سالانه) از همان روز فعال‌سازی حساب می‌شود. فقط یادت باشد کد فعال‌سازی تا ۳۰ روز بعد از خرید قابل استفاده است؛ اگر تا آن موقع واردش نکنی، منقضی می‌شود.</div></details>
       <details><summary>کد فعال‌سازی را گم کردم یا دستگاهم عوض شد؛ چه کار کنم؟</summary>
         <div class="a">وضعیت اشتراکت همیشه داخل بات با دستور <span class="mono" dir="ltr">/status</span> قابل دیدن است. روی دستگاه جدید، در بات دستور <span class="mono" dir="ltr">/newcode</span> را بزن و کد تازه را در سایت وارد کن؛ اشتراکت فعال می‌شود و پروفایل برند، علاقه‌مندی‌ها و پرامپت‌های اخیرت هم خودکار برمی‌گردد.</div></details>
+      <details><summary>اشتراک روی چند دستگاه فعال می‌شود؟</summary>
+        <div class="a">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ مثلاً گوشی و لپ‌تاپ خودت. اگر بخواهی روی دستگاه سوم فعالش کنی، اول از یکی از دستگاه‌های قبلی با دکمه «خروج از اشتراک در این دستگاه» خارج شو، یا داخل بات تلگرام دستور <span class="mono" dir="ltr">/devices</span> را بزن و دستگاهی را که دیگر لازم نداری حذف کن. تا وقتی جا آزاد نشود، کد فعال‌سازی مصرف نمی‌شود و بعد از آزاد شدن جا می‌توانی همان کد را دوباره وارد کنی.</div></details>
+      <details><summary>پشتیبانی چطور است؟ مشکلی پیش آمد چه کار کنم؟</summary>
+        <div class="a">داخل بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) دکمه «پشتیبانی» را بزن و پیامت را بنویس؛ پیام مستقیم برای مدیر می‌رود و جوابش داخل همان بات برایت می‌آید. برای وضعیت اشتراک و دستگاه‌های فعال هم دستورهای <span class="mono" dir="ltr">/status</span> و <span class="mono" dir="ltr">/devices</span> را داری.</div></details>
       <details><summary>چرا در سایت جای تبلیغ هست؟</summary>
         <div class="a">نسخه رایگان با تبلیغ پشتیبانی می‌شود تا برای همه رایگان بماند. با اشتراک حرفه‌ای همه تبلیغ‌ها به‌طور کامل حذف می‌شوند.</div></details>
     </div>
@@ -911,7 +917,7 @@
       <aside class="pro-side">
         <span class="pro-badge">اشتراک حرفه‌ای</span>
         <h2 style="margin-top:12px">پرامپتینو حرفه‌ای</h2>
-        <p>خرید اشتراک از بات تلگرام انجام می‌شود؛ بدون درگاه پرداخت و بدون ساخت حساب در سایت. نسخه رایگان هم بدون هیچ حسابی همیشه باز است. مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است.</p>
+        <p>خرید اشتراک از بات تلگرام انجام می‌شود؛ بدون درگاه پرداخت و بدون ساخت حساب در سایت. نسخه رایگان هم بدون هیچ حسابی همیشه باز است. مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است. هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ برای دستگاه سوم باید از یکی از دستگاه‌های قبلی خارج شوی.</p>
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (سهمیه روزانه)</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه + کتابخانه طلایی پرامپت‌ها</li>
@@ -975,7 +981,7 @@
               <p class="field-err" id="errCode"></p>
             </div>
             <button class="btn btn-primary" type="submit" id="redeemBtn" style="width:100%">فعال‌سازی اشتراک حرفه‌ای</button>
-            <p class="auth-note">کد یک‌بارمصرف است و اشتراک را روی همین دستگاه فعال می‌کند. هنوز اشتراک نداری؟ <a href="#buy">از بات تلگرام بخر</a></p>
+            <p class="auth-note">کد یک‌بارمصرف است و اشتراک را روی همین دستگاه فعال می‌کند؛ هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود. هنوز اشتراک نداری؟ <a href="#buy">از بات تلگرام بخر</a></p>
           </form>
         </div>
 
@@ -988,6 +994,13 @@
             <a class="btn btn-primary" href="#pro-tools">رفتن به ابزارهای حرفه‌ای</a>
             <a class="btn btn-ghost" href="#builder">ساخت پرامپت</a>
             <p class="auth-note">برای تمدید یا دیدن وضعیت اشتراک، داخل بات دستور <span class="mono" dir="ltr">/status</span> را بزن. <a href="#buy">تمدید اشتراک</a></p>
+            <p class="auth-note">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ دستگاه‌های فعالت را با دستور <span class="mono" dir="ltr">/devices</span> در بات می‌بینی. برای پشتیبانی هم در بات دکمه «پشتیبانی» را بزن؛ پیامت مستقیم برای مدیر می‌رود.</p>
+            <button class="btn btn-ghost btn-sm" type="button" id="logoutDeviceBtn" style="margin-top:14px">خروج از اشتراک در این دستگاه</button>
+            <div class="logout-confirm" id="logoutConfirm" hidden>
+              <p>اتصال به سرور اشتراک برقرار نشد؛ خروج فقط روی همین دستگاه انجام شود؟ ممکن است جای این دستگاه روی سرور آزاد نشود و برای آزاد کردنش لازم باشد در بات دستور <span class="mono" dir="ltr">/devices</span> را بزنی.</p>
+              <button class="btn btn-primary btn-sm" type="button" id="logoutConfirmYes">بله، خارج شو</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="logoutConfirmNo">لغو</button>
+            </div>
           </div>
         </div>
 
@@ -2085,6 +2098,23 @@ function normalizeCode(raw){
     .replace(/[\s_]+/g, "-").replace(/-+/g, "-")
     .trim().toUpperCase();
 }
+/* برچسب خوانای این دستگاه برای سرور اشتراک (محدودیت ۲ دستگاه) */
+function deviceLabel(){
+  var ua = navigator.userAgent || "";
+  var browser = /Edg\//.test(ua) ? "Edge"
+    : /OPR\/|Opera/.test(ua) ? "Opera"
+    : /SamsungBrowser/.test(ua) ? "Samsung Internet"
+    : /Firefox\//.test(ua) ? "Firefox"
+    : /Chrome\/|CriOS/.test(ua) ? "Chrome"
+    : /Safari\//.test(ua) ? "Safari" : "مرورگر";
+  var os = /Android/.test(ua) ? "Android"
+    : /iPhone/.test(ua) ? "iPhone"
+    : /iPad/.test(ua) ? "iPad"
+    : /Windows/.test(ua) ? "Windows"
+    : /Mac OS X|Macintosh/.test(ua) ? "macOS"
+    : /Linux/.test(ua) ? "Linux" : (navigator.platform || "دستگاه");
+  return (browser + " روی " + os).slice(0, 80);
+}
 function redeemViaJsonp(code, done){
   var cbName = "__promptinoCb" + Math.random().toString(36).slice(2, 10);
   var script = document.createElement("script");
@@ -2102,12 +2132,14 @@ function redeemViaJsonp(code, done){
   script.onerror = function(){ finish(null, "network"); };
   var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
   script.src = PROMPTINO_API_URL + sep + "action=redeem&code=" + encodeURIComponent(code)
+             + "&device=" + encodeURIComponent(deviceLabel())
              + "&callback=" + cbName;
   document.head.appendChild(script);
 }
 var REDEEM_ERRORS = {
   invalid_code: "این کد معتبر نیست؛ حروف و عددهایش را دقیق مثل پیامی که بات فرستاده وارد کن.",
   already_used: "این کد قبلاً استفاده شده است. اگر اشتراکت روی دستگاه دیگری فعال بوده، از داخل بات پیام بده تا کد تازه بگیری.",
+  device_limit: "اشتراک روی دو دستگاه فعال است؛ از یکی از دستگاه‌ها خارج شوید یا در بات تلگرام دستور /devices را بزنید، بعد دوباره کد را وارد کنید. کدت مصرف نشده است.",
   expired: "مهلت استفاده از این کد تمام شده است (کد تا ۳۰ روز بعد از خرید قابل استفاده است)؛ از داخل بات پیام بده تا راهنمایی‌ات کنیم.",
   rate_limited: "تلاش‌های ناموفق زیاد شده؛ چند دقیقه صبر کن و دوباره تلاش کن.",
   server_error: "سرور اشتراک پاسخ درستی نداد؛ کمی بعد دوباره تلاش کن.",
@@ -2143,13 +2175,19 @@ $("codeForm").addEventListener("submit", function(e){
     btn.disabled = false;
     btn.textContent = "فعال‌سازی اشتراک حرفه‌ای";
     if(err || !data || !data.ok){
+      var errCode = err || (data && data.error);
+      if(errCode === "device_limit"){
+        /* کد مصرف نشده و این خطا جزو تلاش ناموفق حساب نمی‌شود */
+        setErr("errCode", REDEEM_ERRORS.device_limit);
+        return;
+      }
       redeemFails++;
       if(redeemFails >= 5){
         redeemLockedUntil = Date.now() + 60000;
         redeemFails = 0;
         setErr("errCode", "تلاش‌های ناموفق زیاد شد؛ فعال‌سازی برای ۶۰ ثانیه قفل شد.");
       } else {
-        setErr("errCode", REDEEM_ERRORS[err || (data && data.error)] || REDEEM_ERRORS.server_error);
+        setErr("errCode", REDEEM_ERRORS[errCode] || REDEEM_ERRORS.server_error);
       }
       return;
     }
@@ -2163,8 +2201,11 @@ $("codeForm").addEventListener("submit", function(e){
                   sessionToken: typeof data.sessionToken === "string" ? data.sessionToken : "" };
     saveSub();
     $("codeInput").value = "";
+    if(typeof data.devices === "number") deviceCount = data.devices;
+    if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
     activatePro(true);
     syncPull();
+    checkStatus();
     updateSuccessText();
     showPro("success");
     history.replaceState(null, "", "#activate");
@@ -2202,10 +2243,12 @@ function daysLeft(){
   if(!state.sub) return 0;
   return Math.max(0, Math.ceil((Date.parse(state.sub.expiresAt) - Date.now()) / 86400000));
 }
+var deviceCount = null, deviceLimit = 2;
 function updateSuccessText(){
   if(!state.sub) return;
   $("successSub").textContent = "پلن " + PLANS[state.sub.plan].label + " فعال است و تا "
     + faDate(state.sub.expiresAt) + " (" + FA_NUM(daysLeft()) + " روز دیگر) اعتبار دارد. "
+    + (deviceCount !== null ? "دستگاه‌های فعال: " + FA_NUM(deviceCount) + " از " + FA_NUM(deviceLimit) + ". " : "")
     + "همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.";
 }
 function activatePro(announce){
@@ -2213,22 +2256,85 @@ function activatePro(announce){
   applyProUI();
   if(announce) toast("اشتراک حرفه‌ای فعال شد؛ تبلیغ‌ها هم حذف شدند");
 }
-function logout(){
+/* خروج محلی: فقط وضعیت حرفه‌ای و نشست پاک می‌شود؛ پیش‌نویس و تاریخچه محلی سر جایش می‌ماند */
+function finishLogout(msg, goHome){
   clearTimeout(syncTimer); clearTimeout(syncRetryTimer);
   syncDirty = false; syncReady = false;
   setSyncStatus("", "");
   state.pro = false;
   state.sub = null;
+  deviceCount = null;
   clearSub();
   state.brand = null;
   $("brandActive").classList.remove("show");
+  $("logoutConfirm").hidden = true;
   if(catById(state.cat).pro){ state.cat = "caption"; renderFields(); }
   if(PRO_TONES.indexOf(state.tone) !== -1) state.tone = TONES[0];
   if(PRO_COUNTS.indexOf(state.count) !== -1) state.count = COUNTS[1];
   applyProUI();
   regenerateSilent();
-  toast("اشتراک از این دستگاه خارج شد؛ نسخه رایگان همچنان بدون ثبت‌نام باز است");
-  showHome("#builder");
+  toast(msg || "اشتراک از این دستگاه خارج شد؛ نسخه رایگان همچنان بدون ثبت‌نام باز است");
+  if(goHome !== false) showHome("#builder");
+}
+/* خروج از اشتراک در این دستگاه: اول سرور جا را آزاد می‌کند، بعد وضعیت محلی پاک می‌شود */
+var logoutBusy = false;
+function requestLogout(){
+  if(logoutBusy) return;
+  if(!state.sub || !state.sub.sessionToken || !PROMPTINO_API_URL){ finishLogout(); return; }
+  logoutBusy = true;
+  var btn = $("logoutDeviceBtn");
+  btn.disabled = true;
+  btn.textContent = "در حال خروج…";
+  jsonpRequest("logout", {}, 20000, function(data, err){
+    logoutBusy = false;
+    btn.disabled = false;
+    btn.textContent = "خروج از اشتراک در این دستگاه";
+    if(err){
+      /* خطای شبکه: بدون تأیید کاربر چیزی پاک نمی‌شود */
+      showPro("success");
+      $("logoutConfirm").hidden = false;
+      toast("اتصال به سرور اشتراک برقرار نشد");
+      return;
+    }
+    finishLogout("از اشتراک در این دستگاه خارج شدی؛ جا برای دستگاه دیگر آزاد شد");
+  });
+}
+function logout(){ requestLogout(); }
+$("logoutDeviceBtn").addEventListener("click", requestLogout);
+$("logoutConfirmYes").addEventListener("click", function(){
+  finishLogout("اشتراک از این دستگاه خارج شد؛ اگر جا روی سرور آزاد نشد، در بات دستور /devices را بزن");
+});
+$("logoutConfirmNo").addEventListener("click", function(){
+  $("logoutConfirm").hidden = true;
+});
+/* بررسی نشست هنگام بارگذاری: تاریخ پایان و تعداد دستگاه‌ها از سرور به‌روز می‌شود؛
+   اگر نشست این دستگاه پایان یافته باشد اشتراک محلی غیرفعال می‌شود.
+   خطای شبکه (آفلاین) وضعیت محلی را دست‌نخورده نگه می‌دارد. */
+function checkStatus(){
+  if(!hasSession()) return;
+  jsonpRequest("status", {}, 20000, function(data, err){
+    if(err || !data || !state.sub) return;
+    if(!data.ok){
+      if(data.error === "unauthorized"){
+        var inPro = document.body.classList.contains("view-pro");
+        finishLogout("نشست این دستگاه پایان یافته یا اشتراک منقضی شده است؛ برای فعال‌سازی دوباره از بات کد تازه بگیر", false);
+        if(inPro) showPro("code");
+      }
+      return;
+    }
+    if(data.expiresAt && Date.parse(data.expiresAt) <= Date.now()){
+      var inPro2 = document.body.classList.contains("view-pro");
+      finishLogout("اشتراکت منقضی شده است؛ برای تمدید از بات تلگرام اقدام کن", false);
+      if(inPro2) showPro("buy");
+      return;
+    }
+    if(data.expiresAt) state.sub.expiresAt = data.expiresAt;
+    if(PLANS[data.plan]) state.sub.plan = data.plan;
+    saveSub();
+    if(typeof data.devices === "number") deviceCount = data.devices;
+    if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
+    applyProUI();
+  });
 }
 function applyProUI(){
   document.body.classList.toggle("is-pro", state.pro);
@@ -2631,6 +2737,7 @@ setPeriod(state.period);
 applyProUI();
 uiReady = true;
 syncPull();
+checkStatus();
 var initialPane = paneForHash(location.hash);
 if(initialPane) showPro(initialPane);
 </script>
