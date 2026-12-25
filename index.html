@@ -4,6 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#f7f7fc" />
+<script>
+/* حالت روشن/تاریک: انتخاب ذخیره‌شده کاربر قبل از رندر اعمال می‌شود تا صفحه چشمک نزند */
+try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")document.documentElement.setAttribute("data-theme",_t);}catch(e){}
+</script>
 <meta name="referrer" content="no-referrer" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M96 64h320a64 64 0 0 1 64 64v192a64 64 0 0 1-64 64H224l-96 80v-80H96a64 64 0 0 1-64-64V128a64 64 0 0 1 64-64z'/%3E%3Ctext x='216' y='330' font-family='Arial' font-size='230' font-weight='800' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3Cpath fill='%23fff' d='M356 108l14.5 42.5L413 165l-42.5 14.5L356 222l-14.5-42.5L299 165l42.5-14.5z'/%3E%3C/svg%3E" />
@@ -14,13 +19,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
+    color-scheme:light;
     --bg:#f7f7fc; --surface:#ffffff; --surface2:#eef0f8; --ink:#1a1428; --muted:#5e5a72;
     --line:#e2e0f0; --accent:#6d28d9; --accent-ink:#ffffff; --accent-soft:#efe9fd;
     --amber:#d98a1f; --amber-soft:#fbf0dd; --panel:#171233; --panel-ink:#efeafd; --panel-muted:#a79fd0;
     --danger:#c2402e; --radius:18px; --shadow:0 18px 40px -18px rgba(42,22,90,.28);
   }
+  /* حالت تاریک: یا انتخاب دستی کاربر، یا پیش‌فرض سیستم (مگر اینکه کاربر روشن را انتخاب کرده باشد) */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0e0c1a; --surface:#17142a; --surface2:#1f1b38; --ink:#f0eefb; --muted:#aaa6c4;
+    --line:#2b2750; --accent:#a78bfa; --accent-ink:#1d1140; --accent-soft:#2b1f57;
+    --amber:#eda93f; --amber-soft:#33270f; --panel:#120e2a; --panel-ink:#efeafd; --panel-muted:#9891c4;
+    --danger:#f0856f; --shadow:0 18px 40px -18px rgba(0,0,0,.6);
+  }
   @media (prefers-color-scheme: dark){
-    :root{
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
       --bg:#0e0c1a; --surface:#17142a; --surface2:#1f1b38; --ink:#f0eefb; --muted:#aaa6c4;
       --line:#2b2750; --accent:#a78bfa; --accent-ink:#1d1140; --accent-soft:#2b1f57;
       --amber:#eda93f; --amber-soft:#33270f; --panel:#120e2a; --panel-ink:#efeafd; --panel-muted:#9891c4;
@@ -30,7 +45,9 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.75;
-    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    transition:background-color .25s ease,color .25s ease}
+  @media (prefers-reduced-motion:reduce){body{transition:none}}
   button,input,select,textarea{font-family:inherit}
   button{cursor:pointer}
   a{color:var(--accent)}
@@ -45,6 +62,13 @@
   .nav-in .spacer{flex:1}
   .nav-link{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
   .nav-link:hover{color:var(--ink);background:var(--surface2)}
+  .theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--muted);padding:0}
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .theme-toggle svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .theme-toggle .ic-sun{display:none}
+  .theme-toggle.is-dark .ic-sun{display:block}
+  .theme-toggle.is-dark .ic-moon{display:none}
   .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:6px 4px;min-height:48px}
   .brand svg{width:38px;height:38px;flex:none}
   .brand .b-name{font-weight:900;font-size:1.18rem;line-height:1.2}
@@ -141,7 +165,8 @@
   .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
   .form-actions .btn-primary{flex:1;min-width:180px}
   .form-msg{display:none;margin-top:14px;background:#fbe9e5;color:var(--danger);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.93rem}
-  @media (prefers-color-scheme:dark){.form-msg{background:#3a1d16}}
+  :root[data-theme="dark"] .form-msg{background:#3a1d16}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form-msg{background:#3a1d16}}
   .form-msg.show{display:block}
 
   /* output */
@@ -540,6 +565,10 @@
     <a class="nav-link hide-m" href="#pro">اشتراک</a>
     <a class="nav-link hide-m" href="#faq">پرسش‌ها</a>
     <span class="spacer"></span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر به حالت تاریک" title="حالت روشن / تاریک">
+      <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+    </button>
     <span class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden><span class="dot"></span><span id="syncStatusText"></span></span>
     <span id="navAuth">
       <a class="btn btn-ghost btn-sm hide-m" href="#activate">فعال‌سازی با کد</a>
@@ -3343,6 +3372,32 @@ document.addEventListener("input", function(e){
   draftTimer = setTimeout(function(){ pendingDraft = currentDraft(); persistAndSync(); }, 800);
 });
 $("goal").addEventListener("change", persistAndSync);
+
+/* ---------- حالت روشن / تاریک ---------- */
+var themeMq = window.matchMedia("(prefers-color-scheme: dark)");
+function effectiveTheme(){
+  var manual = document.documentElement.getAttribute("data-theme");
+  if(manual === "light" || manual === "dark") return manual;
+  return themeMq.matches ? "dark" : "light";
+}
+function syncThemeToggle(){
+  var btn = document.getElementById("themeToggle");
+  if(!btn) return;
+  var dark = effectiveTheme() === "dark";
+  btn.classList.toggle("is-dark", dark);
+  btn.setAttribute("aria-label", dark ? "تغییر به حالت روشن" : "تغییر به حالت تاریک");
+  btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", dark ? "#0e0c1a" : "#f7f7fc");
+}
+document.getElementById("themeToggle").addEventListener("click", function(){
+  var next = effectiveTheme() === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  try { localStorage.setItem("promptino-theme", next); } catch(e){}
+  syncThemeToggle();
+});
+if(themeMq.addEventListener) themeMq.addEventListener("change", syncThemeToggle);
+syncThemeToggle();
 
 /* ---------- init ---------- */
 restoreSub();
