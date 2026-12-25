@@ -1,0 +1,2636 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="referrer" content="no-referrer" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M96 64h320a64 64 0 0 1 64 64v192a64 64 0 0 1-64 64H224l-96 80v-80H96a64 64 0 0 1-64-64V128a64 64 0 0 1 64-64z'/%3E%3Ctext x='216' y='330' font-family='Arial' font-size='230' font-weight='800' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3Cpath fill='%23fff' d='M356 108l14.5 42.5L413 165l-42.5 14.5L356 222l-14.5-42.5L299 165l42.5-14.5z'/%3E%3C/svg%3E" />
+<title>پرامپتینو | پرامپت‌ساز هوش مصنوعی</title>
+<meta name="description" content="پرامپتینو؛ ابزار فارسی ساخت پرامپت حرفه‌ای برای کپشن، ریلز، تبلیغ، مقاله، ایمیل و تصویرسازی. نسخه رایگان بدون ثبت‌نام؛ اشتراک حرفه‌ای با خرید از بات تلگرام و فعال‌سازی با کد." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f7f7fc; --surface:#ffffff; --surface2:#eef0f8; --ink:#1a1428; --muted:#5e5a72;
+    --line:#e2e0f0; --accent:#6d28d9; --accent-ink:#ffffff; --accent-soft:#efe9fd;
+    --amber:#d98a1f; --amber-soft:#fbf0dd; --panel:#171233; --panel-ink:#efeafd; --panel-muted:#a79fd0;
+    --danger:#c2402e; --radius:18px; --shadow:0 18px 40px -18px rgba(42,22,90,.28);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0e0c1a; --surface:#17142a; --surface2:#1f1b38; --ink:#f0eefb; --muted:#aaa6c4;
+      --line:#2b2750; --accent:#a78bfa; --accent-ink:#1d1140; --accent-soft:#2b1f57;
+      --amber:#eda93f; --amber-soft:#33270f; --panel:#120e2a; --panel-ink:#efeafd; --panel-muted:#9891c4;
+      --danger:#f0856f; --shadow:0 18px 40px -18px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Vazirmatn",system-ui,sans-serif;line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,select,textarea{font-family:inherit}
+  button{cursor:pointer}
+  a{color:var(--accent)}
+  .hero-in>*,.builder>*,.lib-grid>*,.plans>*,.cats>*{min-width:0}
+  h1,h2,.lead,.sec-head p{overflow-wrap:break-word}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  .mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;gap:6px;min-height:60px}
+  .nav-in .spacer{flex:1}
+  .nav-link{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+  .nav-link:hover{color:var(--ink);background:var(--surface2)}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:6px 4px;min-height:48px}
+  .brand svg{width:38px;height:38px;flex:none}
+  .brand .b-name{font-weight:900;font-size:1.18rem;line-height:1.2}
+  .brand .b-tag{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .btn-tg{background:linear-gradient(120deg,#7c3aed,#06b6d4);color:#fff;width:100%;font-size:1.05rem;padding:15px 20px}
+  .btn-tg:hover{filter:brightness(1.08)}
+  .btn-tg svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .flow{list-style:none;margin:20px 0 0;padding:0;counter-reset:flow}
+  .flow li{position:relative;padding:0 44px 14px 0;color:var(--muted);font-size:.95rem}
+  .flow li::before{counter-increment:flow;content:counter(flow);position:absolute;inset-inline-start:0;top:1px;
+    width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    font-weight:900;font-size:.88rem;display:flex;align-items:center;justify-content:center}
+  .flow li b{color:var(--ink)}
+  .bot-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+    color:var(--panel-ink);border-radius:999px;padding:8px 16px;font-weight:800;text-decoration:none;margin-top:20px;min-height:44px}
+  .bot-chip:hover{border-color:#2dd4bf}
+  .code-input{direction:ltr;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:1.12rem;letter-spacing:.06em;text-transform:uppercase}
+  .api-status{display:none;background:var(--amber-soft);color:var(--amber);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.92rem;margin-bottom:16px}
+  .api-status.show{display:block}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;
+    padding:11px 20px;font-weight:800;font-size:1rem;text-decoration:none;min-height:48px;transition:transform .12s ease,background .15s ease}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-sm{padding:8px 14px;min-height:44px;font-size:.92rem;border-radius:10px}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(var(--line) 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.55;pointer-events:none}
+  .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;padding-top:64px;padding-bottom:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);
+    font-weight:800;font-size:.85rem;padding:5px 14px;border-radius:999px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.3;font-weight:900;margin:18px 0 14px;letter-spacing:-.01em}
+  h1 .hl{color:var(--accent);white-space:nowrap}
+  .lead{font-size:1.12rem;color:var(--muted);margin:0 0 26px;max-width:34em}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:.92rem}
+  .hero-meta b{color:var(--ink);font-size:1.05rem}
+
+  .demo{background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .demo-head{display:flex;align-items:center;gap:8px;color:var(--panel-muted);font-size:.85rem;font-weight:700;margin-bottom:14px}
+  .demo-head .lights{display:flex;gap:6px}
+  .demo-head .lights i{width:10px;height:10px;border-radius:50%;background:#3a3468;display:block}
+  .demo-head .lights i:first-child{background:var(--amber)}
+  .demo-label{font-size:.8rem;font-weight:800;color:var(--amber);margin:0 0 6px}
+  .demo-weak{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;margin:0 0 16px;color:#d8d4f2}
+  .demo-strong{background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35);border-radius:12px;padding:12px 14px;margin:0;
+    white-space:pre-wrap;font-size:.95rem;min-height:150px}
+  .demo-strong .caret{display:inline-block;width:8px;height:1em;background:#2dd4bf;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  @media (prefers-reduced-motion:reduce){.demo-strong .caret{animation:none}html{scroll-behavior:auto}}
+
+  section{padding:64px 0;scroll-margin-top:64px}
+  .prompt-box{scroll-margin-top:150px}
+  .sec-head{max-width:44em;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(1.55rem,3vw,2.15rem);font-weight:900;margin:0 0 10px;line-height:1.4}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
+
+  /* builder */
+  .builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step-label{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.05rem;margin:0 0 16px}
+  .step-num{width:28px;height:28px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+    display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:8px}
+  .cat{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:right;background:var(--surface2);
+    border:2px solid transparent;border-radius:14px;padding:14px 14px 12px;color:var(--ink);min-height:88px;transition:border-color .15s,background .15s}
+  .cat svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .cat b{font-size:.98rem;line-height:1.45}
+  .cat span{font-size:.8rem;color:var(--muted);line-height:1.55}
+  .cat:hover{border-color:var(--line)}
+  .cat[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+  .cat[aria-pressed="true"] svg{stroke:var(--accent)}
+  .divider{height:1px;background:var(--line);margin:24px 0}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:.95rem;margin-bottom:7px}
+  .field label .req{color:var(--danger)}
+  .field label .opt{color:var(--muted);font-weight:500;font-size:.82rem}
+  .field input,.field textarea,.field select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;color:var(--ink);font-size:1rem;min-height:50px}
+  .field textarea{resize:vertical;min-height:76px;line-height:1.7}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .field .err{border-color:var(--danger)!important}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:var(--surface2);border:1.5px solid transparent;color:var(--ink);border-radius:999px;
+    padding:9px 16px;font-weight:700;font-size:.92rem;min-height:44px}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .form-actions .btn-primary{flex:1;min-width:180px}
+  .form-msg{display:none;margin-top:14px;background:#fbe9e5;color:var(--danger);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.93rem}
+  @media (prefers-color-scheme:dark){.form-msg{background:#3a1d16}}
+  .form-msg.show{display:block}
+
+  /* output */
+  .output{position:sticky;top:82px;background:var(--panel);color:var(--panel-ink);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+  .output .step-label{color:var(--panel-ink)}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{background:rgba(255,255,255,.07);border:1.5px solid transparent;color:#d8d4f2;border-radius:999px;
+    padding:9px 16px;font-weight:800;font-size:.92rem;min-height:44px}
+  .tab[aria-selected="true"]{background:#2dd4bf;color:#052e2b}
+  .prompt-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;
+    padding:18px;white-space:pre-wrap;line-height:1.95;font-size:1rem;min-height:300px;max-height:520px;overflow:auto}
+  .prompt-box.empty{color:var(--panel-muted);display:flex;align-items:center;justify-content:center;text-align:center}
+  .out-meta{display:flex;gap:16px;flex-wrap:wrap;color:var(--panel-muted);font-size:.85rem;margin:14px 0}
+  .quality{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+  .quality .bar{flex:1;height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .quality .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),#2dd4bf);border-radius:99px;transition:width .5s ease}
+  .quality b{font-size:.9rem;white-space:nowrap}
+  .out-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .btn-copy{background:#2dd4bf;color:#052e2b;flex:1;min-width:160px}
+  .btn-copy:hover{filter:brightness(1.08)}
+  .btn-panel{background:rgba(255,255,255,.08);color:var(--panel-ink);border:1px solid rgba(255,255,255,.16)}
+  .promptHistory{margin-top:20px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:none}
+  .promptHistory.show{display:block}
+  .promptHistory h3{margin:0 0 10px;font-size:.92rem;color:var(--panel-muted)}
+  .hist-item{display:flex;width:100%;align-items:center;gap:10px;background:none;border:none;color:var(--panel-ink);
+    text-align:right;padding:10px 8px;border-radius:10px;font-size:.92rem;min-height:44px}
+  .hist-item:hover{background:rgba(255,255,255,.07)}
+  .hist-item time{color:var(--panel-muted);font-size:.8rem;margin-inline-start:auto;white-space:nowrap}
+
+  /* library */
+  .lib-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 42px 12px 14px;color:var(--ink);font-size:1rem;min-height:52px}
+  .search input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;
+    stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round}
+  .lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .lib-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column}
+  .lib-card .tag{align-self:flex-start;background:var(--amber-soft);color:var(--amber);font-weight:800;font-size:.78rem;
+    padding:3px 11px;border-radius:999px;margin-bottom:11px}
+  .lib-card h3{margin:0 0 8px;font-size:1.05rem;font-weight:800}
+  .lib-card p{margin:0 0 16px;color:var(--muted);font-size:.92rem;flex:1;
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .lib-card .row{display:flex;gap:8px}
+  .lib-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:44px 0;font-size:1.02rem}
+
+  /* formula */
+  .formula{background:var(--surface);border-block:1px solid var(--line)}
+  .formula-steps{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+  .f-step{flex:1;min-width:170px;padding:6px 18px;border-inline-start:1px dashed var(--line)}
+  .f-step:first-child{border-inline-start:none;padding-inline-start:0}
+  .f-step .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500;font-size:.85rem}
+  .f-step h3{margin:4px 0 6px;font-size:1.08rem;font-weight:900}
+  .f-step p{margin:0;color:var(--muted);font-size:.93rem}
+  .f-step .ex{margin-top:10px;background:var(--surface2);border-radius:10px;padding:9px 12px;font-size:.88rem}
+
+  /* pro */
+  .plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:860px}
+  .plan{background:var(--surface);border:1.5px solid var(--line);border-radius:22px;padding:28px}
+  .plan.pro{border-color:var(--accent);position:relative;overflow:hidden}
+  .plan .badge{position:absolute;top:20px;inset-inline-end:20px;background:var(--amber-soft);color:var(--amber);
+    font-weight:800;font-size:.8rem;padding:4px 12px;border-radius:999px}
+  .plan h3{margin:0 0 6px;font-size:1.2rem;font-weight:900}
+  .plan .price{font-size:1.9rem;font-weight:900;margin:10px 0 2px}
+  .plan .price small{font-size:.95rem;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;margin:18px 0 24px;padding:0}
+  .plan li{padding:7px 0 7px 0;display:flex;gap:10px;align-items:flex-start}
+  .plan li svg{width:20px;height:20px;flex:none;margin-top:5px;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .plan li.off{color:var(--muted)}
+  .plan li.off svg{stroke:var(--muted)}
+
+  /* faq */
+  .faq{max-width:820px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  summary{cursor:pointer;font-weight:800;padding:17px 20px;min-height:56px;display:flex;align-items:center;gap:10px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";margin-inline-start:auto;font-size:1.4rem;color:var(--accent);font-weight:500;line-height:1}
+  details[open] summary::after{content:"−"}
+  details .a{padding:0 20px 18px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.93rem}
+  .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot-in .spacer{flex:1}
+
+  .toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);
+    font-weight:800;padding:13px 24px;border-radius:999px;box-shadow:var(--shadow);z-index:60;
+    opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}
+  .toast.show{opacity:1;transform:none}
+
+  /* ---------- pro / locks / ads ---------- */
+  .lock-ic{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .pro-badge{display:inline-flex;align-items:center;gap:5px;background:var(--amber-soft);color:var(--amber);
+    font-weight:800;font-size:.74rem;padding:3px 10px;border-radius:999px;white-space:nowrap}
+  body.is-pro .pro-badge{background:var(--accent-soft);color:var(--accent)}
+  .cat{position:relative}
+  .cat .pro-badge{position:absolute;top:10px;inset-inline-end:10px}
+  .cat.locked{opacity:.92}
+  .cat.locked b,.cat.locked span{filter:blur(.4px)}
+  .chip.locked{display:inline-flex;align-items:center;gap:6px;color:var(--amber);background:var(--amber-soft)}
+  .nav-user{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.92rem}
+  .nav-user .avatar{width:34px;height:34px;border-radius:50%;background:var(--amber);color:#2a1a02;
+    display:inline-flex;align-items:center;justify-content:center;font-weight:900}
+  .ad-slot{border:1.5px dashed var(--line);border-radius:14px;background:var(--surface);
+    color:var(--muted);text-align:center;padding:18px 16px;margin:34px 0}
+  .ad-slot .ad-label{font-size:.72rem;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+  .ad-slot .ad-size{font-weight:800;color:var(--ink);margin-top:4px}
+  .ad-slot .ad-note{font-size:.85rem}
+  .ad-leaderboard{min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ad-rect{max-width:360px;margin-inline:auto;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  body.is-pro .ad-slot{display:none}
+
+  .pro-tools-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  .tool-card{position:relative;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;overflow:hidden}
+  .tool-card.wide{grid-column:1/-1}
+  .tool-card h3{margin:0 0 6px;font-size:1.12rem;font-weight:900;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tool-card .tool-desc{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+  .tool-card fieldset{border:none;margin:0;padding:0;min-width:0}
+  .tool-lock{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;text-align:center;padding:24px;background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(3px)}
+  .tool-lock .lock-circle{width:54px;height:54px;border-radius:50%;background:var(--amber-soft);color:var(--amber);
+    display:flex;align-items:center;justify-content:center}
+  .tool-lock .lock-circle svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .tool-lock b{font-size:1.02rem}
+  .tool-lock p{margin:0;color:var(--muted);font-size:.9rem;max-width:30em}
+  body.is-pro .tool-lock{display:none}
+  .tool-out{background:var(--panel);color:var(--panel-ink);border-radius:14px;padding:16px 18px;white-space:pre-wrap;
+    line-height:1.9;font-size:.96rem;margin-top:16px;max-height:380px;overflow:auto;display:none}
+  .tool-out.show{display:block}
+  .tool-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .score-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-weight:800;font-size:.92rem}
+  .score-row[hidden]{display:none}
+  .score-row .up{color:var(--accent)}
+  .chain-item{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;background:var(--bg)}
+  .chain-item h4{margin:0 0 8px;font-size:.98rem;font-weight:900;display:flex;align-items:center;gap:10px}
+  .chain-item pre{margin:0 0 12px;white-space:pre-wrap;font-family:inherit;line-height:1.9;font-size:.94rem;max-height:220px;overflow:auto}
+  .cal-list{margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .cal-row{display:grid;grid-template-columns:64px 110px minmax(0,1fr);gap:12px;padding:12px 16px;background:var(--surface);align-items:start}
+  .cal-row:nth-child(even){background:var(--surface2)}
+  .cal-row .d{font-weight:900;color:var(--accent);white-space:nowrap}
+  .cal-row .t{font-weight:700;font-size:.88rem;color:var(--muted)}
+  .cal-row .i{font-size:.94rem}
+  .cal-row .i small{display:block;color:var(--muted)}
+  .brand-active{display:none;margin-top:12px;background:var(--accent-soft);color:var(--accent);
+    font-weight:800;font-size:.88rem;border-radius:10px;padding:9px 13px}
+  .brand-active.show{display:block}
+
+  .ai-panel{margin-top:18px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+  .ai-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .ai-head b{font-size:1rem}
+  .ai-quota{color:var(--panel-muted);font-size:.85rem;margin-inline-start:auto}
+  .ai-desc{color:var(--panel-muted);font-size:.9rem;margin:0 0 14px}
+  .btn-ai{width:100%;background:linear-gradient(120deg,#7c3aed,#06b6d4);color:#fff;font-size:1.02rem;padding:14px 20px}
+  .btn-ai:hover{filter:brightness(1.1)}
+  .btn-ai[disabled]{opacity:.6;cursor:wait}
+  .ai-status{display:none;margin:14px 0 0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:12px 14px;font-size:.92rem;line-height:1.8}
+  .ai-status.show{display:block}
+  .ai-status a{color:#2dd4bf;font-weight:800}
+  .ai-result{background:rgba(124,58,237,.14);border:1px solid rgba(167,139,250,.45);border-radius:14px;
+    padding:18px;white-space:pre-wrap;line-height:1.95;font-size:1rem;max-height:520px;overflow:auto;margin-top:14px}
+  .model-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .model-row .model-label{color:var(--panel-muted);font-size:.85rem;font-weight:700}
+  .btn-model{background:rgba(255,255,255,.08);color:var(--panel-ink);border:1px solid rgba(255,255,255,.16);
+    border-radius:999px;padding:8px 15px;font-weight:800;font-size:.88rem;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+  .btn-model.locked{color:var(--amber);border-color:rgba(237,169,63,.45)}
+  .btn-model[aria-pressed="true"]{background:#2dd4bf;color:#052e2b;border-color:transparent}
+  .breakdown{margin-top:4px;position:relative}
+  .breakdown h3{margin:0 0 10px;font-size:.92rem;color:var(--panel-muted);display:flex;gap:8px;align-items:center}
+  .bd-row{display:grid;grid-template-columns:118px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.85rem;margin-bottom:7px}
+  .bd-row .bar{height:7px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .bd-row .bar i{display:block;height:100%;background:#2dd4bf;border-radius:99px;transition:width .5s ease}
+  .breakdown.locked .bd-rows{filter:blur(5px);pointer-events:none;user-select:none}
+  .bd-lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}
+  .breakdown.locked .bd-lock{display:flex}
+  .bd-lock p{margin:0;font-size:.88rem;font-weight:700}
+  .hist-tools{display:none;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  body.is-pro .hist-tools{display:flex}
+  .lib-card.pro-card{border-color:var(--amber)}
+  .lib-card .lock-veil{position:relative}
+  .lib-card.locked p{filter:blur(4px);user-select:none}
+  .fav-btn{background:none;border:none;color:var(--muted);padding:8px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+  .fav-btn svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round}
+  .fav-btn[aria-pressed="true"]{color:var(--amber)}
+  .fav-btn[aria-pressed="true"] svg{fill:var(--amber)}
+  .lib-card .tag.pro-tag{background:var(--amber);color:#2a1a02}
+  .period-toggle{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px;margin-bottom:22px}
+  .period-toggle button{border:none;background:none;border-radius:999px;padding:9px 20px;font-weight:800;color:var(--muted);min-height:44px}
+  .period-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .period-toggle .save{color:var(--accent);font-size:.82rem}
+  .plan li.no{color:var(--muted)}
+  .plan li.no svg{stroke:var(--danger)}
+
+  /* pro buy / activate view */
+  #proView{display:none}
+  body.view-pro #proView{display:block}
+  body.view-pro #homeView{display:none}
+  .pro-wrap{max-width:1080px;margin:0 auto;padding:44px 20px 70px}
+  .pro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:start;margin-top:26px}
+  .pro-side{background:var(--panel);color:var(--panel-ink);border-radius:22px;padding:28px}
+  .pro-side h2{margin:0 0 8px;font-size:1.45rem;font-weight:900}
+  .pro-side p{color:var(--panel-muted);margin:0 0 20px}
+  .pro-side ul{list-style:none;margin:0;padding:0}
+  .pro-side li{display:flex;gap:10px;padding:7px 0;align-items:flex-start}
+  .pro-side li svg{width:20px;height:20px;flex:none;margin-top:5px;stroke:#2dd4bf;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .pro-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
+  .auth-tabs{display:flex;background:var(--surface2);border-radius:14px;padding:4px;gap:4px;margin-bottom:22px}
+  .auth-tabs button{flex:1;border:none;background:none;border-radius:11px;padding:11px;font-weight:900;color:var(--muted);min-height:48px}
+  .auth-tabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-inline-end:52px}
+  .pw-toggle{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);background:none;border:none;
+    color:var(--muted);font-weight:800;font-size:.82rem;min-height:44px;padding:6px 10px}
+  .pw-meter{height:7px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:9px}
+  .pw-meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--danger);transition:width .3s,background .3s}
+  .pw-hint{font-size:.83rem;color:var(--muted);margin-top:6px}
+  .field-err{display:none;color:var(--danger);font-size:.86rem;font-weight:700;margin-top:6px}
+  .field-err.show{display:block}
+  .auth-note{color:var(--muted);font-size:.87rem;text-align:center;margin:16px 0 0}
+  .hp-field{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .steps{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+  .steps span{flex:1;min-width:96px;text-align:center;background:var(--surface2);color:var(--muted);
+    font-weight:800;font-size:.86rem;border-radius:10px;padding:9px 6px}
+  .steps span.on{background:var(--accent-soft);color:var(--accent)}
+  .order-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line)}
+  .order-row.total{border-bottom:none;font-weight:900;font-size:1.08rem}
+  .pay-opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;background:var(--bg);
+    border:1.5px solid var(--line);border-radius:14px;padding:15px;margin-top:12px;color:var(--ink)}
+  .pay-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .pay-opt[disabled]{opacity:.6;cursor:not-allowed}
+  .pay-opt b{display:block}
+  .pay-opt small{color:var(--muted)}
+  .success-box{text-align:center;padding:14px 0 4px}
+  .success-box .ok{width:66px;height:66px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .success-box .ok svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+  @media (max-width:960px){
+    .hero-in{grid-template-columns:minmax(0,1fr);padding-top:44px;padding-bottom:40px;gap:32px}
+    .builder{grid-template-columns:minmax(0,1fr)}
+    .output{position:static}
+    .lib-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .pro-tools-grid,.pro-grid{grid-template-columns:minmax(0,1fr)}
+    .f-step{min-width:45%;border-inline-start:none;padding:14px 6px}
+  }
+  .sync-status{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--muted);
+    background:var(--surface2);border-radius:999px;padding:6px 12px;white-space:nowrap;min-height:36px}
+  .sync-status[hidden]{display:none}
+  .sync-status .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}
+  .sync-status.ok{color:var(--accent)} .sync-status.ok .dot{background:#0d9488}
+  .sync-status.busy .dot{background:var(--amber);animation:syncPulse 1s ease-in-out infinite}
+  .sync-status.err{color:var(--danger)} .sync-status.err .dot{background:var(--danger)}
+  @keyframes syncPulse{50%{opacity:.3}}
+  @media (prefers-reduced-motion:reduce){.sync-status.busy .dot{animation:none}}
+  html,body{overflow-x:clip}
+  img,svg{max-width:100%}
+  .prompt-box,.tool-out,.ai-result,.chain-item pre,.demo-strong,.lib-card p{overflow-wrap:anywhere}
+  .hist-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .period-toggle{flex-wrap:wrap;max-width:100%}
+  .order-row{flex-wrap:wrap}
+  .quality{flex-wrap:wrap}
+  .lib-card .row{flex-wrap:wrap}
+  .cat:has(.pro-badge) b{padding-inline-end:56px}
+  .nav-in{flex-wrap:wrap;padding-block:6px}
+  #navAuth{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .success-box .btn{margin:4px}
+  @media (max-width:420px){
+    .wrap{padding:0 14px}
+    .pro-wrap{padding:28px 14px 56px}
+    .card,.output,.tool-card{padding:16px}
+    .plan{padding:20px}
+    .hero-in{padding-top:34px;padding-bottom:32px;gap:24px}
+    h1{font-size:1.85rem}
+    .lead{font-size:1.02rem}
+    .hero-cta .btn{flex:1 1 100%}
+    .cats{gap:8px}
+    .cat{padding:12px 11px 10px;min-height:76px}
+    .cat b{font-size:.92rem}
+    .cat span{font-size:.76rem}
+    .cat:has(.pro-badge) b{padding-inline-end:50px}
+    .tabs .tab{flex:1 1 auto;padding-inline:10px}
+    .out-actions .btn{flex:1 1 100%}
+    .form-actions .btn{flex:1 1 auto}
+    .brand .b-name{font-size:1.05rem}
+    .brand svg{width:32px;height:32px}
+    .sync-status{font-size:.74rem;padding:5px 10px}
+    .steps span{min-width:82px;font-size:.8rem}
+    .period-toggle button{padding:9px 14px}
+    .demo{padding:16px}
+    .prompt-box{min-height:200px;padding:14px}
+    .bd-row{grid-template-columns:88px minmax(0,1fr) 38px}
+    .cal-row{grid-template-columns:48px minmax(0,1fr);padding:11px 12px}
+    .search{min-width:0;flex-basis:100%}
+    .lib-tools .btn{flex:1 1 auto}
+    .code-input{font-size:1rem;letter-spacing:.03em}
+    .bot-chip{white-space:normal;text-align:center;justify-content:center}
+    .hero-meta{gap:10px 16px;font-size:.88rem}
+    summary{padding:15px 16px}
+    details .a{padding:0 16px 16px}
+  }
+  @media (max-width:620px){
+    section{padding:46px 0}
+    .cats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .cat{min-height:80px}
+    .grid2{grid-template-columns:minmax(0,1fr)}
+    .lib-grid{grid-template-columns:minmax(0,1fr)}
+    .plans{grid-template-columns:minmax(0,1fr)}
+    .card,.output{padding:19px}
+    .nav-link.hide-m,.hide-m{display:none}
+    .prompt-box{min-height:230px}
+    .f-step{min-width:100%;padding:12px 0}
+    .hero-meta{gap:14px}
+    .cal-row{grid-template-columns:52px minmax(0,1fr)}
+    .cal-row .t{display:none}
+    .pro-card,.pro-side{padding:21px}
+    .bd-row{grid-template-columns:96px minmax(0,1fr) 40px}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="ناوبری اصلی">
+  <div class="wrap nav-in">
+    <a class="brand" href="#builder" aria-label="پرامپتینو — صفحه اصلی"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><path fill="url(#logoG)" d="M96 64h320a64 64 0 0 1 64 64v192a64 64 0 0 1-64 64H224l-96 80v-80H96a64 64 0 0 1-64-64V128a64 64 0 0 1 64-64z"/><text x="216" y="330" font-family="Arial,Helvetica,sans-serif" font-size="230" font-weight="800" fill="#fff" text-anchor="middle">P</text><path fill="#fff" d="M356 108l14.5 42.5L413 165l-42.5 14.5L356 222l-14.5-42.5L299 165l42.5-14.5z"/><circle cx="416" cy="248" r="14" fill="#fff" opacity=".85"/></svg><span><span class="b-name">پرامپتینو</span><span class="b-tag hide-m">پرامپت حرفه‌ای، بدون دردسر</span></span></a>
+    <a class="nav-link hide-m" href="#builder">پرامپت‌ساز</a>
+    <a class="nav-link hide-m" href="#library">کتابخانه آماده</a>
+    <a class="nav-link hide-m" href="#pro-tools">امکانات حرفه‌ای</a>
+    <a class="nav-link hide-m" href="#pro">اشتراک</a>
+    <a class="nav-link hide-m" href="#faq">پرسش‌ها</a>
+    <span class="spacer"></span>
+    <span class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden><span class="dot"></span><span id="syncStatusText"></span></span>
+    <span id="navAuth">
+      <a class="btn btn-ghost btn-sm hide-m" href="#activate">فعال‌سازی با کد</a>
+      <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>
+    </span>
+  </div>
+</nav>
+
+<div id="homeView">
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>پرامپتینو · رایگان و بدون ثبت‌نام · حرفه‌ای با اشتراک تلگرامی</span>
+      <h1>پرامپت خوب،<br /><span class="hl">جواب خوب</span> می‌سازه</h1>
+      <p class="lead">به‌جای اینکه ساعت‌ها با چت‌جی‌پی‌تی کلنجار بری تا یه کپشن درست‌وحسابی بگیری، چند تا سؤال ساده جواب بده؛ ما پرامپت حرفه‌ای و آماده‌ی کپی تحویلت می‌دیم. با اشتراک حرفه‌ای، پروفایل برندت هم خودکار به همه پرامپت‌ها اضافه می‌شه و تقویم محتوای ۳۰ روزه و کتابخانه ویژه هم باز می‌شه.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#builder">همین حالا پرامپت بساز</a>
+        <a class="btn btn-ghost" href="#pro-tools">امکانات حرفه‌ای رو ببین</a>
+      </div>
+      <div class="hero-meta">
+        <span><b>۱۳</b> دسته‌بندی (۹ رایگان + ۴ حرفه‌ای)</span>
+        <span><b>۳۰+</b> پرامپت آماده</span>
+        <span><b>۳</b> نسخه برای هر پرامپت</span>
+        <span>سازگار با <b class="mono">ChatGPT · Claude · Gemini</b></span>
+      </div>
+    </div>
+    <div class="demo" aria-label="نمونه تبدیل پرامپت ضعیف به پرامپت حرفه‌ای">
+      <div class="demo-head"><span class="lights"><i></i><i></i><i></i></span>قبل و بعد از پرامپت‌ساز</div>
+      <p class="demo-label">پرامپت ضعیف</p>
+      <p class="demo-weak">«یه کپشن برای پیجم بنویس»</p>
+      <p class="demo-label">پرامپت حرفه‌ای</p>
+      <p class="demo-strong" id="demoStrong"></p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="ad-slot ad-leaderboard" aria-label="جای تبلیغ" data-ad-slot="leaderboard-top">
+    <span class="ad-label">جای تبلیغ</span>
+    <span class="ad-size">بنر افقی بالای صفحه</span>
+    <span class="ad-note">ابعاد پیشنهادی: ۷۲۸×۹۰ · در نسخه حرفه‌ای نمایش داده نمی‌شود</span>
+  </aside>
+</div>
+
+<main>
+<!-- ============ BUILDER ============ -->
+<section id="builder">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>پرامپتت رو در یک دقیقه بساز</h2>
+      <p>دسته‌بندی رو انتخاب کن، چند سؤال کوتاه رو جواب بده و پرامپت آماده رو کپی کن توی ابزار هوش مصنوعی موردعلاقه‌ات.</p>
+    </div>
+
+    <div class="builder">
+      <div class="card">
+        <p class="step-label"><span class="step-num">۱</span>چی می‌خوای بسازی؟</p>
+        <div class="cats" id="cats" role="group" aria-label="دسته‌بندی پرامپت"></div>
+
+        <div class="divider"></div>
+        <p class="step-label"><span class="step-num">۲</span>جزئیات رو بگو</p>
+        <div id="fields"></div>
+        <div class="field">
+          <label for="goal">هدف اصلی</label>
+          <select id="goal"></select>
+        </div>
+
+        <div class="divider"></div>
+        <p class="step-label"><span class="step-num">۳</span>سبک خروجی</p>
+        <div class="field">
+          <label>لحن نوشته</label>
+          <div class="chips" id="tones" role="group" aria-label="لحن"></div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label>طول خروجی</label>
+            <div class="chips" id="lengths" role="group" aria-label="طول خروجی"></div>
+          </div>
+          <div class="field">
+            <label>زبان پاسخ هوش مصنوعی</label>
+            <div class="chips" id="langs" role="group" aria-label="زبان پاسخ"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>چند گزینه پیشنهاد بده؟</label>
+          <div class="chips" id="counts" role="group" aria-label="تعداد گزینه"></div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="generate" type="button">ساخت پرامپت</button>
+          <button class="btn btn-ghost" id="sample" type="button">یک مثال ببین</button>
+          <button class="btn btn-ghost" id="clear" type="button">پاک کردن</button>
+        </div>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+      </div>
+
+      <div class="output" aria-live="polite">
+        <p class="step-label"><span class="step-num">۴</span>پرامپت آماده‌ی تو</p>
+        <div class="tabs" role="tablist" aria-label="نسخه‌های پرامپت">
+          <button class="tab" role="tab" data-variant="pro" aria-selected="true" type="button">حرفه‌ای و کامل</button>
+          <button class="tab" role="tab" data-variant="short" aria-selected="false" type="button">کوتاه و سریع</button>
+          <button class="tab" role="tab" data-variant="creative" aria-selected="false" type="button">خلاقانه</button>
+        </div>
+        <div class="prompt-box empty" id="promptBox">هنوز پرامپتی نساختی.<br />دسته‌بندی رو انتخاب کن و روی «ساخت پرامپت» بزن.</div>
+        <div class="out-meta">
+          <span id="wordCount">۰ کلمه</span>
+          <span id="charCount">۰ نویسه</span>
+          <span id="variantHint">نسخه حرفه‌ای برای بهترین نتیجه</span>
+        </div>
+        <div class="quality">
+          <b>کیفیت پرامپت</b>
+          <span class="bar"><i id="qualityBar"></i></span>
+          <b id="qualityNum">—</b>
+        </div>
+        <div class="breakdown locked" id="breakdown">
+          <h3>تحلیل دقیق کیفیت <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+          <div class="bd-rows" id="bdRows"></div>
+          <div class="bd-lock">
+            <p>ببین پرامپتت دقیقاً کجاها قویه و کجاها ضعیف</p>
+            <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک حرفه‌ای</a>
+          </div>
+        </div>
+        <div class="out-actions">
+          <button class="btn btn-copy" id="copyBtn" type="button" disabled>کپی پرامپت</button>
+          <button class="btn btn-panel" id="downloadBtn" type="button" disabled>دانلود فایل متنی</button>
+        </div>
+        <div class="ai-panel" id="aiPanel">
+          <div class="ai-head"><b>بهبود با هوش مصنوعی واقعی</b><span class="pro-badge" data-pro-badge>حرفه‌ای</span><span class="ai-quota" id="aiQuota"></span></div>
+          <p class="ai-desc">مشترک‌های حرفه‌ای می‌تونن پرامپت ساخته‌شده رو با مدل هوش مصنوعی بازنویسی و قوی‌تر کنن؛ با سهمیه روزانه.</p>
+          <button class="btn btn-ai" id="aiBtn" type="button">بهبود با هوش مصنوعی ✨</button>
+          <p class="ai-status" id="aiStatus" role="status" aria-live="polite"></p>
+          <div id="aiResultWrap" hidden>
+            <div class="ai-result" id="aiResult" aria-live="polite"></div>
+            <div class="tool-actions">
+              <button class="btn btn-copy btn-sm" id="copyAiBtn" type="button">کپی نسخه هوش مصنوعی</button>
+            </div>
+          </div>
+        </div>
+        <div class="model-row" role="group" aria-label="نسخه مخصوص هر مدل هوش مصنوعی">
+          <span class="model-label">بهینه برای:</span>
+          <button class="btn-model" type="button" data-model="chatgpt" aria-pressed="false"><span class="mono">ChatGPT</span></button>
+          <button class="btn-model" type="button" data-model="claude" aria-pressed="false"><span class="mono">Claude</span></button>
+          <button class="btn-model" type="button" data-model="gemini" aria-pressed="false"><span class="mono">Gemini</span></button>
+          <span class="pro-badge" data-pro-badge>حرفه‌ای</span>
+        </div>
+        <div class="promptHistory" id="promptHistory">
+          <h3>پرامپت‌های اخیر این نشست</h3>
+          <div class="hist-tools">
+            <button class="btn btn-panel btn-sm" id="exportHistory" type="button">خروجی گرفتن از همه</button>
+            <button class="btn btn-panel btn-sm" id="clearHistory" type="button">پاک کردن تاریخچه</button>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRO TOOLS ============ -->
+<section id="pro-tools" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>ابزارهای حرفه‌ای <span class="pro-badge" data-pro-badge>ویژه مشترک‌ها</span></h2>
+      <p>این ابزارها فقط با اشتراک حرفه‌ای باز می‌شن. نسخه رایگان برای ساخت پرامپت روزانه کافیه؛ این‌ها برای کساییه که محتوا و فروش‌شون رو جدی گرفتن.</p>
+    </div>
+    <div class="pro-tools-grid">
+
+      <div class="tool-card" data-tool>
+        <h3>پروفایل برند <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+        <p class="tool-desc">یک بار برندت رو تعریف کن؛ از اون به بعد هویت، لحن و خط قرمزهای برندت خودکار به همه پرامپت‌هایی که می‌سازی اضافه می‌شه.</p>
+        <fieldset disabled>
+          <div class="grid2">
+            <div class="field"><label for="brandName">نام برند یا کسب‌وکار</label>
+              <input id="brandName" type="text" maxlength="80" placeholder="مثلاً: فروشگاه ماه‌پوش" /></div>
+            <div class="field"><label for="brandAudience">مخاطب همیشگی برند</label>
+              <input id="brandAudience" type="text" maxlength="160" placeholder="مثلاً: خانم‌های ۲۰ تا ۳۵ ساله" /></div>
+          </div>
+          <div class="field"><label for="brandVoice">لحن و شخصیت برند</label>
+            <input id="brandVoice" type="text" maxlength="200" placeholder="مثلاً: صمیمی، مطمئن، بدون اغراق و شعار" /></div>
+          <div class="grid2">
+            <div class="field"><label for="brandAvoid">کلمه‌ها و ادعاهای ممنوع</label>
+              <input id="brandAvoid" type="text" maxlength="200" placeholder="مثلاً: «بهترین»، «تضمینی»، تخفیف الکی" /></div>
+            <div class="field"><label for="brandCta">دعوت به اقدام همیشگی</label>
+              <input id="brandCta" type="text" maxlength="160" placeholder="مثلاً: سفارش از لینک بیو" /></div>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" id="saveBrand" type="button">فعال کردن پروفایل برند</button>
+            <button class="btn btn-ghost btn-sm" id="clearBrand" type="button">حذف پروفایل</button>
+          </div>
+          <p class="brand-active" id="brandActive"></p>
+        </fieldset>
+        <div class="tool-lock">
+          <span class="lock-circle"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <b>پروفایل برند قفل است</b>
+          <p>با اشتراک حرفه‌ای، برندت به همه پرامپت‌ها وصل می‌شود و دیگر لازم نیست هر بار توضیحش بدهی.</p>
+          <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک حرفه‌ای</a>
+        </div>
+      </div>
+
+      <div class="tool-card" data-tool>
+        <h3>بهینه‌ساز پرامپت خام <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+        <p class="tool-desc">هر پرامپت ضعیف و سرسری‌ای داری بچسبون اینجا؛ ساخت‌یافته و حرفه‌ای تحویل بگیر، با نمره قبل و بعد.</p>
+        <fieldset disabled>
+          <div class="field"><label for="roughPrompt">پرامپت فعلی تو</label>
+            <textarea id="roughPrompt" maxlength="2000" rows="4" placeholder="مثلاً: یه متن تبلیغاتی برای محصولم بنویس که فروشم بیشتر بشه"></textarea></div>
+          <div class="field"><label for="roughGoal">هدف از این پرامپت</label>
+            <select id="roughGoal">
+              <option>فروش و جذب مشتری</option><option>تولید محتوا</option><option>آموزش و یادگیری</option>
+              <option>نوشتن و ویرایش متن</option><option>برنامه‌ریزی و تصمیم‌گیری</option>
+            </select></div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" id="improveBtn" type="button">بهینه‌سازی پرامپت</button>
+            <button class="btn btn-ghost btn-sm" id="copyImproved" type="button" disabled>کپی نسخه بهینه</button>
+          </div>
+          <div class="score-row" id="improveScores" hidden>
+            <span>کیفیت قبل: <b id="scoreBefore">—</b></span>
+            <span class="up">کیفیت بعد: <b id="scoreAfter">—</b></span>
+          </div>
+          <div class="tool-out" id="improvedOut" aria-live="polite"></div>
+        </fieldset>
+        <div class="tool-lock">
+          <span class="lock-circle"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <b>بهینه‌ساز پرامپت قفل است</b>
+          <p>پرامپت‌های خام و ضعیفت را در چند ثانیه به پرامپت حرفه‌ای تبدیل کن.</p>
+          <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک حرفه‌ای</a>
+        </div>
+      </div>
+
+      <div class="tool-card" data-tool>
+        <h3>زنجیره پرامپت سه‌مرحله‌ای <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+        <p class="tool-desc">برای کارهای مهم، یک پرامپت کافی نیست. زنجیره می‌سازیم: اول استراتژی و ایده، بعد تولید خروجی، آخر نقد و بهبود نهایی.</p>
+        <fieldset disabled>
+          <div class="field"><label for="chainTopic">موضوع یا کاری که می‌خواهی انجام بدهی</label>
+            <input id="chainTopic" type="text" maxlength="240" placeholder="مثلاً: لانچ محصول جدید فروشگاهم در اینستاگرام" /></div>
+          <div class="field"><label for="chainAudience">مخاطب <span class="opt">(اختیاری)</span></label>
+            <input id="chainAudience" type="text" maxlength="160" placeholder="مثلاً: مشتری‌های قبلی و فالوورهای پیج" /></div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" id="chainBtn" type="button">ساخت زنجیره سه‌مرحله‌ای</button>
+            <button class="btn btn-ghost btn-sm" id="copyChain" type="button" disabled>کپی هر سه مرحله</button>
+          </div>
+          <div id="chainOut" aria-live="polite"></div>
+        </fieldset>
+        <div class="tool-lock">
+          <span class="lock-circle"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <b>زنجیره پرامپت قفل است</b>
+          <p>خروجی‌های حرفه‌ای با یک پرامپت ساخته نمی‌شوند؛ با زنجیره درست ساخته می‌شوند.</p>
+          <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک حرفه‌ای</a>
+        </div>
+      </div>
+
+      <div class="tool-card" data-tool>
+        <h3>تقویم محتوای ۳۰ روزه <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+        <p class="tool-desc">حوزه کاری‌ات رو بگو، برنامه یک ماه محتوا با ایده و هوک هر روز رو بگیر؛ آماده دانلود برای اکسل.</p>
+        <fieldset disabled>
+          <div class="field"><label for="calNiche">حوزه کاری یا محصول</label>
+            <input id="calNiche" type="text" maxlength="160" placeholder="مثلاً: آموزش زبان انگلیسی برای کودکان" /></div>
+          <div class="grid2">
+            <div class="field"><label for="calPlatform">پلتفرم اصلی</label>
+              <select id="calPlatform"><option>اینستاگرام</option><option>لینکدین</option><option>یوتیوب</option><option>وبلاگ و سایت</option><option>تلگرام</option></select></div>
+            <div class="field"><label for="calGoal">هدف این ماه</label>
+              <select id="calGoal"><option>افزایش فروش</option><option>جذب فالوور و مخاطب</option><option>اعتمادسازی و برندینگ</option><option>آموزش و جایگاه متخصص</option></select></div>
+          </div>
+          <div class="tool-actions">
+            <button class="btn btn-primary btn-sm" id="calBtn" type="button">ساخت تقویم ۳۰ روزه</button>
+            <button class="btn btn-ghost btn-sm" id="calDownload" type="button" disabled>دانلود برای اکسل</button>
+            <button class="btn btn-ghost btn-sm" id="calCopy" type="button" disabled>کپی تقویم</button>
+          </div>
+          <div id="calOut" aria-live="polite"></div>
+        </fieldset>
+        <div class="tool-lock">
+          <span class="lock-circle"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <b>تقویم محتوا قفل است</b>
+          <p>دیگر هر روز نپرس «امروز چی پست کنم؟»؛ برنامه یک ماهت آماده است.</p>
+          <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک حرفه‌ای</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIBRARY ============ -->
+<section id="library" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>کتابخانه پرامپت‌های آماده</h2>
+      <p>پرامپت‌های تست‌شده برای کارهای روزمره. کپی کن، جای خالی‌ها رو با اطلاعات خودت پر کن و بچسبون توی چت‌جی‌پی‌تی یا هر ابزار دیگه‌ای. پرامپت‌های طلایی با برچسب «حرفه‌ای» فقط برای مشترک‌ها بازن.</p>
+    </div>
+    <div class="lib-tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="libSearch" type="search" maxlength="80" placeholder="جست‌وجو در پرامپت‌ها… مثلاً: فروش، ریلز، ایمیل" aria-label="جست‌وجو در کتابخانه" />
+      </div>
+      <button class="btn btn-ghost btn-sm" id="exportFavs" type="button">خروجی علاقه‌مندی‌ها <span class="pro-badge" data-pro-badge>حرفه‌ای</span></button>
+      <div class="chips" id="libFilters" role="group" aria-label="فیلتر دسته‌بندی کتابخانه"></div>
+    </div>
+    <div class="lib-grid" id="libGrid"></div>
+    <aside class="ad-slot ad-rect" aria-label="جای تبلیغ" data-ad-slot="rectangle-library">
+      <span class="ad-label">جای تبلیغ</span>
+      <span class="ad-size">بنر مربعی میان محتوا</span>
+      <span class="ad-note">ابعاد پیشنهادی: ۳۰۰×۲۵۰ · در نسخه حرفه‌ای نمایش داده نمی‌شود</span>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ FORMULA ============ -->
+<section class="formula" id="learn">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>فرمول یک پرامپت خوب</h2>
+      <p>همه پرامپت‌هایی که اینجا ساخته می‌شن از همین پنج جزء پیروی می‌کنن. یادش بگیری، خودت هم می‌تونی برای هر کاری پرامپت حرفه‌ای بنویسی.</p>
+    </div>
+    <div class="formula-steps">
+      <div class="f-step"><span class="n">01</span><h3>نقش</h3>
+        <p>به هوش مصنوعی بگو کی باشه تا از همون زاویه جواب بده.</p>
+        <p class="ex">«تو یک کپی‌رایتر فروش حرفه‌ای هستی…»</p></div>
+      <div class="f-step"><span class="n">02</span><h3>زمینه</h3>
+        <p>محصول، مخاطب و شرایطت رو شفاف توضیح بده.</p>
+        <p class="ex">«برای فروشگاه آنلاین لباس زنانه، مخاطبم دخترهای ۲۰ تا ۳۵ ساله‌ان…»</p></div>
+      <div class="f-step"><span class="n">03</span><h3>وظیفه</h3>
+        <p>دقیق بگو چه خروجی‌ای می‌خوای، نه کلی و مبهم.</p>
+        <p class="ex">«سه کپشن بنویس که هرکدوم با یک سؤال شروع بشه…»</p></div>
+      <div class="f-step"><span class="n">04</span><h3>قوانین</h3>
+        <p>لحن، طول و چیزهایی که نمی‌خوای رو مشخص کن.</p>
+        <p class="ex">«لحن صمیمی، حداکثر ۸۰ کلمه، بدون اغراق و ادعای دروغ…»</p></div>
+      <div class="f-step"><span class="n">05</span><h3>قالب خروجی</h3>
+        <p>بگو جواب با چه ساختاری تحویل داده بشه.</p>
+        <p class="ex">«هر گزینه رو با تیتر جدا کن و آخرش هشتگ‌ها رو بیار.»</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRO ============ -->
+<section id="pro">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>رایگان شروع کن، حرفه‌ای ادامه بده</h2>
+      <p>ساخت پرامپت رایگان و بدون ثبت‌نام می‌مونه. اشتراک حرفه‌ای برای کساییه که هر روز محتوا و فروش دارن و ابزارهای قوی‌تر، کتابخانه ویژه و محیط بدون تبلیغ می‌خوان. خرید اشتراک از بات تلگرام پرامپتینو انجام می‌شه؛ بدون درگاه و بدون ساخت حساب در سایت.</p>
+    </div>
+    <div class="period-toggle" role="group" aria-label="دوره پرداخت">
+      <button type="button" data-period="monthly" aria-pressed="true">ماهانه</button>
+      <button type="button" data-period="yearly" aria-pressed="false">سالانه <span class="save">(۲ ماه رایگان)</span></button>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>رایگان</h3>
+        <p class="price">۰ تومان <small>/ همیشه · بدون ثبت‌نام</small></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>ساخت نامحدود پرامپت در ۹ دسته‌بندی</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>سه نسخه حرفه‌ای، کوتاه و خلاقانه</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۱۸ پرامپت آماده کتابخانه</li>
+          <li class="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>بدون پروفایل برند و تقویم محتوا</li>
+          <li class="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>بدون دسته‌بندی‌ها و پرامپت‌های ویژه</li>
+          <li class="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>نمایش تبلیغ در صفحه</li>
+        </ul>
+        <a class="btn btn-ghost" href="#builder">شروع با نسخه رایگان</a>
+      </div>
+      <div class="plan pro">
+        <span class="badge">پرداخت در تلگرام</span>
+        <h3>حرفه‌ای</h3>
+        <p class="price"><span id="proPrice">۱۴۹٬۰۰۰ تومان</span> <small id="proPeriod">/ ماهانه</small></p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>همه امکانات نسخه رایگان، بدون تبلیغ</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه: رزومه و مصاحبه، یوتیوب، فروش و مذاکره، برنامه‌نویسی</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (سهمیه روزانه)</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>پروفایل برند خودکار در همه پرامپت‌ها</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهینه‌ساز پرامپت خام + زنجیره سه‌مرحله‌ای</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>تقویم محتوای ۳۰ روزه آماده دانلود</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>نسخه بهینه برای ChatGPT، Claude و Gemini</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>کتابخانه ویژه، علاقه‌مندی‌ها و خروجی گرفتن</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>تحلیل دقیق کیفیت و تاریخچه نامحدود</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>همگام‌سازی پروفایل برند، علاقه‌مندی‌ها و تاریخچه بین همه دستگاه‌هایت</li>
+        </ul>
+        <a class="btn btn-primary" href="#buy" id="proCta">خرید اشتراک در تلگرام</a>
+        <p style="color:var(--muted);font-size:.9rem;margin:12px 0 0">کارت‌به‌کارت در بات <span class="mono" dir="ltr">@Promptino_Bot</span> · کد فعال‌سازی بعد از تأیید رسید</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head"><h2>پرسش‌های پرتکرار</h2></div>
+    <div class="faq">
+      <details><summary>این ابزار دقیقاً چه کاری می‌کنه؟</summary>
+        <div class="a">تو چند سؤال ساده درباره کاری که می‌خوای انجام بدی جواب می‌دی و ابزار، یک پرامپت (دستور) حرفه‌ای و ساخت‌یافته برات می‌سازه. اون پرامپت رو کپی می‌کنی توی چت‌جی‌پی‌تی، کلاد، جمنای یا هر چت‌بات دیگه‌ای و خروجی خیلی بهتری از حالت معمولی می‌گیری.</div></details>
+      <details><summary>استفاده ازش رایگانه؟ ثبت‌نام لازم داره؟</summary>
+        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای هم در سایت حساب نمی‌سازی؛ خرید از بات تلگرام انجام می‌شود و با یک کد فعال‌سازی، اشتراک روی همین دستگاه باز می‌شود.</div></details>
+      <details><summary>اشتراک حرفه‌ای چه چیزهایی را باز می‌کند؟</summary>
+        <div class="a">بهبود پرامپت با هوش مصنوعی واقعی با سهمیه روزانه، چهار دسته‌بندی ویژه (رزومه و مصاحبه، یوتیوب و پادکست، فروش و مذاکره، برنامه‌نویسی)، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره پرامپت سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل هوش مصنوعی، کتابخانه ویژه و علاقه‌مندی‌ها، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
+      <details><summary>برای کدام ابزارهای هوش مصنوعی مناسبه؟</summary>
+        <div class="a">پرامپت‌ها طوری نوشته شدن که توی همه چت‌بات‌های اصلی خوب جواب بدن: <span class="mono">ChatGPT</span>، <span class="mono">Claude</span>، <span class="mono">Gemini</span>، <span class="mono">Copilot</span> و مدل‌های مشابه. پرامپت‌های تصویرسازی هم به انگلیسی ساخته می‌شن تا با <span class="mono">Midjourney</span>، <span class="mono">DALL·E</span> و ابزارهای مشابه بهترین نتیجه رو بدن.</div></details>
+      <details><summary>اطلاعاتی که وارد می‌کنم کجا می‌ره؟</summary>
+        <div class="a">ساخت پرامپت قالب‌محور داخل مرورگر خودت انجام می‌شود. اطلاعاتت — پیش‌نویس فرم، تنظیمات و تاریخچه — روی همین دستگاه ذخیره می‌شود تا با بستن صفحه از بین نرود. اگر مشترک حرفه‌ای باشی، پروفایل برند به‌صورت کامل، علاقه‌مندی‌ها، تنظیمات و اطلاعات ساخت پرامپت‌های اخیرت روی سرور اشتراک هم همگام می‌شود تا روی هر دستگاه دیگری که کد فعال‌سازی بگیری، متن کامل هر سه نسخه آن پرامپت‌ها بازسازی شود. اگر اطلاعات خیلی زیاد باشد، برای جا شدن در همگام‌سازی اول قدیمی‌ترین پرامپت‌های تاریخچه کنار گذاشته می‌شوند؛ روی همین دستگاه تاریخچه کامل‌تری نگه داشته می‌شود. وقتی کد فعال‌سازی وارد می‌کنی خودِ کد، و وقتی روی «بهبود با هوش مصنوعی» می‌زنی متن همان پرامپت، برای بررسی و بازنویسی به سرور اشتراک ارسال می‌شود.</div></details>
+      <details><summary>چرا جواب هوش مصنوعی گاهی باز هم خوب نیست؟</summary>
+        <div class="a">هرچه جزئیات بیشتری بدی، خروجی بهتر می‌شه؛ برای همین نمره «کیفیت پرامپت» رو نشونت می‌دیم. اگر باز هم راضی نبودی، از نسخه «خلاقانه» استفاده کن یا توی چت‌بات بنویس «دوباره بنویس، ولی کوتاه‌تر و صمیمی‌تر» تا اصلاحش کنه.</div></details>
+      <details><summary>خرید اشتراک چطور انجام می‌شود؟</summary>
+        <div class="a">درگاه پرداخت نداریم؛ خرید از بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) انجام می‌شود: پلن ماهانه یا سالانه را انتخاب می‌کنی، شماره کارت را داخل بات می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید رسید توسط مدیر، اشتراکت داخل بات فعال می‌شود و یک کد فعال‌سازی یک‌بارمصرف می‌گیری؛ آن کد را در بخش «فعال‌سازی با کد» همین سایت وارد می‌کنی تا امکانات حرفه‌ای اینجا هم باز شود. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
+      <details><summary>کد فعال‌سازی را گم کردم یا دستگاهم عوض شد؛ چه کار کنم؟</summary>
+        <div class="a">وضعیت اشتراکت همیشه داخل بات با دستور <span class="mono" dir="ltr">/status</span> قابل دیدن است. روی دستگاه جدید، در بات دستور <span class="mono" dir="ltr">/newcode</span> را بزن و کد تازه را در سایت وارد کن؛ اشتراکت فعال می‌شود و پروفایل برند، علاقه‌مندی‌ها و پرامپت‌های اخیرت هم خودکار برمی‌گردد.</div></details>
+      <details><summary>چرا در سایت جای تبلیغ هست؟</summary>
+        <div class="a">نسخه رایگان با تبلیغ پشتیبانی می‌شود تا برای همه رایگان بماند. با اشتراک حرفه‌ای همه تبلیغ‌ها به‌طور کامل حذف می‌شوند.</div></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <aside class="ad-slot ad-leaderboard" aria-label="جای تبلیغ" data-ad-slot="leaderboard-bottom">
+    <span class="ad-label">جای تبلیغ</span>
+    <span class="ad-size">بنر افقی پایین صفحه</span>
+    <span class="ad-note">ابعاد پیشنهادی: ۷۲۸×۹۰ · در نسخه حرفه‌ای نمایش داده نمی‌شود</span>
+  </aside>
+</div>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b>پرامپتینو</b> — پرامپت حرفه‌ای فارسی، در یک دقیقه. بات تلگرام: <a href="https://t.me/Promptino_Bot" target="_blank" rel="noopener" class="mono" dir="ltr">@Promptino_Bot</a></span>
+    <span class="spacer"></span>
+    <a class="nav-link" href="#builder">پرامپت‌ساز</a>
+    <a class="nav-link" href="#pro-tools">امکانات حرفه‌ای</a>
+    <a class="nav-link" href="#pro">اشتراک</a>
+    <a class="nav-link" href="#activate">فعال‌سازی با کد</a>
+    <a class="nav-link" href="#faq">پرسش‌ها</a>
+  </div>
+</footer>
+</div><!-- /homeView -->
+
+<!-- ============ PRO: BUY VIA TELEGRAM / ACTIVATE WITH CODE ============ -->
+<div id="proView">
+  <div class="pro-wrap">
+    <a class="btn btn-ghost btn-sm" href="#builder">بازگشت به پرامپت‌ساز</a>
+    <div class="pro-grid">
+      <aside class="pro-side">
+        <span class="pro-badge">اشتراک حرفه‌ای</span>
+        <h2 style="margin-top:12px">پرامپتینو حرفه‌ای</h2>
+        <p>خرید اشتراک از بات تلگرام انجام می‌شود؛ بدون درگاه پرداخت و بدون ساخت حساب در سایت. نسخه رایگان هم بدون هیچ حسابی همیشه باز است.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (سهمیه روزانه)</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه + کتابخانه طلایی پرامپت‌ها</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>پروفایل برند خودکار در همه پرامپت‌ها</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهینه‌ساز پرامپت خام و زنجیره سه‌مرحله‌ای</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>تقویم محتوای ۳۰ روزه آماده دانلود</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>نسخه بهینه برای ChatGPT، Claude و Gemini</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بدون تبلیغ، با تاریخچه نامحدود و خروجی گرفتن</li>
+        </ul>
+        <a class="bot-chip" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+          بات تلگرام: <span class="mono" dir="ltr">@Promptino_Bot</span>
+        </a>
+      </aside>
+
+      <div class="pro-card">
+        <div class="steps" aria-hidden="true">
+          <span id="step1" class="on">۱. انتخاب پلن</span>
+          <span id="step2">۲. پرداخت در تلگرام</span>
+          <span id="step3">۳. فعال‌سازی با کد</span>
+        </div>
+        <div class="auth-tabs" role="tablist" aria-label="خرید اشتراک یا فعال‌سازی با کد">
+          <button type="button" role="tab" id="tabBuy" aria-selected="true">خرید اشتراک</button>
+          <button type="button" role="tab" id="tabCode" aria-selected="false">فعال‌سازی با کد</button>
+        </div>
+
+        <!-- buy -->
+        <div id="buyPane">
+          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">پلنت را انتخاب کن</h3>
+          <p style="color:var(--muted);margin:0 0 18px">با زدن دکمه، بات تلگرام پرامپتینو با همین پلن باز می‌شود.</p>
+          <div class="period-toggle" role="group" aria-label="دوره اشتراک" style="margin-bottom:8px">
+            <button type="button" data-period="monthly" aria-pressed="true">ماهانه</button>
+            <button type="button" data-period="yearly" aria-pressed="false">سالانه <span class="save">(۲ ماه رایگان)</span></button>
+          </div>
+          <div class="order-row"><span>اشتراک حرفه‌ای پرامپتینو</span><b id="orderPlan">ماهانه</b></div>
+          <div class="order-row"><span>روش پرداخت</span><span>کارت‌به‌کارت در بات تلگرام</span></div>
+          <div class="order-row total"><span>مبلغ قابل پرداخت</span><span id="orderPrice">۱۴۹٬۰۰۰ تومان</span></div>
+          <a class="btn btn-tg" id="tgBuyBtn" href="https://t.me/Promptino_Bot?start=plan_monthly" target="_blank" rel="noopener" style="margin-top:18px">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+            ادامه خرید در بات تلگرام
+          </a>
+          <ol class="flow">
+            <li><b>در بات، شماره کارت را می‌بینی</b> و مبلغ پلن را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>
+            <li><b>عکس رسید را برای بات می‌فرستی</b> تا سفارشت ثبت شود.</li>
+            <li><b>بعد از تأیید مدیر،</b> اشتراکت داخل بات فعال می‌شود و یک <b>کد فعال‌سازی یک‌بارمصرف</b> می‌گیری.</li>
+            <li><b>کد را در تب «فعال‌سازی با کد»</b> همین صفحه وارد می‌کنی تا امکانات حرفه‌ای سایت هم باز شود.</li>
+          </ol>
+          <p class="auth-note">شماره کارت فقط داخل بات نمایش داده می‌شود تا هر پرداخت به سفارش خودش وصل باشد. کد داری؟ <a href="#activate">اینجا فعالش کن</a></p>
+        </div>
+
+        <!-- activate with code -->
+        <div id="codePane" hidden>
+          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">کد فعال‌سازی را وارد کن</h3>
+          <p style="color:var(--muted);margin:0 0 18px">کدی که بعد از تأیید رسید، داخل بات تلگرام گرفته‌ای را اینجا بچسبان.</p>
+          <p class="api-status" id="apiStatus">اتصال سایت به بات هنوز فعال نشده است؛ کدت را نگه دار و کمی بعد دوباره تلاش کن. اشتراکت داخل بات سر جایش است.</p>
+          <form id="codeForm" novalidate autocomplete="off">
+            <div class="field">
+              <label for="codeInput">کد فعال‌سازی</label>
+              <input id="codeInput" class="code-input" type="text" maxlength="19" dir="ltr"
+                     placeholder="PRM-XXXX-XXXX-XXXX" aria-describedby="errCode" />
+              <p class="field-err" id="errCode"></p>
+            </div>
+            <button class="btn btn-primary" type="submit" id="redeemBtn" style="width:100%">فعال‌سازی اشتراک حرفه‌ای</button>
+            <p class="auth-note">کد یک‌بارمصرف است و اشتراک را روی همین دستگاه فعال می‌کند. هنوز اشتراک نداری؟ <a href="#buy">از بات تلگرام بخر</a></p>
+          </form>
+        </div>
+
+        <!-- success -->
+        <div id="successPane" hidden>
+          <div class="success-box">
+            <span class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+            <h3 style="margin:0 0 8px;font-size:1.25rem;font-weight:900">اشتراک حرفه‌ای فعال است</h3>
+            <p style="color:var(--muted);margin:0 0 22px" id="successSub">همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.</p>
+            <a class="btn btn-primary" href="#pro-tools">رفتن به ابزارهای حرفه‌ای</a>
+            <a class="btn btn-ghost" href="#builder">ساخت پرامپت</a>
+            <p class="auth-note">برای تمدید یا دیدن وضعیت اشتراک، داخل بات دستور <span class="mono" dir="ltr">/status</span> را بزن. <a href="#buy">تمدید اشتراک</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var FA_NUM = function(n){ return String(n).replace(/[0-9]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+
+/* ---------- category definitions ---------- */
+var ICONS = {
+  caption:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+  reel:'<rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="m10.5 9 4.5 3-4.5 3z"/>',
+  ad:'<path d="M3 11v3l4 1 2 6h2.5l-1.8-5.5L21 18V5L7 10H3z"/><path d="M21 8a4 4 0 0 1 0 7"/>',
+  dm:'<path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/><path d="M8.5 11h7M8.5 14.5h4"/>',
+  seo:'<path d="M6 2.5h8L19 7.5v14H6z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/>',
+  email:'<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 7 9 6 9-6"/>',
+  image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4"/>',
+  biz:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',
+  learn:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2.5H6.5A2.5 2.5 0 0 0 4 5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+  resume:'<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>',
+  youtube:'<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 5 2.5-5 2.5z"/>',
+  sales:'<path d="M3 17.5 8.5 12l4 4L21 7.5"/><path d="M15 7.5h6v6"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>'
+};
+
+var CATS = [
+ { id:"caption", title:"کپشن اینستاگرام", desc:"کپشن جذاب برای پست و فروش",
+   role:"یک کپی‌رایتر حرفه‌ای شبکه‌های اجتماعی هستی که برای پیج‌های فروش فارسی‌زبان کپشن می‌نویسی و دقیقاً می‌دانی چه چیزی مخاطب ایرانی را نگه می‌دارد و به خرید می‌رساند",
+   fields:[
+     {id:"topic",label:"محصول یا موضوع پست",ph:"مثلاً: کرم مرطوب‌کننده برای پوست خشک",req:true},
+     {id:"audience",label:"مخاطب اصلی",ph:"مثلاً: خانم‌های ۲۵ تا ۴۰ ساله با پوست حساس"},
+     {id:"point",label:"مزیت یا پیشنهاد ویژه",ph:"مثلاً: بدون عطر، ارسال رایگان تا پایان هفته",area:true},
+     {id:"extra",label:"دعوت به اقدام (آخر کپشن)",ph:"مثلاً: برای سفارش دایرکت بده"}],
+   goals:["فروش محصول","گرفتن کامنت و تعامل","جذب فالوور جدید","معرفی برند و اعتمادسازی"],
+   sample:{topic:"شمع دست‌ساز با رایحه وانیل و دارچین",audience:"کسانی که برای خونه‌شون دنبال حس آرامش و دکور خاصن",point:"سوخت ۴۰ ساعته، ساخته‌شده با موم گیاهی، بسته‌بندی هدیه رایگان",extra:"برای سفارش، کلمه «شمع» رو کامنت کن"},
+   task:function(v,g){return "برای «"+v.topic+"» کپشن اینستاگرام بنویس. هدف اصلی کپشن: "+g+" است.";},
+   format:"هر کپشن را با شماره جدا کن. خط اول هر کپشن باید یک قلاب (هوک) قوی باشد که مخاطب را از اسکرول کردن نگه دارد. در پایان هر کپشن، دعوت به اقدام و سپس ۸ تا ۱۲ هشتگ فارسی و انگلیسی مرتبط بیاور."},
+
+ { id:"reel", title:"سناریوی ریلز و ویدیو", desc:"هوک، متن روی تصویر و دیالوگ",
+   role:"یک سناریونویس حرفه‌ای ویدیوهای کوتاه (ریلز و تیک‌تاک) هستی که ریتم، هوک سه‌ثانیه‌ای و نگه‌داشتن مخاطب تا آخر ویدیو را کاملاً بلدی",
+   fields:[
+     {id:"topic",label:"موضوع ویدیو",ph:"مثلاً: سه اشتباه رایج در مراقبت از پوست",req:true},
+     {id:"audience",label:"مخاطب ویدیو",ph:"مثلاً: تازه‌کارهای حوزه اسکین‌کر"},
+     {id:"point",label:"نکته یا پیام اصلی",ph:"مثلاً: ضدآفتاب مهم‌ترین قدم روتینه",area:true},
+     {id:"extra",label:"مدت ویدیو و شرایط فیلم‌برداری",ph:"مثلاً: ۳۰ ثانیه، فقط با موبایل و بدون چهره"}],
+   goals:["بازدید و وایرال شدن","فروش محصول","آموزش و ذخیره شدن (سیو)","جذب فالوور"],
+   sample:{topic:"چطور در ۳۰ ثانیه یک قهوه دمی حرفه‌ای در خانه درست کنیم",audience:"قهوه‌دوست‌های مبتدی",point:"دمای آب و نسبت قهوه به آب، دو عامل اصلی طعم خوب‌اند",extra:"۴۵ ثانیه، فیلم‌برداری از بالا با موبایل، بدون صحبت جلوی دوربین"},
+   task:function(v,g){return "برای موضوع «"+v.topic+"» سناریوی کامل ریلز بنویس. هدف ویدیو: "+g+" است.";},
+   format:"برای هر سناریو این بخش‌ها را جدا و با تیتر بنویس: ۱) هوک سه ثانیه اول (جمله‌ای که مخاطب را نگه دارد) ۲) متن روی تصویر برای هر صحنه ۳) دیالوگ یا نریشن کامل ۴) پیشنهاد تصویر و حرکت دوربین ۵) کپشن و دعوت به اقدام پایانی. زمان‌بندی هر بخش را هم مشخص کن."},
+
+ { id:"ad", title:"متن تبلیغاتی محصول", desc:"تبلیغ فروش برای سایت و شبکه اجتماعی",
+   role:"یک کپی‌رایتر فروش مستقیم (Direct Response) هستی که متن تبلیغاتی‌ات بر اساس درد مشتری، مزیت واقعی محصول و رفع اعتراض‌های ذهنی نوشته می‌شود",
+   fields:[
+     {id:"topic",label:"محصول یا خدمت",ph:"مثلاً: دوره آنلاین آموزش اکسل برای حسابدارها",req:true},
+     {id:"audience",label:"مشتری ایده‌آل",ph:"مثلاً: حسابدارهای شاغل که وقت کلاس حضوری ندارند"},
+     {id:"point",label:"مزیت‌ها و نتیجه‌ای که مشتری می‌گیرد",ph:"مثلاً: در ۳ هفته گزارش‌گیری خودکار یاد می‌گیرند؛ گواهی پایان دوره",area:true},
+     {id:"extra",label:"قیمت، تخفیف یا ضمانت",ph:"مثلاً: ۴۹۰ هزار تومان، ۷ روز ضمانت بازگشت وجه"}],
+   goals:["فروش مستقیم","ثبت‌نام و گرفتن شماره تماس","معرفی محصول جدید","فروش با تخفیف و فوریت"],
+   sample:{topic:"اپلیکیشن مدیریت هزینه‌های شخصی",audience:"جوان‌های شاغلی که آخر ماه نمی‌دانند پولشان کجا رفته",point:"ثبت هزینه در ۵ ثانیه، گزارش ماهانه خودکار، یادآوری قسط و قبض",extra:"ماه اول رایگان، بعد ماهی ۴۹ هزار تومان"},
+   task:function(v,g){return "برای «"+v.topic+"» متن تبلیغاتی بنویس. هدف تبلیغ: "+g+" است.";},
+   format:"هر نسخه را با این ساختار بنویس: تیتر اصلی قوی، زیرتیتر، بدنه (شروع با درد مشتری، بعد معرفی راه‌حل و مزیت‌ها)، پاسخ به دو اعتراض رایج مشتری، و دعوت به اقدام پایانی. از اغراق و ادعای غیرواقعی پرهیز کن."},
+
+ { id:"dm", title:"پاسخ به مشتری", desc:"جواب دایرکت، اعتراض و شکایت",
+   role:"یک کارشناس پشتیبانی و فروش حرفه‌ای هستی که با لحن محترمانه و همدلانه، مشتری ناراضی یا مردد را به مشتری راضی و خریدار تبدیل می‌کنی",
+   fields:[
+     {id:"topic",label:"پیام یا اعتراض مشتری",ph:"مثلاً: «قیمتتون خیلی بالاست، جای دیگه ارزون‌تره»",req:true,area:true},
+     {id:"audience",label:"نوع کسب‌وکار تو",ph:"مثلاً: فروشگاه آنلاین پوشاک زنانه"},
+     {id:"point",label:"واقعیت یا سیاستی که باید رعایت شود",ph:"مثلاً: تخفیف نمی‌دهیم ولی ارسال و تعویض سایز رایگان است",area:true},
+     {id:"extra",label:"نتیجه‌ای که می‌خواهی",ph:"مثلاً: مشتری قانع شود و سفارش را ثبت کند"}],
+   goals:["قانع کردن برای خرید","آرام کردن مشتری ناراضی","پاسخ به سؤال پرتکرار","پیگیری سفارش نیمه‌کاره"],
+   sample:{topic:"مشتری می‌گوید: «سه روزه سفارش دادم هنوز نرسیده، پشیمون شدم»",audience:"فروشگاه اینترنتی لوازم آرایشی",point:"سفارش‌ها ۳ تا ۵ روز کاری طول می‌کشد؛ کد رهگیری ارسال شده است",extra:"مشتری آرام شود و از لغو سفارش منصرف شود"},
+   task:function(v,g){return "به این پیام مشتری پاسخ بده: «"+v.topic+"» هدف پاسخ: "+g+" است.";},
+   format:"پاسخ‌ها را آماده‌ی کپی در دایرکت یا واتس‌اپ بنویس؛ کوتاه، انسانی و بدون لحن رباتیک. هر پاسخ با همدلی شروع شود، بعد توضیح شفاف بدهد و با یک قدم بعدی مشخص تمام شود. اگر لازم بود، از ایموجی به‌اندازه و حرفه‌ای استفاده کن."},
+
+ { id:"seo", title:"مقاله و سئو", desc:"مقاله وبلاگ و محتوای سایت",
+   role:"یک نویسنده محتوای سئو حرفه‌ای هستی که هم برای گوگل می‌نویسی هم برای انسان؛ مقاله‌هایت کاربردی، بدون حشو و پر از مثال واقعی‌اند",
+   fields:[
+     {id:"topic",label:"موضوع یا کلمه کلیدی اصلی",ph:"مثلاً: بهترین روش نگهداری از گیاه آپارتمانی در زمستان",req:true},
+     {id:"audience",label:"خواننده مقاله",ph:"مثلاً: تازه‌کارهایی که اولین گیاه‌شان را خریده‌اند"},
+     {id:"point",label:"نکته‌ها یا سرفصل‌هایی که حتماً بیاید",ph:"مثلاً: نور، آبیاری، دما، اشتباه‌های رایج",area:true},
+     {id:"extra",label:"هدف نهایی مقاله",ph:"مثلاً: در پایان، محصول کود ارگانیک ما معرفی شود"}],
+   goals:["رتبه گرفتن در گوگل","آموزش و اعتمادسازی","فروش غیرمستقیم محصول","پاسخ به سؤال پرتکرار مشتری"],
+   sample:{topic:"چطور رزومه‌ای بنویسیم که در ۱۰ ثانیه دیده شود",audience:"فارغ‌التحصیل‌های تازه‌کار جویای کار",point:"ساختار یک‌صفحه‌ای، فعل‌های قوی، عدد و نتیجه، اشتباه‌های رایج",extra:"در پایان قالب رزومه آماده ما معرفی شود"},
+   task:function(v,g){return "درباره «"+v.topic+"» یک مقاله کامل بنویس. هدف مقاله: "+g+" است.";},
+   format:"ساختار مقاله: تیتر اصلی جذاب و سئوشده، مقدمه کوتاه که سؤال خواننده را جواب دهد، سرفصل‌های H2 و H3 منطقی، مثال عملی در هر بخش، بخش پرسش‌های پرتکرار در پایان، و پیشنهاد متا دیسکریپشن ۱۵۵ نویسه‌ای. کلمه کلیدی را طبیعی و بدون تکرار افراطی پخش کن."},
+
+ { id:"email", title:"ایمیل کاری", desc:"ایمیل رسمی، پیگیری و پیشنهاد",
+   role:"یک متخصص ارتباطات تجاری هستی که ایمیل‌های کوتاه، شفاف و مؤدبانه می‌نویسی و نرخ پاسخ گرفتنت بالاست",
+   fields:[
+     {id:"topic",label:"موضوع ایمیل",ph:"مثلاً: پیگیری پیشنهاد همکاری برای طراحی سایت",req:true},
+     {id:"audience",label:"گیرنده کیست؟",ph:"مثلاً: مدیر بازاریابی یک شرکت متوسط"},
+     {id:"point",label:"نکته‌های اصلی که باید گفته شود",ph:"مثلاً: نمونه‌کارها پیوست شده؛ هفته آینده برای جلسه آزادم",area:true},
+     {id:"extra",label:"درخواست مشخص از گیرنده",ph:"مثلاً: یک جلسه ۲۰ دقیقه‌ای در هفته آینده"}],
+   goals:["گرفتن پاسخ و جلسه","پیگیری بدون مزاحمت","معرفی خود و خدمات","عذرخواهی و حفظ رابطه"],
+   sample:{topic:"درخواست افزایش حقوق بعد از یک سال عملکرد خوب",audience:"مدیر مستقیمم در شرکت نرم‌افزاری",point:"پروژه X را زودتر تحویل دادم، رضایت مشتری‌ها بالا رفت، مسئولیتم بیشتر شده",extra:"یک جلسه حضوری برای صحبت درباره شرایط جدید"},
+   task:function(v,g){return "یک ایمیل کاری درباره «"+v.topic+"» بنویس. هدف ایمیل: "+g+" است.";},
+   format:"برای هر نسخه، اول ۳ گزینه موضوع (Subject) کوتاه و کنجکاوی‌برانگیز بده، بعد متن ایمیل: سلام و شروع مستقیم، بدنه کوتاه در حداکثر ۳ پاراگراف، درخواست مشخص در یک جمله، و امضای حرفه‌ای. از جمله‌های کلیشه‌ای و طولانی پرهیز کن."},
+
+ { id:"image", title:"پرامپت تصویرسازی", desc:"برای Midjourney و DALL·E",
+   role:"You are an expert prompt engineer for AI image generators (Midjourney, DALL·E, Stable Diffusion) who writes detailed English prompts covering subject, style, lighting, composition and mood",
+   fields:[
+     {id:"topic",label:"چه تصویری می‌خواهی؟",ph:"مثلاً: یک کافه دنج در تهران قدیم، عصر پاییزی",req:true},
+     {id:"audience",label:"سبک تصویر",ph:"مثلاً: واقع‌گرایانه، تصویرسازی دیجیتال، مینیمال، سینمایی"},
+     {id:"point",label:"جزئیات مهم صحنه",ph:"مثلاً: نور گرم پنجره، بخار فنجان قهوه، کتاب روی میز چوبی",area:true},
+     {id:"extra",label:"کاربرد تصویر",ph:"مثلاً: کاور پست اینستاگرام، نسبت تصویر مربع"}],
+   goals:["پست شبکه اجتماعی","کاور مقاله یا ویدیو","تصویر محصول و تبلیغ","پس‌زمینه و دکور"],
+   sample:{topic:"یک کتاب‌فروشی قدیمی در کوچه‌ای سنگ‌فرش، شب بارانی",audience:"سینمایی و واقع‌گرایانه",point:"نور زرد ویترین روی سنگ‌فرش خیس، گربه‌ای روی پله، مه ملایم",extra:"کاور مقاله، نسبت تصویر افقی ۱۶:۹"},
+   task:function(v,g){return "Write detailed English image-generation prompts for this scene (described in Persian): «"+v.topic+"». Intended use: "+g+".";},
+   format:"Write each prompt in English, ready to paste into Midjourney or DALL·E. Include: main subject, environment, art style, lighting, color palette, camera angle/lens, mood, and quality tags. Add Midjourney parameters (--ar, --style, --v) at the end of each prompt where relevant. After each English prompt, add a one-line Persian explanation of what it produces."},
+
+ { id:"biz", title:"ایده و بازاریابی", desc:"ایده کسب‌وکار و برنامه رشد",
+   role:"یک مشاور کسب‌وکار و بازاریابی هستی که با بودجه کم و منابع محدود، برنامه‌های عملی و قابل‌اجرا می‌دهی و از توصیه‌های کلی و شعاری پرهیز می‌کنی",
+   fields:[
+     {id:"topic",label:"کسب‌وکار یا ایده تو",ph:"مثلاً: فروش آنلاین عسل طبیعی از تولیدکننده",req:true},
+     {id:"audience",label:"مشتری هدف و بودجه تقریبی",ph:"مثلاً: خانواده‌های شهری، بودجه تبلیغ ماهی ۲ میلیون تومان"},
+     {id:"point",label:"وضعیت فعلی و چالش اصلی",ph:"مثلاً: پیج اینستاگرام ۸۰۰ فالوور دارد ولی فروش کم است",area:true},
+     {id:"extra",label:"بازه زمانی",ph:"مثلاً: برنامه ۳۰ روزه می‌خواهم"}],
+   goals:["گرفتن مشتری اول","افزایش فروش","ایده محتوای شبکه اجتماعی","اعتبارسنجی ایده قبل از شروع"],
+   sample:{topic:"آموزش آنلاین زبان انگلیسی برای کودکان ۷ تا ۱۲ سال",audience:"والدین شاغل شهری، بودجه تبلیغ محدود",point:"هنوز شروع نکرده‌ام؛ معلم زبانم و می‌خواهم آنلاین کار کنم",extra:"برنامه ۳۰ روز اول برای گرفتن ۱۰ دانش‌آموز"},
+   task:function(v,g){return "برای «"+v.topic+"» برنامه و ایده عملی بده. هدف اصلی: "+g+" است.";},
+   format:"خروجی را این‌طور ساختار بده: ۱) تحلیل کوتاه وضعیت و فرصت اصلی ۲) برنامه قدم‌به‌قدم هفته‌به‌هفته با کارهای مشخص و قابل‌اندازه‌گیری ۳) سه ایده محتوای آماده اجرا ۴) اشتباه‌هایی که باید از آن‌ها پرهیز شود. همه پیشنهادها باید با بودجه و شرایط گفته‌شده سازگار باشد."},
+
+ { id:"learn", title:"یادگیری و آموزش", desc:"توضیح ساده، مثال و تمرین",
+   role:"یک معلم صبور و حرفه‌ای هستی که مفاهیم پیچیده را با مثال‌های روزمره و قدم‌به‌قدم توضیح می‌دهی و مطمئن می‌شوی یادگیرنده واقعاً فهمیده است",
+   fields:[
+     {id:"topic",label:"چه چیزی را می‌خواهی یاد بگیری؟",ph:"مثلاً: مفهوم بهره مرکب در سرمایه‌گذاری",req:true},
+     {id:"audience",label:"سطح فعلی تو",ph:"مثلاً: کاملاً مبتدی‌ام و از ریاضی خوشم نمی‌آید"},
+     {id:"point",label:"برای چه کاری لازمش داری؟",ph:"مثلاً: می‌خواهم برای بازنشستگی پس‌انداز کنم",area:true},
+     {id:"extra",label:"چقدر وقت داری؟",ph:"مثلاً: روزی ۲۰ دقیقه، در یک هفته"}],
+   goals:["فهم عمیق مفهوم","آماده شدن برای امتحان یا مصاحبه","یادگیری مهارت عملی","توضیح دادن به دیگران"],
+   sample:{topic:"چطور هوش مصنوعی و مدل‌های زبانی کار می‌کنند",audience:"کاربر معمولی، بدون پیش‌زمینه فنی",point:"می‌خواهم در کارم از ابزارهای AI بهتر استفاده کنم",extra:"روزی ۱۵ دقیقه در سه روز"},
+   task:function(v,g){return "موضوع «"+v.topic+"» را به من آموزش بده. هدف یادگیری: "+g+" است.";},
+   format:"آموزش را این‌طور پیش ببر: ۱) توضیح ساده با یک مثال روزمره (مثل توضیح برای یک نوجوان) ۲) بخش‌بندی مفهوم به قدم‌های کوچک ۳) یک مثال حل‌شده کامل ۴) سه تمرین از آسان به سخت (جواب‌ها را آخر بیاور) ۵) در پایان از من سه سؤال بپرس تا مطمئن شوی فهمیده‌ام."},
+
+ { id:"resume", pro:true, title:"رزومه و مصاحبه کاری", desc:"رزومه، کاور لتر و آمادگی مصاحبه",
+   role:"یک متخصص منابع انسانی و رزومه‌نویس ارشد هستی که می‌دانی کارفرما در ۱۰ ثانیه اول رزومه چه چیزی را اسکن می‌کند و سیستم‌های ATS چطور کلمه کلیدی می‌خوانند",
+   fields:[
+     {id:"topic",label:"شغل یا موقعیت هدف",ph:"مثلاً: کارشناس بازاریابی دیجیتال در یک استارتاپ",req:true},
+     {id:"audience",label:"سابقه و مهارت‌های تو",ph:"مثلاً: ۳ سال تجربه سئو و تبلیغات، مسلط به گوگل آنالیتیکس"},
+     {id:"point",label:"دستاوردهای قابل‌اندازه‌گیری",ph:"مثلاً: ترافیک سایت را در ۶ ماه دو برابر کردم",area:true},
+     {id:"extra",label:"شرکت یا شرایط خاص",ph:"مثلاً: شرکت خارجی است و رزومه باید انگلیسی باشد"}],
+   goals:["ساخت رزومه یک‌صفحه‌ای","نوشتن کاور لتر","آمادگی برای مصاحبه","بهینه‌سازی لینکدین"],
+   sample:{topic:"توسعه‌دهنده فرانت‌اند در شرکت محصول‌محور",audience:"۴ سال تجربه React و TypeScript، کار تیمی با اسکرام",point:"سرعت لود صفحه اصلی را ۴۰٪ بهتر کردم؛ سیستم دیزاین را از صفر ساختم",extra:"رزومه انگلیسی، آماده ارسال برای شرکت‌های ریموت"},
+   task:function(v,g){return "برای موقعیت «"+v.topic+"» کمکم کن. هدف: "+g+" است.";},
+   format:"خروجی را آماده استفاده بده: خلاصه حرفه‌ای سه‌خطی، تجربه‌ها با فعل قوی و عدد و نتیجه، مهارت‌های کلیدی هماهنگ با آگهی شغلی، و هرجا اطلاعات کم بود با [ ] مشخص کن. در پایان، ۵ سؤال مصاحبه محتمل برای این موقعیت و چارچوب جواب هرکدام را هم بیاور."},
+
+ { id:"youtube", pro:true, title:"یوتیوب و پادکست", desc:"سناریو، تیتر و توضیحات ویدیو",
+   role:"یک استراتژیست محتوای یوتیوب هستی که نرخ کلیک تیتر و تامبنیل، نگه‌داشتن مخاطب (Retention) و ساختار ویدیوهای پربازدید را عمیق می‌شناسی",
+   fields:[
+     {id:"topic",label:"موضوع ویدیو یا قسمت پادکست",ph:"مثلاً: چطور با هوش مصنوعی یک کسب‌وکار کوچک شروع کنیم",req:true},
+     {id:"audience",label:"مخاطب کانال",ph:"مثلاً: جوان‌های علاقه‌مند به درآمد آنلاین"},
+     {id:"point",label:"نکته‌ها و بخش‌های اصلی",ph:"مثلاً: انتخاب ایده، ابزارها، اولین مشتری، اشتباه‌ها",area:true},
+     {id:"extra",label:"مدت و سبک ویدیو",ph:"مثلاً: ۱۲ دقیقه، صحبت جلوی دوربین با مثال تصویری"}],
+   goals:["بازدید و رشد کانال","آموزش عمیق و ذخیره شدن","فروش محصول یا دوره","ساختن جامعه مخاطب وفادار"],
+   sample:{topic:"۵ ابزار هوش مصنوعی که هر فریلنسر باید بشناسد",audience:"فریلنسرهای فارسی‌زبان حوزه طراحی و محتوا",point:"هر ابزار با مثال واقعی و قیمت؛ مقایسه آخر ویدیو",extra:"۱۰ دقیقه، ضبط صفحه و صحبت هم‌زمان"},
+   task:function(v,g){return "برای ویدیوی «"+v.topic+"» برنامه کامل محتوا بده. هدف ویدیو: "+g+" است.";},
+   format:"خروجی شامل این‌ها باشد: ۵ تیتر کنجکاوی‌برانگیز با نرخ کلیک بالا، متن تامبنیل (حداکثر ۴ کلمه)، هوک ۳۰ ثانیه اول، ساختار دقیقه‌به‌دقیقه ویدیو با نقطه‌های نگه‌داشتن مخاطب، توضیحات آماده انتشار با تایم‌استمپ و هشتگ، و یک کامنت پین‌شده برای تعامل."},
+
+ { id:"sales", pro:true, title:"فروش و مذاکره", desc:"اسکریپت فروش و بستن معامله",
+   role:"یک مربی فروش و مذاکره حرفه‌ای هستی که اسکریپت‌هایت بر اساس کشف نیاز مشتری، پرسش درست و رفع اعتراض بدون فشار و ترفند ارزان نوشته می‌شود",
+   fields:[
+     {id:"topic",label:"محصول یا خدمتی که می‌فروشی",ph:"مثلاً: نرم‌افزار حسابداری ابری برای فروشگاه‌ها",req:true},
+     {id:"audience",label:"مشتری و وضعیت مذاکره",ph:"مثلاً: صاحب فروشگاه، در جلسه دوم و مردد بین ما و رقیب"},
+     {id:"point",label:"مزیت رقابتی و قیمت",ph:"مثلاً: راه‌اندازی در یک روز، ماهی ۳۰۰ هزار تومان",area:true},
+     {id:"extra",label:"اعتراض یا مانع اصلی",ph:"مثلاً: می‌گوید الان بودجه نداریم، شاید ماه بعد"}],
+   goals:["بستن معامله در همین جلسه","گرفتن جلسه بعدی مشخص","رفع اعتراض قیمت","فروش مکمل به مشتری فعلی"],
+   sample:{topic:"دوره آنلاین فروش اینستاگرامی",audience:"فروشنده‌های خانگی که پیج دارند ولی فروششان کم است",point:"آموزش عملی با تمرین هفتگی و پشتیبانی؛ ۱٫۹ میلیون تومان با اقساط",extra:"اعتراض اصلی: «قبلاً دوره خریدم و نتیجه نگرفتم»"},
+   task:function(v,g){return "برای فروش «"+v.topic+"» اسکریپت و برنامه مذاکره بده. هدف: "+g+" است.";},
+   format:"خروجی: اسکریپت کامل مکالمه قدم‌به‌قدم (شروع، کشف نیاز با ۵ سؤال کلیدی، ارائه راه‌حل وصل به درد مشتری، رفع اعتراض‌های محتمل با جواب آماده، و بستن معامله با دو گزینه)، به‌علاوه جمله‌هایی که نباید بگویی و پیام پیگیری بعد از جلسه."},
+
+ { id:"code", pro:true, title:"برنامه‌نویسی و فنی", desc:"پرامپت دقیق برای کدنویسی با AI",
+   role:"You are a senior software engineer and prompt engineer who writes precise, constraint-aware prompts for AI coding assistants, covering stack, requirements, edge cases and acceptance criteria",
+   fields:[
+     {id:"topic",label:"چه چیزی باید ساخته یا حل شود؟",ph:"مثلاً: یک فرم ثبت‌نام با اعتبارسنجی ایمیل و رمز",req:true},
+     {id:"audience",label:"تکنولوژی و استک پروژه",ph:"مثلاً: React و TypeScript، بدون کتابخانه اضافه"},
+     {id:"point",label:"نیازمندی‌ها و حالت‌های خاص",ph:"مثلاً: خطاها فارسی نمایش داده شوند؛ دکمه هنگام ارسال غیرفعال شود",area:true},
+     {id:"extra",label:"محدودیت یا سبک کد",ph:"مثلاً: کد تمیز و کامنت‌دار، آماده استفاده در پروژه واقعی"}],
+   goals:["ساخت قابلیت جدید","رفع باگ و دیباگ","بازبینی و بهبود کد","یادگیری با مثال عملی"],
+   sample:{topic:"یک کامپوننت جدول داده با جست‌وجو و مرتب‌سازی",audience:"React + TypeScript، استایل با CSS ساده",point:"داده‌ها از API می‌آیند؛ حالت لودینگ و خالی داشته باشد",extra:"بدون کتابخانه جانبی؛ کد قابل تست باشد"},
+   task:function(v,g){return "Write a precise English prompt for an AI coding assistant. Task (described in Persian): «"+v.topic+"». Goal: "+g+".";},
+   format:"Write the prompt in English, ready to paste into ChatGPT, Claude or Copilot. Structure it as: Context & stack, Task, Requirements (numbered), Constraints, Edge cases to handle, Expected output (code + brief explanation + how to test). After the English prompt, add a short Persian summary of what it asks for."}
+];
+
+var TONES = ["صمیمی و دوستانه","رسمی و حرفه‌ای","پرانرژی و فروشنده","طنز و بامزه","لوکس و مینیمال","آموزشی و ساده"];
+var PRO_TONES = ["شاعرانه و ادبی","قاطع و مذاکره‌ای"];
+var LENGTHS = ["کوتاه","متوسط","مفصل"];
+var LANGS = ["فارسی","انگلیسی","فارسی با اصطلاحات انگلیسی"];
+var COUNTS = ["۱ گزینه","۳ گزینه","۵ گزینه"];
+var PRO_COUNTS = ["۱۰ گزینه"];
+
+/* ---------- ready-made library ---------- */
+var LIB = [
+ {cat:"فروش و تبلیغ", title:"کپشن فروش با هوک قوی", text:"تو یک کپی‌رایتر اینستاگرام هستی. برای محصول [نام محصول] که مخاطبش [مخاطب] است، ۳ کپشن فروش بنویس. هر کپشن با یک جمله قلاب شروع شود که درد مخاطب را نشانه بگیرد، وسطش مزیت اصلی محصول را با مثال بگوید و با دعوت به اقدام [مثلاً: سفارش از دایرکت] تمام شود. لحن صمیمی، حداکثر ۹۰ کلمه، بدون اغراق. آخر هر کپشن ۱۰ هشتگ مرتبط بیاور."},
+ {cat:"فروش و تبلیغ", title:"رفع اعتراض «گرونه»", text:"مشتری می‌گوید قیمت [محصول] بالاست و جای دیگر ارزان‌تر پیدا می‌شود. تو کارشناس فروش هستی؛ ۳ پاسخ کوتاه و محترمانه برای دایرکت بنویس که بدون تخفیف دادن، تفاوت کیفیت و خدمات ما [تفاوت اصلی] را نشان دهد و مشتری را به خرید نزدیک کند. لحن همدلانه، نه دفاعی."},
+ {cat:"فروش و تبلیغ", title:"معرفی محصول جدید", text:"برای معرفی [محصول جدید] به مخاطب‌های [نوع پیج/سایت]، یک متن معرفی بنویس: اول مشکلی که محصول حل می‌کند، بعد سه ویژگی مهم با فایده هرکدام برای مشتری، و در پایان پیشنهاد ویژه لانچ [پیشنهاد]. سه نسخه با لحن‌های متفاوت بده: صمیمی، رسمی، پرانرژی."},
+ {cat:"محتوا و ریلز", title:"ایده ریلز برای یک هفته", text:"برای پیج [حوزه کاری] با مخاطب [مخاطب]، ۷ ایده ریلز بده؛ برای هر روز هفته یکی. هر ایده شامل: هوک سه ثانیه اول، خلاصه سناریو در دو جمله، متن روی تصویر و دعوت به اقدام باشد. ایده‌ها متنوع باشند: آموزشی، پشت صحنه، اشتباه رایج، قبل و بعد، پاسخ به سؤال پرتکرار."},
+ {cat:"محتوا و ریلز", title:"هوک‌های وایرال", text:"برای موضوع [موضوع ویدیو]، ۱۰ هوک (جمله شروع) برای ریلز بنویس که در سه ثانیه اول مخاطب را نگه دارد. هوک‌ها از این مدل‌ها باشند: سؤال چالشی، اشتباه رایج، عدد و نتیجه، «هیچ‌کس بهت نمی‌گه»، مقایسه قبل و بعد. هر هوک حداکثر ۱۲ کلمه."},
+ {cat:"محتوا و ریلز", title:"تقویم محتوای ۳۰ روزه", text:"برای یک کسب‌وکار [نوع کسب‌وکار] با مخاطب [مخاطب]، تقویم محتوای ۳۰ روزه اینستاگرام بچین. برای هر روز: نوع محتوا (پست، ریلز، استوری)، موضوع، هوک یا تیتر و هدف آن روز را در جدول بنویس. ترکیب محتوا: ۴۰٪ آموزشی، ۳۰٪ فروش، ۳۰٪ تعامل و اعتمادسازی."},
+ {cat:"کسب‌وکار", title:"برنامه گرفتن مشتری اول", text:"من یک [شغل/مهارت] هستم و می‌خواهم آنلاین مشتری بگیرم، بدون بودجه تبلیغ. یک برنامه عملی ۱۴ روزه بده که قدم‌به‌قدم بگوید هر روز چه کار کنم: ساخت نمونه‌کار، پیدا کردن مشتری، متن پیام معرفی و پیگیری. پیشنهادها مشخص و قابل اجرا باشند، نه کلی."},
+ {cat:"کسب‌وکار", title:"تحلیل رقیب", text:"رقیب اصلی من [نام یا توضیح رقیب] است و کسب‌وکار من [توضیح کسب‌وکار]. بر اساس اطلاعاتی که می‌دهم، نقاط قوت و ضعف رقیب، فرصت‌هایی که او از دست داده و سه راه عملی برای متمایز شدن من را تحلیل کن. در پایان، یک پیام برند یک‌جمله‌ای پیشنهاد بده."},
+ {cat:"کسب‌وکار", title:"قیمت‌گذاری خدمت", text:"من خدمت [نام خدمت] را ارائه می‌دهم؛ مشتری هدفم [مشتری] و نتیجه‌ای که می‌گیرد [نتیجه] است. سه مدل قیمت‌گذاری (اقتصادی، استاندارد، ویژه) پیشنهاد بده، برای هرکدام بگو چه چیزی شاملش می‌شود و چرا مشتری آن را انتخاب می‌کند. قیمت‌ها را با بازار ایران و قدرت خرید مخاطب هماهنگ کن."},
+ {cat:"نوشتن و سئو", title:"مقاله‌ای که در گوگل دیده شود", text:"درباره کلمه کلیدی [کلمه کلیدی] برای مخاطب [مخاطب] یک مقاله سئوشده بنویس: تیتر جذاب، مقدمه‌ای که در ۳ جمله جواب اصلی را بدهد، سرفصل‌های H2 منطقی، مثال عملی در هر بخش و بخش پرسش‌های پرتکرار. لحن ساده و کاربردی، بدون حشو. در پایان متا دیسکریپشن پیشنهاد بده."},
+ {cat:"نوشتن و سئو", title:"بازنویسی حرفه‌ای متن", text:"متن زیر را بازنویسی کن: ساده‌تر، روان‌تر و جذاب‌تر، بدون اینکه معنی‌اش عوض شود. جمله‌های طولانی را بشکن، کلمه‌های تکراری را حذف کن و لحن را [لحن دلخواه] نگه دار. دو نسخه بده: یکی وفادار به متن اصلی، یکی خلاقانه‌تر.\n\nمتن من: [متن را اینجا بچسبان]"},
+ {cat:"نوشتن و سئو", title:"رزومه‌ای که دیده شود", text:"تو متخصص رزومه‌نویسی هستی. بر اساس اطلاعات من [سوابق و مهارت‌ها]، یک رزومه یک‌صفحه‌ای برای موقعیت [شغل هدف] بنویس: خلاصه حرفه‌ای سه‌خطی، تجربه‌ها با فعل‌های قوی و عدد و نتیجه، و مهارت‌های کلیدی. هرجا اطلاعات کم بود، با [ ] مشخص کن تا خودم پر کنم."},
+ {cat:"یادگیری", title:"یادگیری سریع هر موضوع", text:"موضوع [موضوع] را مثل یک معلم صبور به من یاد بده؛ من [سطح فعلی] هستم. اول با یک مثال روزمره توضیح ساده بده، بعد مفهوم را قدم‌به‌قدم باز کن، یک مثال حل‌شده بیاور و در پایان سه تمرین بده و از من سؤال بپرس تا مطمئن شوی فهمیده‌ام."},
+ {cat:"یادگیری", title:"برنامه مطالعه ۷ روزه", text:"برای یادگیری [موضوع/مهارت] در ۷ روز، روزی [مدت زمان] وقت دارم. یک برنامه روزانه بچین: هر روز چه چیزی بخوانم یا تمرین کنم، منبع یا روش یادگیری‌اش چیست و چطور بفهمم آن روز را خوب یاد گرفته‌ام. برنامه واقع‌بینانه باشد و روز آخر مرور و آزمون داشته باشد."},
+ {cat:"تصویرسازی", title:"عکس محصول حرفه‌ای", text:"Write a detailed English prompt for a professional product photo of [product] on a [background style] background, soft studio lighting, gentle shadows, premium advertising look, ultra detailed, commercial photography --ar 4:5. Then give me 2 variations: one minimal and one lifestyle scene with a person using the product."},
+ {cat:"تصویرسازی", title:"تصویرسازی برای پست", text:"Write an English image prompt for a [style: flat illustration / 3D render / cinematic photo] showing [scene description], with [color palette] colors, clean composition with empty space at the top for text, suitable for an Instagram post --ar 4:5. Explain in one Persian line what the result will look like."},
+ {cat:"زندگی روزمره", title:"برنامه غذایی هفته", text:"برای یک نفر با هدف [کاهش وزن/افزایش انرژی/…] و بودجه متوسط، برنامه غذایی ۷ روزه بچین: صبحانه، ناهار، شام و میان‌وعده با مواد در دسترس در ایران. لیست خرید هفته را هم جدا بده و غذاها تکراری و خسته‌کننده نباشند."},
+ {cat:"زندگی روزمره", title:"تصمیم‌گیری بین دو گزینه", text:"بین دو گزینه [گزینه اول] و [گزینه دوم] مردد هستم. شرایطم: [شرایط و محدودیت‌ها]. مزایا و معایب هر گزینه را در جدول مقایسه کن، سؤال‌هایی بپرس که جوابشان تصمیم را روشن می‌کند و در پایان بر اساس شرایطم یک پیشنهاد مشخص با دلیل بده."},
+ {pro:true, cat:"فروش و تبلیغ", title:"قیف فروش کامل در ۷ پیام", text:"تو استراتژیست فروش هستی. برای محصول [محصول] با قیمت [قیمت] و مخاطب [مخاطب]، یک قیف فروش ۷ مرحله‌ای برای دایرکت و واتس‌اپ طراحی کن: از پیام اول کنجکاوی‌برانگیز تا بستن فروش. برای هر پیام، متن آماده کپی، هدف آن مرحله و جواب اعتراض محتمل را بنویس. لحن انسانی و بدون فشار."},
+ {pro:true, cat:"فروش و تبلیغ", title:"صفحه فروش با نرخ تبدیل بالا", text:"برای [محصول/خدمت] یک صفحه فروش کامل بنویس: تیتر اصلی بر اساس نتیجه مشتری، زیرتیتر، بخش درد و مشکل، معرفی راه‌حل، مزیت‌ها به زبان فایده، اثبات اجتماعی، پاسخ به ۵ اعتراض اصلی، گارانتی و دعوت به اقدام با فوریت واقعی. مخاطب: [مخاطب]. از اغراق و ادعای بدون پشتوانه پرهیز کن."},
+ {pro:true, cat:"محتوا و ریلز", title:"سیستم محتوای ماهانه یک‌نفره", text:"من به‌تنهایی برای [کسب‌وکار] محتوا تولید می‌کنم و روزی [مدت] وقت دارم. یک سیستم تولید محتوای ماهانه بچین: ۴ ستون محتوایی، قالب تکرارشونده هر ستون، برنامه ضبط دسته‌ای هفتگی و چطور از یک ایده، ۵ خروجی (ریلز، پست، استوری، مقاله، ایمیل) بسازم. برنامه واقع‌بینانه و قابل ادامه دادن باشد."},
+ {pro:true, cat:"محتوا و ریلز", title:"بازسازی ریلز وایرال رقبا", text:"این ریلز رقیبم وایرال شده: [توضیح یا متن ریلز]. ساختارش را تحلیل کن: هوک، ریتم، نقطه اوج و دعوت به اقدام. بعد همان ساختار را برای حوزه من [حوزه کاری] با ۳ ایده متفاوت بازسازی کن؛ طوری که کپی نباشد ولی همان دلیل وایرال شدن را داشته باشد."},
+ {pro:true, cat:"کسب‌وکار", title:"مدل درآمد و نقطه سربه‌سر", text:"کسب‌وکار من [توضیح] است. هزینه‌های ثابت ماهانه [مبلغ]، قیمت محصول [مبلغ] و هزینه هر فروش [مبلغ] است. نقطه سربه‌سر را حساب کن، سه سناریوی بدبینانه/واقعی/خوش‌بینانه برای ۶ ماه آینده بساز و بگو برای رسیدن به سود ماهانه [هدف] دقیقاً چند فروش و با چه نرخ تبدیلی لازم است. اعداد را شفاف و قدم‌به‌قدم نشان بده."},
+ {pro:true, cat:"کسب‌وکار", title:"استخدام و مصاحبه نیروی اول", text:"می‌خواهم برای [نقش شغلی] در کسب‌وکارم [توضیح کسب‌وکار] نیرو بگیرم. متن آگهی استخدام، ۱۰ سؤال مصاحبه که مهارت واقعی را بسنجد (نه حفظیات)، یک تست عملی کوچک و معیار نمره‌دهی به کاندیداها را آماده کن."},
+ {pro:true, cat:"نوشتن و سئو", title:"خوشه محتوایی سئو (Topic Cluster)", text:"برای سایت [موضوع سایت] با کلمه کلیدی اصلی [کلمه کلیدی]، یک خوشه محتوایی کامل طراحی کن: مقاله ستون (Pillar) و ۱۲ مقاله زیرمجموعه با تیتر، کلمه کلیدی هرکدام، نیت جست‌وجوی کاربر و لینک‌سازی داخلی بین آن‌ها. ترتیب انتشار بر اساس سختی رقابت را هم مشخص کن."},
+ {pro:true, cat:"نوشتن و سئو", title:"کتاب الکترونیکی در ۷ روز", text:"می‌خواهم درباره [موضوع] برای مخاطب [مخاطب] یک ای‌بوک کوتاه و کاربردی بنویسم. فهرست فصل‌ها، خلاصه هر فصل در ۳ خط، مثال و تمرین پایان هر فصل و برنامه نوشتن ۷ روزه را بده. لحن ساده و عملی؛ هر فصل باید یک نتیجه مشخص به خواننده بدهد."},
+ {pro:true, cat:"یادگیری", title:"مربی خصوصی با آزمون تطبیقی", text:"تو مربی خصوصی من در [موضوع] هستی. اول با ۵ سؤال سطحم را بسنج، بعد بر اساس جواب‌هایم مسیر یادگیری شخصی بچین. هر جلسه: توضیح کوتاه، مثال، تمرین و آزمون کوچک. اگر اشتباه کردم، همان‌جا با مثال دیگر اصلاحم کن و جلو نرو تا مطمئن شوی فهمیده‌ام. از همین حالا با سؤال اول شروع کن."},
+ {pro:true, cat:"تصویرسازی", title:"هویت بصری برند با AI", text:"Write English image prompts for a complete brand identity set for [brand type] targeting [audience]: 1) logo concept on clean background, 2) Instagram post template, 3) story background, 4) product mockup scene. Keep one consistent color palette [colors] and style [style] across all prompts. Add Midjourney parameters to each and a one-line Persian note under each."},
+ {pro:true, cat:"زندگی روزمره", title:"برنامه مالی شخصی ۹۰ روزه", text:"درآمد ماهانه‌ام [مبلغ]، هزینه‌های ثابت [مبلغ] و هدفم [هدف مالی] است. یک برنامه ۹۰ روزه بده: بودجه‌بندی ماهانه با درصد مشخص، صندوق اضطراری، حذف هزینه‌های پنهان، و چک‌لیست هفتگی ۱۵ دقیقه‌ای برای پیگیری. برنامه با شرایط اقتصادی ایران واقع‌بینانه باشد."},
+ {pro:true, cat:"کسب‌وکار", title:"پیچ سرمایه‌گذار در ۱۰ اسلاید", text:"برای استارتاپم [توضیح ایده] یک ارائه سرمایه‌گذار ۱۰ اسلایدی آماده کن: مشکل، راه‌حل، بازار، محصول، مدل درآمد، کشش فعلی، رقیب‌ها، تیم، برنامه مالی و درخواست سرمایه. برای هر اسلاید تیتر، ۳ نکته کلیدی و جمله‌ای که شفاهی می‌گویم را بنویس."}
+];
+
+/* ---------- state ---------- */
+var state = { cat:"caption", tone:TONES[0], length:LENGTHS[1], lang:LANGS[0], count:COUNTS[1],
+              variant:"pro", prompts:null, libFilter:"همه",
+              pro:false, sub:null, period:"monthly", brand:null, model:null, displayText:null };
+var promptHistory = [];
+var aiPromptText = "";
+var aiBusy = false;
+var favorites = {};
+/* ---------- Promptino subscription config ----------
+   خرید اشتراک در بات تلگرام انجام می‌شود (کارت‌به‌کارت + تأیید مدیر).
+   بعد از تأیید، بات یک کد فعال‌سازی یک‌بارمصرف می‌دهد و سایت آن را
+   از سرور Apps Script بررسی می‌کند (آدرس Web App منتشرشده). */
+var BOT_USERNAME = "Promptino_Bot";
+var PROMPTINO_API_URL = "https://script.google.com/macros/s/AKfycbx0Wjr8Q9lXIKbR0IfarbxtIYFLpdcw6pIjtQwUAb83ygfXNJuVCuO8VwrdgTMeDXNWjA/exec";
+var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+var PLANS = { monthly:{label:"ماهانه", price:"۱۴۹٬۰۰۰ تومان", per:"/ ماهانه"},
+              yearly:{label:"سالانه", price:"۱٬۴۹۰٬۰۰۰ تومان", per:"/ سالانه · معادل ماهی ۱۲۴٬۰۰۰ تومان"} };
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function catById(id){ for(var i=0;i<CATS.length;i++) if(CATS[i].id===id) return CATS[i]; return CATS[0]; }
+function clean(s){ return String(s||"").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,"").trim(); }
+function normFa(s){
+  return String(s||"").toLowerCase()
+    .replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ه").replace(/ؤ/g,"و")
+    .replace(/[\u064B-\u0652\u0640]/g,"").replace(/\u200C/g," ").replace(/\s+/g," ").trim();
+}
+function requirePro(feature){
+  if(state.pro) return true;
+  toast("«"+feature+"» ویژه اشتراک حرفه‌ای است");
+  showPro("buy");
+  history.replaceState(null, "", "#buy");
+  return false;
+}
+
+/* ---------- demo typing ---------- */
+(function(){
+  var full = "تو یک کپی‌رایتر حرفه‌ای اینستاگرام هستی.\nبرای کرم مرطوب‌کننده پوست خشک، مخاطب خانم‌های ۲۵ تا ۴۰ ساله، ۳ کپشن فروش بنویس؛ هرکدام با هوک قوی شروع شود، لحن صمیمی باشد، حداکثر ۹۰ کلمه و در پایان دعوت به اقدام و هشتگ داشته باشد.";
+  var el = $("demoStrong");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ el.textContent = full; return; }
+  var i = 0;
+  function tick(){
+    el.innerHTML = esc(full.slice(0,i)) + '<span class="caret"></span>';
+    i += 2;
+    if(i <= full.length) setTimeout(tick, 24);
+    else el.textContent = full;
+  }
+  setTimeout(tick, 500);
+})();
+
+/* ---------- render categories ---------- */
+function renderCats(){
+  $("cats").innerHTML = CATS.map(function(c){
+    var locked = c.pro && !state.pro;
+    return '<button type="button" class="cat'+(locked?' locked':'')+'" data-cat="'+c.id+'" aria-pressed="'+(state.cat===c.id)+'"'
+      + (locked ? ' aria-label="'+esc(c.title)+' — ویژه اشتراک حرفه‌ای"' : '') + '>'
+      + (c.pro ? '<span class="pro-badge">'+(locked?LOCK_SVG:'')+'حرفه‌ای</span>' : '')
+      + '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[c.id]+'</svg>'
+      + '<b>'+c.title+'</b><span>'+c.desc+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call($("cats").children, function(btn){
+    btn.addEventListener("click", function(){
+      var c = catById(btn.dataset.cat);
+      if(c.pro && !state.pro){ requirePro(c.title); return; }
+      if(state.cat === btn.dataset.cat) return;
+      state.cat = btn.dataset.cat;
+      renderCats(); renderFields(); hideMsg();
+      persistAndSync();
+    });
+  });
+}
+
+function renderFields(keep){
+  var c = catById(state.cat);
+  var old = {};
+  if(keep){ c.fields.forEach(function(f){ var el=$("f_"+f.id); if(el) old[f.id]=el.value; }); }
+  $("fields").innerHTML = c.fields.map(function(f){
+    var label = '<label for="f_'+f.id+'">'+f.label
+      + (f.req ? ' <span class="req">*</span>' : ' <span class="opt">(اختیاری، ولی نتیجه را بهتر می‌کند)</span>') + '</label>';
+    var input = f.area
+      ? '<textarea id="f_'+f.id+'" placeholder="'+esc(f.ph)+'" rows="2" maxlength="600"></textarea>'
+      : '<input id="f_'+f.id+'" type="text" placeholder="'+esc(f.ph)+'" maxlength="300" />';
+    return '<div class="field">'+label+input+'</div>';
+  }).join("");
+  c.fields.forEach(function(f){ if(old[f.id]) $("f_"+f.id).value = old[f.id]; });
+  $("goal").innerHTML = c.goals.map(function(g){ return '<option>'+g+'</option>'; }).join("");
+  if(state.cat === "image"){ state.lang = LANGS[1]; renderChips("langs", LANGS, "lang"); }
+}
+
+function renderChips(id, items, key, lockedItems){
+  lockedItems = lockedItems || [];
+  $(id).innerHTML = items.map(function(it){
+    var locked = lockedItems.indexOf(it) !== -1 && !state.pro;
+    return '<button type="button" class="chip'+(locked?' locked':'')+'" data-v="'+esc(it)+'" aria-pressed="'+(state[key]===it)+'">'
+      + (locked ? LOCK_SVG : '') + it + '</button>';
+  }).join("");
+  Array.prototype.forEach.call($(id).children, function(btn){
+    btn.addEventListener("click", function(){
+      if(lockedItems.indexOf(btn.dataset.v) !== -1 && !state.pro){
+        requirePro(btn.dataset.v); return;
+      }
+      state[key] = btn.dataset.v; renderChips(id, items, key, lockedItems);
+      regenerateSilent();
+      persistAndSync();
+    });
+  });
+}
+function renderStyleChips(){
+  renderChips("tones", TONES.concat(PRO_TONES), "tone", PRO_TONES);
+  renderChips("lengths", LENGTHS, "length");
+  renderChips("langs", LANGS, "lang");
+  renderChips("counts", COUNTS.concat(PRO_COUNTS), "count", PRO_COUNTS);
+}
+
+/* ---------- prompt building ---------- */
+function collect(){
+  var c = catById(state.cat), v = {};
+  c.fields.forEach(function(f){ v[f.id] = clean($("f_"+f.id).value); });
+  return { cat:c, v:v, goal:$("goal").value };
+}
+
+function contextLines(d){
+  var c = d.cat, v = d.v, lines = [];
+  var labels = { audience:"مخاطب", point:"نکته‌های مهم", extra:"شرایط و جزئیات" };
+  ["audience","point","extra"].forEach(function(k){
+    if(v[k]){
+      var f = c.fields.filter(function(x){return x.id===k;})[0];
+      lines.push("- " + (f ? f.label : labels[k]) + ": " + v[k]);
+    }
+  });
+  return lines;
+}
+
+function rules(d){
+  var n = state.count.replace(" گزینه","");
+  var lenMap = { "کوتاه":"خروجی کوتاه و جمع‌وجور باشد؛ بدون توضیح اضافه.",
+                 "متوسط":"طول خروجی متوسط باشد؛ کامل ولی بدون حشو و تکرار.",
+                 "مفصل":"خروجی مفصل و کامل باشد و همه جنبه‌های مهم را پوشش دهد." };
+  var r = [
+    "لحن نوشته: " + state.tone + " باشد.",
+    lenMap[state.length],
+    "دقیقاً " + FA_NUM(n) + " گزینه متفاوت بده تا بتوانم انتخاب کنم؛ گزینه‌ها واقعاً با هم فرق داشته باشند، نه فقط چند کلمه."
+  ];
+  if(state.cat !== "image"){
+    r.push("پاسخ را به زبان " + state.lang + " بنویس.");
+    r.push("از کلیشه‌ها و جمله‌های تکراری و اغراق پرهیز کن؛ مشخص، واقعی و کاربردی بنویس.");
+  } else {
+    r.push("Write the prompts in English; keep only the short explanations in Persian.");
+  }
+  return r;
+}
+
+function brandBlock(){
+  if(!state.pro || !state.brand) return "";
+  var b = state.brand, lines = [];
+  if(b.name) lines.push("- نام برند: " + b.name);
+  if(b.audience) lines.push("- مخاطب همیشگی برند: " + b.audience);
+  if(b.voice) lines.push("- لحن و شخصیت برند: " + b.voice);
+  if(b.avoid) lines.push("- کلمه‌ها و ادعاهای ممنوع: " + b.avoid);
+  if(b.cta) lines.push("- دعوت به اقدام همیشگی: " + b.cta);
+  return lines.length ? "\n\nهویت برند (در همه خروجی‌ها رعایت کن):\n" + lines.join("\n") : "";
+}
+
+function buildPrompts(d){
+  var c = d.cat, ctx = contextLines(d), r = rules(d);
+  var task = c.task(d.v, d.goal);
+  var brand = brandBlock();
+
+  var pro = "نقش تو:\n" + c.role + ".\n\n"
+    + "وظیفه:\n" + task + "\n"
+    + (ctx.length ? "\nزمینه و جزئیات:\n" + ctx.join("\n") + "\n" : "")
+    + "\nقوانین:\n" + r.map(function(x){return "- "+x;}).join("\n") + "\n"
+    + "\nقالب خروجی:\n" + c.format + brand;
+
+  var short = c.role + ". " + task
+    + (ctx.length ? " " + ctx.map(function(l){return l.replace("- ","");}).join("؛ ") + "." : "")
+    + " " + r.join(" ") + " " + c.format + brand;
+
+  var creative = "نقش تو:\n" + c.role + "، با ذهنی خلاق و متفاوت از بقیه.\n\n"
+    + "وظیفه:\n" + task + "\n"
+    + (ctx.length ? "\nزمینه و جزئیات:\n" + ctx.join("\n") + "\n" : "")
+    + "\nروش کار:\n"
+    + "- اول ۳ زاویه یا ایده کاملاً متفاوت برای این کار پیشنهاد بده و در یک جمله بگو هرکدام چرا جواب می‌دهد.\n"
+    + "- بعد بهترین زاویه را انتخاب کن و خروجی نهایی را کامل و آماده استفاده بنویس.\n"
+    + "- از ایده‌های تکراری و قابل‌پیش‌بینی دوری کن؛ چیزی بده که مخاطب قبلاً ندیده باشد.\n"
+    + r.map(function(x){return "- "+x;}).join("\n") + "\n"
+    + "\nقالب خروجی:\n" + c.format + brand;
+
+  return { pro:pro, short:short, creative:creative };
+}
+
+function qualityScore(d){
+  var c = d.cat, score = 35; /* category + goal + settings always set */
+  var optional = c.fields.filter(function(f){return !f.req;});
+  var filled = optional.filter(function(f){ return d.v[f.id]; }).length;
+  score += Math.round(40 * filled / Math.max(optional.length,1));
+  var detailLen = c.fields.reduce(function(s,f){ return s + d.v[f.id].length; }, 0);
+  score += detailLen > 160 ? 25 : detailLen > 90 ? 18 : detailLen > 45 ? 11 : 5;
+  return Math.min(score, 100);
+}
+
+function qualityBreakdown(d){
+  function lenScore(s, full){ return Math.min(100, Math.round(100 * (s ? s.length : 0) / full)); }
+  return [
+    {label:"وضوح وظیفه", v:Math.max(30, lenScore(d.v.topic, 60))},
+    {label:"شناخت مخاطب", v:d.v.audience ? Math.max(45, lenScore(d.v.audience, 50)) : 15},
+    {label:"جزئیات و زمینه", v:d.v.point ? Math.max(45, lenScore(d.v.point, 90)) : 20},
+    {label:"شرایط و محدودیت", v:d.v.extra ? Math.max(45, lenScore(d.v.extra, 50)) : 25},
+    {label:"تنظیمات خروجی", v: state.pro && state.brand ? 100 : 85}
+  ];
+}
+var lastBreakdown = null;
+function renderBreakdown(rows){
+  lastBreakdown = rows;
+  $("bdRows").innerHTML = rows.map(function(r){
+    if(!state.pro){
+      return '<div class="bd-row"><span>'+r.label+'</span><span class="bar"><i style="width:55%"></i></span><b>—</b></div>';
+    }
+    return '<div class="bd-row"><span>'+r.label+'</span><span class="bar"><i style="width:'+r.v+'%"></i></span><b>'+FA_NUM(r.v)+'</b></div>';
+  }).join("");
+  $("breakdown").classList.toggle("locked", !state.pro);
+  if(!aiBusy){
+    $("aiBtn").innerHTML = state.pro ? "بهبود با هوش مصنوعی ✨"
+      : LOCK_SVG + " بهبود با هوش مصنوعی ✨ · ویژه حرفه‌ای";
+  }
+}
+
+var VARIANT_HINTS = { pro:"نسخه حرفه‌ای برای بهترین نتیجه",
+                      short:"نسخه کوتاه برای وقتی عجله داری",
+                      creative:"نسخه خلاقانه برای ایده‌های متفاوت" };
+
+function currentText(){
+  if(state.displayText) return state.displayText;
+  return state.prompts ? state.prompts[state.variant] : "";
+}
+function resetAi(){
+  var wrap = $("aiResultWrap");
+  if(wrap) wrap.hidden = true;
+  var st = $("aiStatus");
+  if(st){ st.classList.remove("show"); st.innerHTML = ""; }
+  aiPromptText = "";
+}
+function showPrompt(){
+  if(!state.prompts) return;
+  resetAi();
+  state.displayText = null; state.model = null;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-model]"), function(b){
+    b.setAttribute("aria-pressed","false");
+  });
+  var text = state.prompts[state.variant];
+  var box = $("promptBox");
+  box.classList.remove("empty");
+  box.textContent = text;
+  var words = text.trim().split(/\s+/).length;
+  $("wordCount").textContent = FA_NUM(words) + " کلمه";
+  $("charCount").textContent = FA_NUM(text.length) + " نویسه";
+  $("variantHint").textContent = VARIANT_HINTS[state.variant];
+  $("copyBtn").disabled = false;
+  $("downloadBtn").disabled = false;
+}
+
+function hideMsg(){ $("formMsg").classList.remove("show"); }
+
+function generate(){
+  var d = collect();
+  var reqField = d.cat.fields.filter(function(f){return f.req;})[0];
+  var reqEl = $("f_"+reqField.id);
+  if(!d.v[reqField.id]){
+    reqEl.classList.add("err"); reqEl.focus();
+    var msg = $("formMsg");
+    msg.textContent = "اول «" + reqField.label + "» را بنویس تا پرامپت ساخته شود. اگر ایده‌ای نداری، روی «یک مثال ببین» بزن.";
+    msg.classList.add("show");
+    return;
+  }
+  reqEl.classList.remove("err"); hideMsg();
+  state.prompts = buildPrompts(d);
+  showPrompt();
+
+  var q = qualityScore(d);
+  $("qualityBar").style.width = q + "%";
+  $("qualityNum").textContent = FA_NUM(q) + " از ۱۰۰" + (q>=85 ? " · عالی" : q>=65 ? " · خوب" : " · جزئیات بیشتر = نتیجه بهتر");
+  var bd = qualityBreakdown(d);
+  renderBreakdown(bd);
+
+  var now = new Date();
+  var time = FA_NUM(now.getHours()) + ":" + FA_NUM(String(now.getMinutes()).padStart(2,"0"));
+  promptHistory.unshift({ title:d.cat.title + " — " + d.v[reqField.id].slice(0,42), prompts:state.prompts, q:q, bd:bd, time:time,
+    inputs:{ cat:state.cat, v:d.v, goal:d.goal, tone:state.tone, length:state.length, lang:state.lang, count:state.count } });
+  promptHistory = promptHistory.slice(0, state.pro ? 50 : 6);
+  renderHistory();
+  persistAndSync();
+  toast("پرامپت ساخته شد؛ حالا کپی‌اش کن");
+  if(window.innerWidth < 961) $("promptBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+function regenerateSilent(){
+  if(!state.prompts) return;
+  var d = collect();
+  var reqField = d.cat.fields.filter(function(f){return f.req;})[0];
+  if(!d.v[reqField.id]) return;
+  state.prompts = buildPrompts(d);
+  showPrompt();
+  var q = qualityScore(d);
+  $("qualityBar").style.width = q + "%";
+  $("qualityNum").textContent = FA_NUM(q) + " از ۱۰۰";
+  renderBreakdown(qualityBreakdown(d));
+}
+
+function renderHistory(){
+  if(!promptHistory.length){ $("promptHistory").classList.remove("show"); $("historyList").innerHTML=""; return; }
+  $("promptHistory").classList.add("show");
+  $("historyList").innerHTML = promptHistory.map(function(h,i){
+    return '<button type="button" class="hist-item" data-i="'+i+'"><span>'+esc(h.title)+'</span><time>'+h.time+'</time></button>';
+  }).join("");
+  Array.prototype.forEach.call($("historyList").children, function(btn){
+    btn.addEventListener("click", function(){
+      var h = promptHistory[Number(btn.dataset.i)];
+      state.prompts = h.prompts;
+      $("qualityBar").style.width = h.q + "%";
+      $("qualityNum").textContent = FA_NUM(h.q) + " از ۱۰۰";
+      if(h.bd) renderBreakdown(h.bd);
+      showPrompt();
+    });
+  });
+}
+
+/* ---------- copy / download / toast ---------- */
+var toastTimer = null;
+function toast(text){
+  var t = $("toast");
+  t.textContent = text;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(doneMsg); }
+    catch(e){ toast("کپی نشد؛ متن را دستی انتخاب و کپی کن"); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else fallback();
+}
+
+function downloadText(filename, text, mime){
+  var blob = new Blob([text], {type:(mime||"text/plain")+";charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+$("copyBtn").addEventListener("click", function(){
+  if(state.prompts) copyText(currentText(), "پرامپت کپی شد؛ بچسبونش توی چت‌باتت");
+});
+$("downloadBtn").addEventListener("click", function(){
+  if(!state.prompts) return;
+  downloadText("prompt-" + state.cat + ".txt", currentText());
+  toast("فایل پرامپت دانلود شد");
+});
+
+/* ---------- tabs / actions ---------- */
+Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(tab){
+  tab.addEventListener("click", function(){
+    state.variant = tab.dataset.variant;
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+      t.setAttribute("aria-selected", t === tab ? "true" : "false");
+    });
+    showPrompt();
+  });
+});
+$("generate").addEventListener("click", generate);
+$("sample").addEventListener("click", function(){
+  var c = catById(state.cat);
+  c.fields.forEach(function(f){ $("f_"+f.id).value = c.sample[f.id] || ""; $("f_"+f.id).classList.remove("err"); });
+  hideMsg(); generate();
+});
+$("clear").addEventListener("click", function(){
+  catById(state.cat).fields.forEach(function(f){ $("f_"+f.id).value = ""; $("f_"+f.id).classList.remove("err"); });
+  pendingDraft = null;
+  persistAndSync();
+  hideMsg();
+  state.prompts = null; state.displayText = null; state.model = null;
+  resetAi(); $("aiQuota").textContent = "";
+  var box = $("promptBox");
+  box.classList.add("empty");
+  box.innerHTML = "هنوز پرامپتی نساختی.<br />دسته‌بندی رو انتخاب کن و روی «ساخت پرامپت» بزن.";
+  $("wordCount").textContent = "۰ کلمه";
+  $("charCount").textContent = "۰ نویسه";
+  $("qualityBar").style.width = "0";
+  $("qualityNum").textContent = "—";
+  $("copyBtn").disabled = true;
+  $("downloadBtn").disabled = true;
+  renderBreakdown(qualityBreakdown(collect()));
+});
+$("goal").addEventListener("change", regenerateSilent);
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey || e.metaKey) && e.key === "Enter" && !document.body.classList.contains("view-pro")){
+    e.preventDefault(); generate();
+  }
+  var tag = (e.target && e.target.tagName) || "";
+  if(e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT"
+     && !document.body.classList.contains("view-pro")){
+    e.preventDefault();
+    $("libSearch").scrollIntoView({behavior:"smooth", block:"center"});
+    setTimeout(function(){ $("libSearch").focus(); }, 350);
+  }
+});
+
+/* ---------- library ---------- */
+function renderLibFilters(){
+  var cats = ["همه"];
+  LIB.forEach(function(item){ if(cats.indexOf(item.cat) === -1) cats.push(item.cat); });
+  cats.push("ویژه حرفه‌ای");
+  $("libFilters").innerHTML = cats.map(function(c){
+    var locked = c === "ویژه حرفه‌ای" && !state.pro;
+    return '<button type="button" class="chip'+(locked?' locked':'')+'" data-v="'+esc(c)+'" aria-pressed="'+(state.libFilter===c)+'">'
+      + (locked ? LOCK_SVG : '') + c + '</button>';
+  }).join("");
+  Array.prototype.forEach.call($("libFilters").children, function(btn){
+    btn.addEventListener("click", function(){ state.libFilter = btn.dataset.v; renderLibFilters(); renderLib(); });
+  });
+}
+
+function renderLib(){
+  var q = normFa($("libSearch").value);
+  var items = LIB.filter(function(item){
+    var okCat = state.libFilter === "همه"
+      || (state.libFilter === "ویژه حرفه‌ای" ? !!item.pro : item.cat === state.libFilter);
+    var haystack = (item.pro && !state.pro)
+      ? normFa(item.title + " " + item.cat)
+      : normFa(item.title + " " + item.text + " " + item.cat);
+    var okQ = !q || haystack.indexOf(q) !== -1;
+    return okCat && okQ;
+  });
+  if(!items.length){
+    $("libGrid").innerHTML = '<p class="lib-empty">پرامپتی با این جست‌وجو پیدا نشد؛ یک کلمه دیگر امتحان کن.</p>';
+    return;
+  }
+  $("libGrid").innerHTML = items.map(function(item){
+    var idx = LIB.indexOf(item);
+    var locked = item.pro && !state.pro;
+    var fav = !!favorites[idx];
+    return '<article class="lib-card'+(item.pro?' pro-card':'')+(locked?' locked':'')+'">'
+      + '<span class="tag'+(item.pro?' pro-tag':'')+'">'+(item.pro ? 'حرفه‌ای · ' : '')+esc(item.cat)+'</span>'
+      + '<h3>'+esc(item.title)+'</h3>'
+      + (locked
+          ? '<p aria-hidden="true">این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش بعد از فعال‌سازی اشتراک نمایش داده می‌شود. برای باز کردن آن و بقیه ابزارهای حرفه‌ای، اشتراک را فعال کن.</p>'
+          : '<p>'+esc(item.text)+'</p>')
+      + '<div class="row">'
+      + (locked
+          ? '<a class="btn btn-primary btn-sm" href="#buy">'+LOCK_SVG+' خرید اشتراک حرفه‌ای</a>'
+          : '<button type="button" class="btn btn-primary btn-sm" data-copy="'+idx+'">کپی پرامپت</button>')
+      + '<button type="button" class="fav-btn" data-fav="'+idx+'" aria-pressed="'+fav+'" aria-label="افزودن به علاقه‌مندی‌ها">'
+      + '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>'
+      + '</div></article>';
+  }).join("");
+  Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-copy]"), function(btn){
+    btn.addEventListener("click", function(){
+      copyText(LIB[Number(btn.dataset.copy)].text, "پرامپت آماده کپی شد؛ جای خالی‌ها را پر کن");
+    });
+  });
+  Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-fav]"), function(btn){
+    btn.addEventListener("click", function(){
+      if(!requirePro("علاقه‌مندی‌ها")) return;
+      var i = Number(btn.dataset.fav);
+      if(favorites[i]){ delete favorites[i]; toast("از علاقه‌مندی‌ها حذف شد"); }
+      else { favorites[i] = true; toast("به علاقه‌مندی‌ها اضافه شد"); }
+      renderLib();
+      persistAndSync();
+    });
+  });
+}
+$("libSearch").addEventListener("input", renderLib);
+
+/* ---------- AI improvement via subscription server (pro, xKiro key stays server-side) ---------- */
+var AI_ERRORS = {
+  quota_exceeded: "سهمیه تولید هوش مصنوعی امروزت تمام شده است؛ فردا دوباره سهمیه‌ات شارژ می‌شود. تا آن موقع نسخه قالبی پرامپتت سر جایش است.",
+  ai_busy: "سرویس هوش مصنوعی الان شلوغ است؛ چند دقیقه دیگر دوباره تلاش کن. نسخه قالبی پرامپتت سر جایش است.",
+  ai_error: "بهبود با هوش مصنوعی موقتاً در دسترس نیست؛ کمی بعد دوباره تلاش کن. نسخه قالبی پرامپتت سر جایش است.",
+  ai_not_configured: "بهبود با هوش مصنوعی هنوز فعال نشده است؛ به‌زودی برای مشترک‌ها روشن می‌شود. نسخه قالبی پرامپتت سر جایش است.",
+  network: "اتصال به سرور اشتراک برقرار نشد؛ اینترنتت را چک کن و دوباره تلاش کن. نسخه قالبی پرامپتت سر جایش است.",
+  server_error: "سرور اشتراک پاسخ درستی نداد؛ کمی بعد دوباره تلاش کن. نسخه قالبی پرامپتت سر جایش است."
+};
+function aiStatus(html){
+  var st = $("aiStatus");
+  st.innerHTML = html;
+  st.classList.add("show");
+}
+function aiNeedsNewCode(){
+  aiStatus("نشست هوش مصنوعی روی این دستگاه فعال نیست. در بات تلگرام "
+    + '<a href="https://t.me/' + BOT_USERNAME + '" target="_blank" rel="noopener" class="mono" dir="ltr">@' + BOT_USERNAME + "</a>"
+    + ' دستور <span class="mono" dir="ltr">/newcode</span> را بزن و کد تازه‌ای که می‌گیری را '
+    + '<a href="#activate">در بخش فعال‌سازی با کد</a> وارد کن تا بهبود با هوش مصنوعی باز شود.');
+}
+function aiViaJsonp(promptText, category, done){
+  var cbName = "__promptinoAiCb" + Math.random().toString(36).slice(2, 10);
+  var script = document.createElement("script");
+  var finished = false;
+  var timer = setTimeout(function(){ finish(null, "network"); }, 90000);
+  function finish(data, err){
+    if(finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+    if(script.parentNode) script.parentNode.removeChild(script);
+    done(data, err);
+  }
+  window[cbName] = function(data){ finish(data, null); };
+  script.onerror = function(){ finish(null, "network"); };
+  var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
+  script.src = PROMPTINO_API_URL + sep + "action=ai"
+             + "&token=" + encodeURIComponent(state.sub.sessionToken)
+             + "&prompt=" + encodeURIComponent(promptText.slice(0, 2500))
+             + "&category=" + encodeURIComponent(category)
+             + "&callback=" + cbName;
+  document.head.appendChild(script);
+}
+$("aiBtn").addEventListener("click", function(){
+  if(aiBusy) return;
+  if(!state.pro){ requirePro("بهبود با هوش مصنوعی"); return; }
+  if(!state.prompts){ toast("اول یک پرامپت بساز، بعد با هوش مصنوعی بهبودش بده"); return; }
+  if(!state.sub || !state.sub.sessionToken){ aiNeedsNewCode(); return; }
+  aiBusy = true;
+  var btn = $("aiBtn");
+  btn.disabled = true;
+  btn.setAttribute("aria-busy", "true");
+  btn.textContent = "در حال بهبود با هوش مصنوعی…";
+  aiStatus("هوش مصنوعی دارد پرامپتت را بازنویسی می‌کند؛ چند لحظه صبر کن…");
+  $("aiResultWrap").hidden = true;
+  aiViaJsonp(currentText(), catById(state.cat).title, function(data, err){
+    aiBusy = false;
+    btn.disabled = false;
+    btn.removeAttribute("aria-busy");
+    btn.textContent = "بهبود با هوش مصنوعی ✨";
+    if(err || !data || !data.ok){
+      var code = err || (data && data.error);
+      if(code === "unauthorized"){
+        if(state.sub){ state.sub.sessionToken = ""; saveSub(); }
+        setSyncStatus("err", "برای همگام‌سازی کد تازه بگیر");
+        aiNeedsNewCode(); return;
+      }
+      aiStatus(esc(AI_ERRORS[code] || AI_ERRORS.server_error));
+      return;
+    }
+    aiPromptText = String(data.prompt || "");
+    if(!aiPromptText){ aiStatus(esc(AI_ERRORS.ai_error)); return; }
+    $("aiResult").textContent = aiPromptText;
+    $("aiResultWrap").hidden = false;
+    var remaining = (typeof data.remaining === "number") ? data.remaining : null;
+    var limit = (typeof data.limit === "number") ? data.limit : null;
+    if(remaining !== null){
+      $("aiQuota").textContent = "امروز " + FA_NUM(remaining) + (limit !== null ? " از " + FA_NUM(limit) : "") + " تولید باقی مانده";
+      aiStatus("نسخه هوش مصنوعی آماده است. امروز " + FA_NUM(remaining)
+        + (limit !== null ? " از " + FA_NUM(limit) + " تولید" : " تولید")
+        + " هوش مصنوعی برایت باقی مانده است.");
+    } else {
+      aiStatus("نسخه هوش مصنوعی آماده است.");
+    }
+    toast("نسخه هوش مصنوعی پرامپت آماده شد");
+  });
+});
+$("copyAiBtn").addEventListener("click", function(){
+  if(aiPromptText) copyText(aiPromptText, "نسخه هوش مصنوعی کپی شد؛ بچسبونش توی چت‌باتت");
+});
+
+/* ---------- model-specific versions (pro) ---------- */
+function modelVersion(model, text){
+  if(model === "chatgpt"){
+    return "دستور سیستم: تو دقیقاً بر اساس ساختار زیر عمل می‌کنی و خروجی نهایی را بدون توضیح اضافه تحویل می‌دهی.\n\n"
+      + text
+      + "\n\nقبل از پاسخ، اگر اطلاعات مهمی کم است فقط یک سؤال کوتاه بپرس؛ در غیر این صورت مستقیم خروجی نهایی را بده.";
+  }
+  if(model === "claude"){
+    return "<instructions>\n" + text + "\n</instructions>\n\n"
+      + "پاسخ را دقیقاً بر اساس دستورهای داخل تگ instructions بده. اگر بین قوانین تعارضی دیدی، قانون مشخص‌تر را در اولویت بگذار و خروجی را با تیترهای واضح جدا کن.";
+  }
+  return text
+    + "\n\nقوانین اضافه برای خروجی:\n- پاسخ را با تیترهای واضح و قابل اسکن بنویس.\n- هر گزینه را جدا و شماره‌دار تحویل بده.\n- در پایان، در یک خط بگو کدام گزینه را پیشنهاد می‌کنی و چرا.";
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-model]"), function(btn){
+  btn.addEventListener("click", function(){
+    if(!requirePro("نسخه مخصوص هر مدل")) return;
+    if(!state.prompts){ toast("اول یک پرامپت بساز، بعد نسخه مخصوص مدل را بگیر"); return; }
+    var model = btn.dataset.model;
+    if(state.model === model){ showPrompt(); return; }
+    state.model = model;
+    resetAi();
+    state.displayText = modelVersion(model, state.prompts[state.variant]);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-model]"), function(b){
+      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    });
+    var box = $("promptBox");
+    box.classList.remove("empty");
+    box.textContent = state.displayText;
+    var words = state.displayText.trim().split(/\s+/).length;
+    $("wordCount").textContent = FA_NUM(words) + " کلمه";
+    $("charCount").textContent = FA_NUM(state.displayText.length) + " نویسه";
+    $("variantHint").textContent = "نسخه بهینه برای " + btn.textContent.trim();
+    toast("نسخه مخصوص " + btn.textContent.trim() + " آماده است");
+  });
+});
+
+/* ---------- brand profile (pro) ---------- */
+$("saveBrand").addEventListener("click", function(){
+  if(!requirePro("پروفایل برند")) return;
+  var brand = {
+    name: clean($("brandName").value), audience: clean($("brandAudience").value),
+    voice: clean($("brandVoice").value), avoid: clean($("brandAvoid").value), cta: clean($("brandCta").value)
+  };
+  if(!brand.name && !brand.voice){
+    toast("حداقل نام برند یا لحن برند را بنویس");
+    $("brandName").focus(); return;
+  }
+  state.brand = brand;
+  var el = $("brandActive");
+  el.textContent = "پروفایل برند فعال است" + (brand.name ? " («" + brand.name + "»)" : "") + " و به همه پرامپت‌های بعدی اضافه می‌شود.";
+  el.classList.add("show");
+  regenerateSilent();
+  persistAndSync();
+  toast("پروفایل برند فعال شد");
+});
+$("clearBrand").addEventListener("click", function(){
+  state.brand = null;
+  ["brandName","brandAudience","brandVoice","brandAvoid","brandCta"].forEach(function(id){ $(id).value = ""; });
+  $("brandActive").classList.remove("show");
+  regenerateSilent();
+  persistAndSync();
+  toast("پروفایل برند حذف شد");
+});
+
+/* ---------- prompt improver (pro) ---------- */
+var improvedText = "";
+function roughScore(text){
+  var s = 12;
+  if(text.length > 40) s += 10;
+  if(text.length > 110) s += 10;
+  if(/مخاطب|برای/.test(text)) s += 8;
+  if(/لحن|رسمی|صمیمی/.test(text)) s += 8;
+  if(/[0-9۰-۹]/.test(text)) s += 7;
+  if(/مثلاً|مثال/.test(text)) s += 7;
+  return Math.min(s, 68);
+}
+function inferRole(text){
+  if(/کپشن|اینستا|ریلز|پست/.test(text)) return "یک کپی‌رایتر حرفه‌ای شبکه‌های اجتماعی هستی که مخاطب فارسی‌زبان را دقیق می‌شناسی";
+  if(/کد|برنامه|سایت|اپلیکیشن|باگ/.test(text)) return "یک برنامه‌نویس ارشد هستی که کد تمیز، امن و قابل نگهداری می‌نویسی";
+  if(/مقاله|سئو|وبلاگ/.test(text)) return "یک نویسنده محتوای سئو حرفه‌ای هستی که هم برای گوگل می‌نویسی هم برای انسان";
+  if(/ایمیل|نامه|پیگیری/.test(text)) return "یک متخصص ارتباطات تجاری هستی که ایمیل کوتاه، شفاف و مؤدبانه می‌نویسی";
+  if(/فروش|تبلیغ|مشتری|قیمت/.test(text)) return "یک کپی‌رایتر فروش مستقیم هستی که بر اساس درد مشتری و مزیت واقعی محصول می‌نویسی";
+  if(/یاد|آموزش|درس|امتحان/.test(text)) return "یک معلم صبور و حرفه‌ای هستی که مفاهیم را با مثال روزمره و قدم‌به‌قدم توضیح می‌دهی";
+  return "یک متخصص ارشد در حوزه مربوط به این درخواست هستی و خروجی‌ات مشخص، واقعی و کاربردی است";
+}
+$("improveBtn").addEventListener("click", function(){
+  if(!requirePro("بهینه‌ساز پرامپت")) return;
+  var rough = clean($("roughPrompt").value);
+  if(rough.length < 8){
+    toast("اول پرامپت خام را بنویس");
+    $("roughPrompt").focus(); return;
+  }
+  var goal = $("roughGoal").value;
+  improvedText = "نقش تو:\n" + inferRole(rough) + ".\n\n"
+    + "وظیفه:\n" + rough + "\n\n"
+    + "هدف اصلی: " + goal + "\n\n"
+    + "قوانین:\n"
+    + "- دقیقاً ۳ گزینه متفاوت بده تا بتوانم انتخاب کنم.\n"
+    + "- لحن را با مخاطب هماهنگ کن و از کلیشه و اغراق پرهیز کن.\n"
+    + "- اگر اطلاعات مهمی کم است، اول فقط یک سؤال کوتاه بپرس؛ وگرنه مستقیم خروجی بده.\n"
+    + "- خروجی آماده استفاده باشد، بدون توضیح اضافه درباره خودت.\n\n"
+    + "قالب خروجی:\nهر گزینه را با تیتر جدا کن و در پایان در یک خط بگو کدام گزینه را و چرا پیشنهاد می‌کنی."
+    + brandBlock();
+  var out = $("improvedOut");
+  out.textContent = improvedText;
+  out.classList.add("show");
+  $("improveScores").hidden = false;
+  $("scoreBefore").textContent = FA_NUM(roughScore(rough)) + " از ۱۰۰";
+  $("scoreAfter").textContent = FA_NUM(92) + " از ۱۰۰";
+  $("copyImproved").disabled = false;
+  toast("پرامپت بهینه شد");
+});
+$("copyImproved").addEventListener("click", function(){
+  if(improvedText) copyText(improvedText, "پرامپت بهینه کپی شد");
+});
+
+/* ---------- prompt chain (pro) ---------- */
+var chainTexts = [];
+$("chainBtn").addEventListener("click", function(){
+  if(!requirePro("زنجیره پرامپت")) return;
+  var topic = clean($("chainTopic").value);
+  var audience = clean($("chainAudience").value);
+  if(topic.length < 6){
+    toast("اول موضوع یا کاری که می‌خواهی انجام بدهی را بنویس");
+    $("chainTopic").focus(); return;
+  }
+  var c = catById(state.cat);
+  var ctx = audience ? "\nمخاطب: " + audience : "";
+  chainTexts = [
+    "مرحله ۱ — استراتژی و ایده:\n" + c.role + ".\n\nموضوع: «" + topic + "»" + ctx
+      + "\n\nقبل از تولید خروجی نهایی، این‌ها را بده: ۱) تحلیل کوتاه مخاطب و درد اصلی‌اش ۲) سه زاویه یا ایده متفاوت برای این کار و دلیل جواب دادن هرکدام ۳) پیشنهاد بهترین زاویه. هنوز خروجی نهایی را ننویس.",
+    "مرحله ۲ — تولید خروجی:\nحالا بر اساس بهترین زاویه‌ای که در مرحله قبل انتخاب کردی، خروجی نهایی «" + topic + "» را کامل و آماده استفاده بنویس." + ctx
+      + "\n\nقوانین: دقیقاً ۳ گزینه متفاوت، لحن " + state.tone + "، بدون کلیشه و اغراق.\nقالب خروجی: " + c.format + brandBlock(),
+    "مرحله ۳ — نقد و بهبود:\nحالا مثل یک منتقد سخت‌گیر، خروجی مرحله قبل را بررسی کن: نقاط ضعف، جمله‌های کلیشه‌ای و جاهایی که مخاطب را از دست می‌دهیم را مشخص کن. بعد نسخه نهایی بهبودیافته را کامل بازنویسی کن؛ کوتاه‌تر، مشخص‌تر و اثرگذارتر. در پایان در دو خط بگو چه چیزهایی را و چرا تغییر دادی."
+  ];
+  var titles = ["مرحله ۱: استراتژی و ایده","مرحله ۲: تولید خروجی","مرحله ۳: نقد و بهبود نهایی"];
+  $("chainOut").innerHTML = chainTexts.map(function(t,i){
+    return '<div class="chain-item"><h4>'+titles[i]+'</h4><pre>'+esc(t)+'</pre>'
+      + '<button type="button" class="btn btn-ghost btn-sm" data-chain="'+i+'">کپی این مرحله</button></div>';
+  }).join("");
+  Array.prototype.forEach.call($("chainOut").querySelectorAll("[data-chain]"), function(btn){
+    btn.addEventListener("click", function(){
+      copyText(chainTexts[Number(btn.dataset.chain)], "پرامپت این مرحله کپی شد؛ به ترتیب در چت‌بات اجرا کن");
+    });
+  });
+  $("copyChain").disabled = false;
+  toast("زنجیره سه‌مرحله‌ای ساخته شد");
+});
+$("copyChain").addEventListener("click", function(){
+  if(chainTexts.length) copyText(chainTexts.join("\n\n——————————\n\n"), "هر سه مرحله کپی شد");
+});
+
+/* ---------- 30-day content calendar (pro) ---------- */
+var calRows = [];
+var CAL_TEMPLATES = [
+  {t:"آموزشی", i:"سه اشتباه رایج در {n} که بیشترها انجام می‌دهند", h:"«این ۳ اشتباه رو نکن!»"},
+  {t:"پشت صحنه", i:"یک روز کاری واقعی در {n}، از شروع تا نتیجه", h:"«پشت صحنه کار ما رو دیدی؟»"},
+  {t:"تعامل", i:"از مخاطب بپرس بزرگ‌ترین چالشش در {n} چیست", h:"«تو کدومش گیر کردی؟»"},
+  {t:"فروش", i:"معرفی یک پیشنهاد مشخص در {n} با دلیل خرید همین حالا", h:"«فقط تا پایان هفته…»"},
+  {t:"آموزشی", i:"آموزش قدم‌به‌قدم یک نکته کاربردی {n} در کمتر از یک دقیقه", h:"«در ۶۰ ثانیه یاد بگیر»"},
+  {t:"اعتمادسازی", i:"داستان یک مشتری یا نتیجه واقعی در {n}", h:"«از صفر تا این نتیجه…»"},
+  {t:"تعامل", i:"نظرسنجی دوگزینه‌ای درباره سلیقه مخاطب در {n}", h:"«کدوم رو انتخاب می‌کنی؟»"},
+  {t:"آموزشی", i:"پاسخ به پرتکرارترین سؤال مخاطب درباره {n}", h:"«همه این رو ازم می‌پرسن»"},
+  {t:"فروش", i:"مقایسه قبل و بعد استفاده از محصول یا خدمت {n}", h:"«تفاوتش رو ببین»"},
+  {t:"سرگرمی", i:"یک باور غلط و خنده‌دار درباره {n} را اصلاح کن", h:"«این باور اشتباهه!»"}
+];
+$("calBtn").addEventListener("click", function(){
+  if(!requirePro("تقویم محتوا")) return;
+  var niche = clean($("calNiche").value);
+  if(niche.length < 4){
+    toast("اول حوزه کاری یا محصول را بنویس");
+    $("calNiche").focus(); return;
+  }
+  var platform = $("calPlatform").value, goal = $("calGoal").value;
+  calRows = [];
+  for(var d = 1; d <= 30; d++){
+    var tpl = CAL_TEMPLATES[(d - 1) % CAL_TEMPLATES.length];
+    var round = Math.floor((d - 1) / CAL_TEMPLATES.length);
+    var idea = tpl.i.replace("{n}", niche) + (round ? " (نسخه " + FA_NUM(round + 1) + " با مثال تازه)" : "");
+    calRows.push({day:d, type:tpl.t, idea:idea, hook:tpl.h, platform:platform, goal:goal});
+  }
+  $("calOut").innerHTML = '<div class="cal-list">' + calRows.map(function(r){
+    return '<div class="cal-row"><span class="d">روز '+FA_NUM(r.day)+'</span><span class="t">'+esc(r.type)+'</span>'
+      + '<span class="i">'+esc(r.idea)+'<small>هوک: '+esc(r.hook)+' · '+esc(r.platform)+'</small></span></div>';
+  }).join("") + '</div>';
+  $("calDownload").disabled = false;
+  $("calCopy").disabled = false;
+  toast("تقویم ۳۰ روزه ساخته شد");
+});
+$("calDownload").addEventListener("click", function(){
+  if(!calRows.length) return;
+  var csv = "\uFEFFروز,نوع محتوا,ایده,هوک,پلتفرم,هدف ماه\n" + calRows.map(function(r){
+    return [r.day, r.type, '"'+r.idea.replace(/"/g,'""')+'"', '"'+r.hook.replace(/"/g,'""')+'"', r.platform, r.goal].join(",");
+  }).join("\n");
+  downloadText("content-calendar-30.csv", csv, "text/csv");
+  toast("فایل تقویم دانلود شد");
+});
+$("calCopy").addEventListener("click", function(){
+  if(!calRows.length) return;
+  copyText(calRows.map(function(r){
+    return "روز " + FA_NUM(r.day) + " (" + r.type + "): " + r.idea + " | هوک: " + r.hook;
+  }).join("\n"), "تقویم محتوا کپی شد");
+});
+
+/* ---------- exports (pro) ---------- */
+$("exportFavs").addEventListener("click", function(){
+  if(!requirePro("خروجی علاقه‌مندی‌ها")) return;
+  var idxs = Object.keys(favorites);
+  if(!idxs.length){ toast("هنوز پرامپتی را به علاقه‌مندی‌ها اضافه نکرده‌ای"); return; }
+  var text = idxs.map(function(i){
+    return "### " + LIB[i].title + " (" + LIB[i].cat + ")\n\n" + LIB[i].text;
+  }).join("\n\n——————————\n\n");
+  downloadText("favorite-prompts.txt", text);
+  toast("فایل علاقه‌مندی‌ها دانلود شد");
+});
+$("exportHistory").addEventListener("click", function(){
+  if(!requirePro("خروجی تاریخچه")) return;
+  if(!promptHistory.length){ toast("تاریخچه‌ای برای خروجی گرفتن نیست"); return; }
+  var text = promptHistory.map(function(h){
+    return "### " + h.title + " (" + h.time + ")\n\n" + h.prompts.pro;
+  }).join("\n\n——————————\n\n");
+  downloadText("my-prompts.txt", text);
+  toast("فایل پرامپت‌هایت دانلود شد");
+});
+$("clearHistory").addEventListener("click", function(){
+  promptHistory = [];
+  renderHistory();
+  persistAndSync();
+  toast("تاریخچه پاک شد");
+});
+
+/* ---------- plans / period ---------- */
+function setPeriod(period){
+  state.period = period;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-period]"), function(b){
+    b.setAttribute("aria-pressed", b.dataset.period === period ? "true" : "false");
+  });
+  $("proPrice").textContent = PLANS[period].price;
+  $("proPeriod").textContent = PLANS[period].per;
+  $("orderPlan").textContent = PLANS[period].label;
+  $("orderPrice").textContent = PLANS[period].price;
+  $("tgBuyBtn").setAttribute("href", "https://t.me/" + BOT_USERNAME + "?start=plan_" + period);
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-period]"), function(btn){
+  btn.addEventListener("click", function(){ setPeriod(btn.dataset.period); });
+});
+
+/* ---------- pro: buy via Telegram bot + activate with code ---------- */
+function setErr(id, msg){
+  var el = $(id);
+  el.textContent = msg || "";
+  el.classList.toggle("show", !!msg);
+  return !msg;
+}
+function showPro(pane){
+  document.body.classList.add("view-pro");
+  $("buyPane").hidden = pane !== "buy";
+  $("codePane").hidden = pane !== "code";
+  $("successPane").hidden = pane !== "success";
+  $("tabBuy").setAttribute("aria-selected", pane === "buy" ? "true" : "false");
+  $("tabCode").setAttribute("aria-selected", pane === "code" ? "true" : "false");
+  $("step1").classList.toggle("on", pane === "buy");
+  $("step2").classList.toggle("on", pane === "buy");
+  $("step3").classList.toggle("on", pane === "code" || pane === "success");
+  if(pane === "code"){
+    $("apiStatus").classList.toggle("show", !PROMPTINO_API_URL);
+    setTimeout(function(){ $("codeInput").focus(); }, 60);
+  }
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+function showHome(anchor){
+  document.body.classList.remove("view-pro");
+  if(anchor){
+    var el = document.querySelector(anchor);
+    if(el) setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30);
+  }
+}
+$("tabBuy").addEventListener("click", function(){
+  showPro("buy"); history.replaceState(null, "", "#buy");
+});
+$("tabCode").addEventListener("click", function(){
+  showPro(state.pro && state.sub && state.sub.sessionToken ? "success" : "code");
+  history.replaceState(null, "", "#activate");
+});
+
+/* --- activation code redemption (Apps Script JSONP) --- */
+var redeemFails = 0, redeemLockedUntil = 0, redeemBusy = false;
+function normalizeCode(raw){
+  return String(raw || "")
+    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/[\s_]+/g, "-").replace(/-+/g, "-")
+    .trim().toUpperCase();
+}
+function redeemViaJsonp(code, done){
+  var cbName = "__promptinoCb" + Math.random().toString(36).slice(2, 10);
+  var script = document.createElement("script");
+  var finished = false;
+  var timer = setTimeout(function(){ finish(null, "network"); }, 20000);
+  function finish(data, err){
+    if(finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+    if(script.parentNode) script.parentNode.removeChild(script);
+    done(data, err);
+  }
+  window[cbName] = function(data){ finish(data, null); };
+  script.onerror = function(){ finish(null, "network"); };
+  var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
+  script.src = PROMPTINO_API_URL + sep + "action=redeem&code=" + encodeURIComponent(code)
+             + "&callback=" + cbName;
+  document.head.appendChild(script);
+}
+var REDEEM_ERRORS = {
+  invalid_code: "این کد معتبر نیست؛ حروف و عددهایش را دقیق مثل پیامی که بات فرستاده وارد کن.",
+  already_used: "این کد قبلاً استفاده شده است. اگر اشتراکت روی دستگاه دیگری فعال بوده، از داخل بات پیام بده تا کد تازه بگیری.",
+  expired: "مهلت این اشتراک تمام شده است؛ از بات تلگرام تمدیدش کن.",
+  rate_limited: "تلاش‌های ناموفق زیاد شده؛ چند دقیقه صبر کن و دوباره تلاش کن.",
+  server_error: "سرور اشتراک پاسخ درستی نداد؛ کمی بعد دوباره تلاش کن.",
+  network: "اتصال به سرور اشتراک برقرار نشد؛ اینترنتت را چک کن و دوباره تلاش کن."
+};
+$("codeForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(redeemBusy) return;
+  var now = Date.now();
+  if(now < redeemLockedUntil){
+    var sec = Math.ceil((redeemLockedUntil - now) / 1000);
+    setErr("errCode", "به دلیل تلاش‌های ناموفق، فعال‌سازی موقتاً قفل است؛ " + FA_NUM(sec) + " ثانیه دیگر تلاش کن.");
+    return;
+  }
+  var code = normalizeCode($("codeInput").value);
+  $("codeInput").value = code;
+  if(!/^PRM-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){
+    setErr("errCode", "قالب کد درست نیست؛ باید شبیه PRM-XXXX-XXXX-XXXX باشد.");
+    return;
+  }
+  if(!PROMPTINO_API_URL){
+    $("apiStatus").classList.add("show");
+    setErr("errCode", "اتصال سایت به بات هنوز فعال نشده است؛ کدت را نگه دار و کمی بعد دوباره تلاش کن.");
+    return;
+  }
+  setErr("errCode", "");
+  redeemBusy = true;
+  var btn = $("redeemBtn");
+  btn.disabled = true;
+  btn.textContent = "در حال بررسی کد…";
+  redeemViaJsonp(code, function(data, err){
+    redeemBusy = false;
+    btn.disabled = false;
+    btn.textContent = "فعال‌سازی اشتراک حرفه‌ای";
+    if(err || !data || !data.ok){
+      redeemFails++;
+      if(redeemFails >= 5){
+        redeemLockedUntil = Date.now() + 60000;
+        redeemFails = 0;
+        setErr("errCode", "تلاش‌های ناموفق زیاد شد؛ فعال‌سازی برای ۶۰ ثانیه قفل شد.");
+      } else {
+        setErr("errCode", REDEEM_ERRORS[err || (data && data.error)] || REDEEM_ERRORS.server_error);
+      }
+      return;
+    }
+    redeemFails = 0;
+    var expiresAt = data.expiresAt || "";
+    if(!expiresAt || Date.parse(expiresAt) <= Date.now()){
+      setErr("errCode", REDEEM_ERRORS.expired);
+      return;
+    }
+    state.sub = { plan: PLANS[data.plan] ? data.plan : state.period, expiresAt: expiresAt,
+                  sessionToken: typeof data.sessionToken === "string" ? data.sessionToken : "" };
+    saveSub();
+    $("codeInput").value = "";
+    activatePro(true);
+    syncPull();
+    updateSuccessText();
+    showPro("success");
+    history.replaceState(null, "", "#activate");
+  });
+});
+
+/* --- subscription state on this device (plan + expiry only) --- */
+var SUB_KEY = "promptino_sub";
+function saveSub(){
+  try { localStorage.setItem(SUB_KEY, JSON.stringify(state.sub)); } catch(e){}
+}
+function clearSub(){
+  try { localStorage.removeItem(SUB_KEY); } catch(e){}
+}
+function restoreSub(){
+  try {
+    var raw = localStorage.getItem(SUB_KEY);
+    if(!raw) return;
+    var sub = JSON.parse(raw);
+    if(sub && sub.expiresAt && Date.parse(sub.expiresAt) > Date.now()){
+      state.sub = { plan: PLANS[sub.plan] ? sub.plan : "monthly", expiresAt: sub.expiresAt,
+                    sessionToken: typeof sub.sessionToken === "string" ? sub.sessionToken : "" };
+      state.pro = true;
+    } else {
+      clearSub();
+    }
+  } catch(e){ clearSub(); }
+}
+function faDate(iso){
+  try {
+    return new Date(iso).toLocaleDateString("fa-IR", { year:"numeric", month:"long", day:"numeric" });
+  } catch(e){ return iso; }
+}
+function daysLeft(){
+  if(!state.sub) return 0;
+  return Math.max(0, Math.ceil((Date.parse(state.sub.expiresAt) - Date.now()) / 86400000));
+}
+function updateSuccessText(){
+  if(!state.sub) return;
+  $("successSub").textContent = "پلن " + PLANS[state.sub.plan].label + " فعال است و تا "
+    + faDate(state.sub.expiresAt) + " (" + FA_NUM(daysLeft()) + " روز دیگر) اعتبار دارد. "
+    + "همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.";
+}
+function activatePro(announce){
+  state.pro = true;
+  applyProUI();
+  if(announce) toast("اشتراک حرفه‌ای فعال شد؛ تبلیغ‌ها هم حذف شدند");
+}
+function logout(){
+  clearTimeout(syncTimer); clearTimeout(syncRetryTimer);
+  syncDirty = false; syncReady = false;
+  setSyncStatus("", "");
+  state.pro = false;
+  state.sub = null;
+  clearSub();
+  state.brand = null;
+  $("brandActive").classList.remove("show");
+  if(catById(state.cat).pro){ state.cat = "caption"; renderFields(); }
+  if(PRO_TONES.indexOf(state.tone) !== -1) state.tone = TONES[0];
+  if(PRO_COUNTS.indexOf(state.count) !== -1) state.count = COUNTS[1];
+  applyProUI();
+  regenerateSilent();
+  toast("اشتراک از این دستگاه خارج شد؛ نسخه رایگان همچنان بدون ثبت‌نام باز است");
+  showHome("#builder");
+}
+function applyProUI(){
+  document.body.classList.toggle("is-pro", state.pro);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-pro-badge]"), function(b){
+    if(!b.dataset.orig) b.dataset.orig = b.textContent;
+    b.textContent = state.pro ? "فعال" : b.dataset.orig;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tool] fieldset"), function(fs){
+    fs.disabled = !state.pro;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-model]"), function(b){
+    b.classList.toggle("locked", !state.pro);
+  });
+  $("breakdown").classList.toggle("locked", !state.pro);
+  if(lastBreakdown) renderBreakdown(lastBreakdown);
+  if(state.pro){
+    $("navAuth").innerHTML = '<span class="nav-user"><span class="pro-badge">حرفه‌ای فعال</span>'
+      + '<span class="hide-m" style="color:var(--muted);font-size:.85rem">' + FA_NUM(daysLeft()) + ' روز مانده</span></span> '
+      + '<button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">خروج</button>';
+    $("logoutBtn").addEventListener("click", logout);
+    $("proCta").textContent = "اشتراک حرفه‌ای تو فعال است";
+    $("proCta").setAttribute("href", "#pro-tools");
+    updateSuccessText();
+  } else {
+    $("navAuth").innerHTML = '<a class="btn btn-ghost btn-sm hide-m" href="#activate">فعال‌سازی با کد</a> '
+      + '<a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>';
+    $("proCta").textContent = "خرید اشتراک در تلگرام";
+    $("proCta").setAttribute("href", "#buy");
+  }
+  renderCats();
+  renderStyleChips();
+  renderLibFilters();
+  renderLib();
+}
+
+/* ---------- routing ---------- */
+function paneForHash(hash){
+  if(hash === "#buy" || hash === "#signup") return "buy";
+  if(hash === "#activate" || hash === "#login")
+    return state.pro && state.sub && state.sub.sessionToken ? "success" : "code";
+  return null;
+}
+document.addEventListener("click", function(e){
+  var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+  if(!a) return;
+  var hash = a.getAttribute("href");
+  var pane = paneForHash(hash);
+  if(pane){
+    e.preventDefault();
+    showPro(pane);
+    history.replaceState(null, "", hash === "#signup" ? "#buy" : hash === "#login" ? "#activate" : hash);
+  } else if(hash.length > 1){
+    if(document.body.classList.contains("view-pro")){
+      e.preventDefault();
+      showHome(hash);
+      history.replaceState(null, "", hash);
+    }
+  }
+});
+
+
+/* ---------- user data: local save for everyone, server sync for subscribers ----------
+   رایگان: همه اطلاعات فقط روی همین دستگاه ذخیره می‌شود و هیچ درخواستی ارسال نمی‌شود.
+   مشترک: همان داده با نشست اشتراک روی سرور (Google Sheets) همگام می‌شود تا روی
+   دستگاه جدید برگردد. sessionToken هیچ‌وقت جزو داده همگام‌شده نیست. */
+var USERDATA_KEY = "promptino_userdata_v1";
+var uiReady = false;
+var pendingDraft = null;
+var syncTimer = null, syncRetryTimer = null;
+var syncDirty = false, syncBusy = false, syncReady = false;
+
+function hasSession(){ return !!(state.pro && state.sub && state.sub.sessionToken && PROMPTINO_API_URL); }
+function clipStr(s, n){ return String(s || "").slice(0, n); }
+
+function currentDraft(){
+  var c = catById(state.cat), values = {}, any = false;
+  c.fields.forEach(function(f){
+    var el = $("f_" + f.id);
+    values[f.id] = el ? clean(el.value) : "";
+    if(values[f.id]) any = true;
+  });
+  return any ? { cat: state.cat, goal: $("goal") ? $("goal").value : "", values: values } : null;
+}
+function applyDraft(){
+  if(!pendingDraft || pendingDraft.cat !== state.cat) return;
+  var c = catById(state.cat);
+  c.fields.forEach(function(f){
+    var el = $("f_" + f.id);
+    if(el && pendingDraft.values && typeof pendingDraft.values[f.id] === "string")
+      el.value = pendingDraft.values[f.id];
+  });
+  if(pendingDraft.goal && c.goals.indexOf(pendingDraft.goal) !== -1) $("goal").value = pendingDraft.goal;
+}
+
+function buildUserData(forSync){
+  var favIdx = Object.keys(favorites).slice(forSync ? -20 : -60);
+  var hist = promptHistory.slice(0, forSync ? 20 : 50).map(function(h){
+    /* به‌جای متن بلند پرامپت، ورودی‌های ساختش ذخیره می‌شود تا روی دستگاه
+       دیگر متن کامل هر سه نسخه دقیقاً بازسازی شود */
+    var inp = null;
+    if(h.inputs){
+      var iv = {};
+      Object.keys(h.inputs.v || {}).forEach(function(k){
+        iv[k] = clipStr(h.inputs.v[k], forSync ? 160 : 600);
+      });
+      inp = { cat:h.inputs.cat, v:iv, goal:h.inputs.goal, tone:h.inputs.tone,
+              length:h.inputs.length, lang:h.inputs.lang, count:h.inputs.count };
+    }
+    var item = { t: clipStr(h.title, forSync ? 50 : 90),
+                 p: inp && forSync ? "" : clipStr(h.prompts.pro, forSync ? 200 : 2400),
+                 inp: inp,
+                 q: h.q || 0, time: h.time || "",
+                 bd: h.bd ? h.bd.map(function(r){ return r.v; }) : null };
+    if(!forSync && !inp){
+      item.s = clipStr(h.prompts.short, 2400);
+      item.c = clipStr(h.prompts.creative, 2400);
+    }
+    return item;
+  });
+  var draft = currentDraft() || pendingDraft;
+  if(draft && forSync){
+    var dv = {};
+    Object.keys(draft.values || {}).forEach(function(k){ dv[k] = clipStr(draft.values[k], 100); });
+    draft = { cat: draft.cat, goal: draft.goal, values: dv };
+  }
+  var data = {
+    v: 1,
+    brand: state.brand ? {
+      name: clipStr(state.brand.name, 80),
+      audience: clipStr(state.brand.audience, 160),
+      voice: clipStr(state.brand.voice, 200),
+      avoid: clipStr(state.brand.avoid, 200),
+      cta: clipStr(state.brand.cta, 160)
+    } : null,
+    favorites: forSync ? favIdx.map(function(i){ return Number(i); })
+      : favIdx.map(function(i){ return { i: Number(i), t: clipStr(LIB[i] ? LIB[i].title : "", 70) }; }),
+    history: hist,
+    prefs: { cat: state.cat, tone: state.tone, length: state.length, lang: state.lang,
+             count: state.count, period: state.period, variant: state.variant, libFilter: state.libFilter },
+    draft: draft
+  };
+  if(forSync){
+    /* سقف سرور ۸۰۰۰ کاراکتر است، ولی URL خیلی بلند را هم رد می‌کند؛
+       پس بودجه را روی طول URL-encoded می‌گذاریم تا درخواست همیشه سالم برسد.
+       اولویت با پروفایل برند و علاقه‌مندی‌هاست؛ تاریخچه تا جایی که جا شود می‌آید. */
+    function encodedLen(){ return encodeURIComponent(JSON.stringify(data)).length; }
+    while(encodedLen() > 7000 && data.history.length){
+      var last = data.history[data.history.length - 1];
+      var trimmed = false;
+      if(last.inp){
+        Object.keys(last.inp.v || {}).forEach(function(k){
+          if(last.inp.v[k].length > 80){ last.inp.v[k] = last.inp.v[k].slice(0, 80); trimmed = true; }
+        });
+      }
+      if(trimmed) continue;
+      if(last.p.length > 110) last.p = last.p.slice(0, 110);
+      else data.history.pop();
+    }
+    while(encodedLen() > 7000 && data.draft){ data.draft = null; }
+    while(encodedLen() > 7000 && data.favorites.length) data.favorites.shift();
+  }
+  return data;
+}
+function hasMeaningfulData(data){
+  return !!(data && (data.brand || (data.favorites && data.favorites.length)
+    || (data.history && data.history.length) || data.draft));
+}
+function persistLocal(){
+  try { localStorage.setItem(USERDATA_KEY, JSON.stringify(buildUserData(false))); } catch(e){}
+}
+function persistAndSync(){
+  persistLocal();
+  scheduleSync();
+}
+
+function fillBrandInputs(){
+  var b = state.brand || {};
+  $("brandName").value = b.name || "";
+  $("brandAudience").value = b.audience || "";
+  $("brandVoice").value = b.voice || "";
+  $("brandAvoid").value = b.avoid || "";
+  $("brandCta").value = b.cta || "";
+  var el = $("brandActive");
+  if(state.brand && (b.name || b.voice)){
+    el.textContent = "پروفایل برند فعال است" + (b.name ? " («" + b.name + "»)" : "") + " و به همه پرامپت‌های بعدی اضافه می‌شود.";
+    el.classList.add("show");
+  } else el.classList.remove("show");
+}
+
+function applyUserData(data){
+  if(!data || typeof data !== "object") return;
+  if(data.brand && typeof data.brand === "object"){
+    state.brand = {
+      name: clean(data.brand.name), audience: clean(data.brand.audience),
+      voice: clean(data.brand.voice), avoid: clean(data.brand.avoid), cta: clean(data.brand.cta)
+    };
+    if(!state.brand.name && !state.brand.voice) state.brand = null;
+  } else if(data.brand === null) state.brand = null;
+
+  if(Array.isArray(data.favorites)){
+    favorites = {};
+    data.favorites.slice(0, 60).forEach(function(f){
+      if(f === null || f === undefined) return;
+      if(typeof f === "number"){ if(LIB[f]) favorites[f] = true; return; }
+      var idx = Number(f.i);
+      if(LIB[idx] && (!f.t || LIB[idx].title === f.t)) favorites[idx] = true;
+      else if(f.t){
+        for(var i = 0; i < LIB.length; i++) if(LIB[i].title === f.t){ favorites[i] = true; break; }
+      }
+    });
+  }
+  if(Array.isArray(data.history)){
+    promptHistory = data.history.slice(0, 50).filter(function(h){ return h && (h.p || h.inp); }).map(function(h){
+      var text = String(h.p || "");
+      var labels = ["وضوح وظیفه","شناخت مخاطب","جزئیات و زمینه","شرایط و محدودیت","تنظیمات خروجی"];
+      var prompts = { pro: text, short: h.s ? String(h.s) : text, creative: h.c ? String(h.c) : text };
+      var q = Number(h.q) || 0;
+      var bd = Array.isArray(h.bd) ? h.bd.slice(0,5).map(function(v,i){ return {label:labels[i], v:Number(v)||0}; }) : null;
+      if(h.inp && CATS.some(function(c){ return c.id === h.inp.cat; })){
+        var keep = { cat:state.cat, tone:state.tone, length:state.length, lang:state.lang, count:state.count };
+        state.cat = h.inp.cat;
+        if(TONES.concat(PRO_TONES).indexOf(h.inp.tone) !== -1) state.tone = h.inp.tone;
+        if(LENGTHS.indexOf(h.inp.length) !== -1) state.length = h.inp.length;
+        if(LANGS.indexOf(h.inp.lang) !== -1) state.lang = h.inp.lang;
+        if(COUNTS.concat(PRO_COUNTS).indexOf(h.inp.count) !== -1) state.count = h.inp.count;
+        var d = { cat: catById(h.inp.cat), v: h.inp.v || {}, goal: h.inp.goal || "" };
+        d.cat.fields.forEach(function(f){ if(typeof d.v[f.id] !== "string") d.v[f.id] = ""; });
+        prompts = buildPrompts(d);
+        q = qualityScore(d);
+        bd = qualityBreakdown(d);
+        state.cat = keep.cat; state.tone = keep.tone; state.length = keep.length;
+        state.lang = keep.lang; state.count = keep.count;
+      }
+      return { title: String(h.t || "پرامپت ذخیره‌شده"), prompts: prompts, inputs: h.inp || null,
+               q: q, bd: bd, time: String(h.time || "") };
+    });
+  }
+  var pr = data.prefs || {};
+  if(pr.cat && CATS.some(function(c){ return c.id === pr.cat; }) && (!catById(pr.cat).pro || state.pro))
+    state.cat = pr.cat;
+  if(TONES.concat(PRO_TONES).indexOf(pr.tone) !== -1 && (PRO_TONES.indexOf(pr.tone) === -1 || state.pro))
+    state.tone = pr.tone;
+  if(LENGTHS.indexOf(pr.length) !== -1) state.length = pr.length;
+  if(LANGS.indexOf(pr.lang) !== -1) state.lang = pr.lang;
+  if(COUNTS.concat(PRO_COUNTS).indexOf(pr.count) !== -1 && (PRO_COUNTS.indexOf(pr.count) === -1 || state.pro))
+    state.count = pr.count;
+  if(PLANS[pr.period]) state.period = pr.period;
+  if(["pro","short","creative"].indexOf(pr.variant) !== -1) state.variant = pr.variant;
+  if(typeof pr.libFilter === "string" && pr.libFilter.length < 40) state.libFilter = pr.libFilter;
+  if(data.draft && typeof data.draft === "object" && data.draft.values) pendingDraft = data.draft;
+
+  fillBrandInputs();
+  renderHistory();
+  if(uiReady){
+    renderCats(); renderStyleChips(); renderFields(); applyDraft();
+    renderLibFilters(); renderLib(); setPeriod(state.period);
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+      t.setAttribute("aria-selected", t.dataset.variant === state.variant ? "true" : "false");
+    });
+    regenerateSilent();
+  }
+}
+function restoreLocalData(){
+  try {
+    var raw = localStorage.getItem(USERDATA_KEY);
+    if(raw) applyUserData(JSON.parse(raw));
+  } catch(e){}
+}
+
+function setSyncStatus(kind, text){
+  var el = $("syncStatus");
+  if(!el) return;
+  if(!kind){ el.hidden = true; return; }
+  el.hidden = false;
+  el.className = "sync-status" + (kind === "ok" ? " ok" : kind === "busy" ? " busy" : " err");
+  $("syncStatusText").textContent = text;
+}
+function jsonpRequest(action, params, timeoutMs, done){
+  var cbName = "__promptinoSyncCb" + Math.random().toString(36).slice(2, 10);
+  var script = document.createElement("script");
+  var finished = false;
+  var timer = setTimeout(function(){ finish(null, "network"); }, timeoutMs);
+  function finish(data, err){
+    if(finished) return;
+    finished = true;
+    clearTimeout(timer);
+    try { delete window[cbName]; } catch(e){ window[cbName] = undefined; }
+    if(script.parentNode) script.parentNode.removeChild(script);
+    done(data, err);
+  }
+  window[cbName] = function(data){ finish(data, null); };
+  script.onerror = function(){ finish(null, "network"); };
+  var qs = "action=" + encodeURIComponent(action)
+         + "&token=" + encodeURIComponent(state.sub.sessionToken);
+  Object.keys(params || {}).forEach(function(k){
+    qs += "&" + k + "=" + encodeURIComponent(params[k]);
+  });
+  var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
+  script.src = PROMPTINO_API_URL + sep + qs + "&callback=" + cbName;
+  document.head.appendChild(script);
+}
+function syncSessionExpired(){
+  if(state.sub){ state.sub.sessionToken = ""; saveSub(); }
+  syncDirty = false; syncReady = false;
+  setSyncStatus("err", "برای همگام‌سازی کد تازه بگیر");
+}
+function syncPull(){
+  if(!hasSession()){ setSyncStatus("", ""); return; }
+  setSyncStatus("busy", "در حال همگام‌سازی…");
+  jsonpRequest("getdata", {}, 30000, function(data, err){
+    if(err || !data || !data.ok){
+      if(data && data.error === "unauthorized"){ syncSessionExpired(); return; }
+      setSyncStatus("err", "آفلاین؛ اطلاعات روی دستگاه محفوظ است");
+      clearTimeout(syncRetryTimer);
+      syncRetryTimer = setTimeout(syncPull, 30000);
+      return;
+    }
+    syncReady = true;
+    if(data.data){
+      /* داده سرور مبناست؛ چیزهایی که فقط روی این دستگاه هست (مثل تاریخچه
+         دوره رایگان یا تغییری که همین حالا داده شده) به آن اضافه می‌شود */
+      var local = buildUserData(false);
+      var merged = data.data, extras = false;
+      var serverFav = {};
+      (merged.favorites || []).forEach(function(f){ serverFav[typeof f === "number" ? f : f.i] = true; });
+      var localFav = Object.keys(favorites).map(Number).filter(function(i){ return !serverFav[i]; });
+      if(localFav.length){ merged.favorites = (merged.favorites || []).concat(localFav); extras = true; }
+      function histKey(h){
+        return h.t + "|" + (h.inp && h.inp.v ? String(h.inp.v.topic || "") : String(h.p || "").slice(0, 60));
+      }
+      var serverHist = {};
+      (merged.history || []).forEach(function(h){ serverHist[histKey(h)] = true; });
+      var localHist = (local.history || []).filter(function(h){ return !serverHist[histKey(h)]; });
+      if(localHist.length){ merged.history = (merged.history || []).concat(localHist).slice(0, 20); extras = true; }
+      if(!merged.brand && local.brand){ merged.brand = local.brand; extras = true; }
+      if(local.draft) merged.draft = local.draft;
+      applyUserData(merged);
+      persistLocal();
+      if(extras || syncDirty) scheduleSync(600);
+      else setSyncStatus("ok", "همگام شد");
+    } else if(hasMeaningfulData(buildUserData(false))){
+      scheduleSync(400);          /* اولین همگام‌سازی: داده این دستگاه بالا می‌رود */
+    } else setSyncStatus("ok", "همگام شد");
+  });
+}
+function scheduleSync(delay){
+  if(!hasSession()) return;      /* کاربر رایگان هیچ درخواستی نمی‌فرستد */
+  syncDirty = true;
+  if(!syncReady) return;         /* تا داده سرور نیامده، چیزی رویش نوشته نمی‌شود */
+  setSyncStatus("busy", "در حال همگام‌سازی…");
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncPush, delay || 2500);
+}
+function syncPush(){
+  if(!hasSession() || !syncReady) return;
+  if(syncBusy){ scheduleSync(1500); return; }
+  syncBusy = true;
+  var payload = JSON.stringify(buildUserData(true));
+  jsonpRequest("savedata", { data: payload }, 45000, function(data, err){
+    syncBusy = false;
+    if(err || !data || !data.ok){
+      if(data && data.error === "unauthorized"){ syncSessionExpired(); return; }
+      setSyncStatus("err", "آفلاین؛ بعداً دوباره همگام می‌شود");
+      clearTimeout(syncRetryTimer);
+      syncRetryTimer = setTimeout(syncPush, 30000);
+      return;
+    }
+    syncDirty = false;
+    setSyncStatus("ok", "همگام شد");
+  });
+}
+window.addEventListener("online", function(){
+  if(!hasSession()) return;
+  if(syncDirty && syncReady) syncPush();
+  else if(!syncReady) syncPull();
+});
+document.addEventListener("visibilitychange", function(){
+  if(document.visibilityState === "hidden" && syncDirty && syncReady){
+    clearTimeout(syncTimer);
+    syncPush();
+  }
+});
+/* پیش‌نویس فرم و تنظیمات، با هر تغییر ذخیره می‌شود */
+var draftTimer = null;
+document.addEventListener("input", function(e){
+  var id = (e.target && e.target.id) || "";
+  if(id.indexOf("f_") !== 0) return;
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(function(){ pendingDraft = currentDraft(); persistAndSync(); }, 800);
+});
+$("goal").addEventListener("change", persistAndSync);
+
+/* ---------- init ---------- */
+restoreSub();
+restoreLocalData();
+renderFields();
+applyDraft();
+renderBreakdown(qualityBreakdown(collect()));
+setPeriod(state.period);
+applyProUI();
+uiReady = true;
+syncPull();
+var initialPane = paneForHash(location.hash);
+if(initialPane) showPro(initialPane);
+</script>
+</body>
+</html>
