@@ -223,7 +223,7 @@
   details[open] summary::after{content:"−"}
   details .a{padding:0 20px 18px;color:var(--muted)}
 
-  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.93rem}
+  footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:.93rem}
   .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
   .foot-in .spacer{flex:1}
 
@@ -329,10 +329,6 @@
   .fav-btn[aria-pressed="true"]{color:var(--amber)}
   .fav-btn[aria-pressed="true"] svg{fill:var(--amber)}
   .lib-card .tag.pro-tag{background:var(--amber);color:#2a1a02}
-  .period-toggle{display:inline-flex;background:var(--surface2);border-radius:999px;padding:4px;gap:4px;margin-bottom:22px}
-  .period-toggle button{border:none;background:none;border-radius:999px;padding:9px 20px;font-weight:800;color:var(--muted);min-height:44px}
-  .period-toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-  .period-toggle .save{color:var(--accent);font-size:.82rem}
   .plan li.no{color:var(--muted)}
   .plan li.no svg{stroke:var(--danger)}
 
@@ -472,7 +468,6 @@
   img,svg{max-width:100%}
   .prompt-box,.tool-out,.ai-result,.chain-item pre,.demo-strong,.lib-card p{overflow-wrap:anywhere}
   .hist-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .period-toggle{flex-wrap:wrap;max-width:100%}
   .order-row{flex-wrap:wrap}
   .quality{flex-wrap:wrap}
   .lib-card .row{flex-wrap:wrap}
@@ -503,7 +498,6 @@
     .brand svg{width:32px;height:32px}
     .sync-status{font-size:.74rem;padding:5px 10px}
     .steps span{min-width:82px;font-size:.8rem}
-    .period-toggle button{padding:9px 14px}
     .demo{padding:16px}
     .prompt-box{min-height:200px;padding:14px}
     .bd-row{grid-template-columns:88px minmax(0,1fr) 38px}
@@ -884,10 +878,6 @@
       <h2>رایگان شروع کن، حرفه‌ای ادامه بده</h2>
       <p>ساخت پرامپت رایگان و بدون ثبت‌نام می‌مونه. اشتراک حرفه‌ای برای کساییه که هر روز محتوا و فروش دارن و ابزارهای قوی‌تر، کتابخانه ویژه و محیط بدون تبلیغ می‌خوان. خرید اشتراک از بات تلگرام پرامپتینو انجام می‌شه؛ بدون درگاه پرداخت. در اولین فعال‌سازی با کد، با شماره موبایل و ایمیلت حساب اشتراکت ساخته می‌شه و پنل «حساب من» رو داری.</p>
     </div>
-    <div class="period-toggle" role="group" aria-label="دوره پرداخت">
-      <button type="button" data-period="monthly" aria-pressed="true">ماهانه</button>
-      <button type="button" data-period="yearly" aria-pressed="false">سالانه <span class="save">(۲ ماه رایگان)</span></button>
-    </div>
     <div class="plans">
       <div class="plan">
         <h3>رایگان</h3>
@@ -905,7 +895,7 @@
       <div class="plan pro">
         <span class="badge">پرداخت در تلگرام</span>
         <h3>حرفه‌ای</h3>
-        <p class="price"><span id="proPrice">۱۴۹٬۰۰۰ تومان</span> <small id="proPeriod">/ ماهانه</small></p>
+        <p class="price"><span id="proPrice">۴۰٬۰۰۰ تومان</span> <small id="proPeriod">/ ماهانه</small></p>
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>همه امکانات نسخه رایگان، بدون تبلیغ</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه: رزومه و مصاحبه، یوتیوب، فروش و مذاکره، برنامه‌نویسی</li>
@@ -930,34 +920,18 @@
   <div class="wrap">
     <div class="sec-head"><h2>پرسش‌های پرتکرار</h2></div>
     <div class="faq">
-      <details><summary>این ابزار دقیقاً چه کاری می‌کنه؟</summary>
-        <div class="a">تو چند سؤال ساده درباره کاری که می‌خوای انجام بدی جواب می‌دی و ابزار، یک پرامپت (دستور) حرفه‌ای و ساخت‌یافته برات می‌سازه. اون پرامپت رو کپی می‌کنی توی چت‌جی‌پی‌تی، کلاد، جمنای یا هر چت‌بات دیگه‌ای و خروجی خیلی بهتری از حالت معمولی می‌گیری.</div></details>
       <details><summary>استفاده ازش رایگانه؟ ثبت‌نام لازم داره؟</summary>
-        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای خرید از بات تلگرام انجام می‌شود و در اولین فعال‌سازی با کد، شماره موبایل و ایمیل معتبرت را وارد می‌کنی تا حساب اشتراکت ساخته شود؛ بعد از آن پنل «حساب من» با روزهای باقی‌مانده، مصرف بهبود هوش مصنوعی و پرامپت‌های ساخته‌شده‌ات را داری.</div></details>
+        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای خرید از بات تلگرام انجام می‌شود و در اولین فعال‌سازی با کد، شماره موبایل و ایمیل معتبرت را وارد می‌کنی تا حساب اشتراکت ساخته شود.</div></details>
       <details><summary>اشتراک حرفه‌ای چه چیزهایی را باز می‌کند؟</summary>
-        <div class="a">بهبود پرامپت با هوش مصنوعی واقعی، روزانه تا ۱۵ بار برای هر اشتراک، چهار دسته‌بندی ویژه (رزومه و مصاحبه، یوتیوب و پادکست، فروش و مذاکره، برنامه‌نویسی)، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره پرامپت سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل هوش مصنوعی، کتابخانه ویژه و علاقه‌مندی‌ها، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
-      <details><summary>برای کدام ابزارهای هوش مصنوعی مناسبه؟</summary>
-        <div class="a">پرامپت‌ها طوری نوشته شدن که توی همه چت‌بات‌های اصلی خوب جواب بدن: <span class="mono">ChatGPT</span>، <span class="mono">Claude</span>، <span class="mono">Gemini</span>، <span class="mono">Copilot</span> و مدل‌های مشابه. پرامپت‌های تصویرسازی هم به انگلیسی ساخته می‌شن تا با <span class="mono">Midjourney</span>، <span class="mono">DALL·E</span> و ابزارهای مشابه بهترین نتیجه رو بدن.</div></details>
-      <details><summary>اطلاعاتی که وارد می‌کنم کجا می‌ره؟</summary>
-        <div class="a">ساخت پرامپت قالب‌محور داخل مرورگر خودت انجام می‌شود. اطلاعاتت — پیش‌نویس فرم، تنظیمات و تاریخچه — روی همین دستگاه ذخیره می‌شود تا با بستن صفحه از بین نرود. اگر مشترک حرفه‌ای باشی، پروفایل برند به‌صورت کامل، علاقه‌مندی‌ها، تنظیمات و اطلاعات ساخت پرامپت‌های اخیرت روی سرور اشتراک هم همگام می‌شود تا روی هر دستگاه دیگری که کد فعال‌سازی بگیری، متن کامل هر سه نسخه آن پرامپت‌ها بازسازی شود. اگر اطلاعات خیلی زیاد باشد، برای جا شدن در همگام‌سازی اول قدیمی‌ترین پرامپت‌های تاریخچه کنار گذاشته می‌شوند؛ روی همین دستگاه تاریخچه کامل‌تری نگه داشته می‌شود. وقتی کد فعال‌سازی وارد می‌کنی خودِ کد به‌همراه شماره موبایل و ایمیلی که برای ساخت حساب اشتراک وارد کرده‌ای، و وقتی روی «بهبود با هوش مصنوعی» می‌زنی متن همان پرامپت، برای بررسی و بازنویسی به سرور اشتراک ارسال می‌شود. شماره موبایل و ایمیل فقط برای حساب اشتراک و پشتیبانی نگه داشته می‌شود.</div></details>
-      <details><summary>چرا جواب هوش مصنوعی گاهی باز هم خوب نیست؟</summary>
-        <div class="a">هرچه جزئیات بیشتری بدی، خروجی بهتر می‌شه؛ برای همین نمره «کیفیت پرامپت» رو نشونت می‌دیم. اگر باز هم راضی نبودی، از نسخه «خلاقانه» استفاده کن یا توی چت‌بات بنویس «دوباره بنویس، ولی کوتاه‌تر و صمیمی‌تر» تا اصلاحش کنه.</div></details>
+        <div class="a">بهبود پرامپت با هوش مصنوعی واقعی (روزانه تا ۱۵ بار)، چهار دسته‌بندی ویژه، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل، کتابخانه ویژه، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
       <details><summary>خرید اشتراک چطور انجام می‌شود؟</summary>
-        <div class="a">درگاه پرداخت نداریم؛ خرید از بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) انجام می‌شود: پلن ماهانه یا سالانه را انتخاب می‌کنی، شماره کارت را داخل بات می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید رسید توسط مدیر، یک کد فعال‌سازی یک‌بارمصرف می‌گیری؛ آن کد را در بخش «فعال‌سازی با کد» همین سایت وارد می‌کنی تا امکانات حرفه‌ای باز شود و مدت اشتراکت از همان لحظه شروع شود. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
+        <div class="a">اشتراک فقط ماهانه و <b>۴۰ هزار تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، کد فعال‌سازی یک‌بارمصرف می‌گیری و آن را در بخش «فعال‌سازی با کد» همین سایت وارد می‌کنی. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
       <details><summary>مدت اشتراک از کی شروع می‌شود؟</summary>
-        <div class="a">مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید یا صدور کد. یعنی اگر کد را چند روز بعد از خرید وارد کنی، چیزی از اشتراکت کم نمی‌شود و کل مدت پلنت (ماهانه یا سالانه) از همان روز فعال‌سازی حساب می‌شود. فقط یادت باشد کد فعال‌سازی تا ۳۰ روز بعد از خرید قابل استفاده است؛ اگر تا آن موقع واردش نکنی، منقضی می‌شود.</div></details>
-      <details><summary>کد فعال‌سازی را گم کردم یا دستگاهم عوض شد؛ چه کار کنم؟</summary>
-        <div class="a">وضعیت اشتراکت همیشه داخل بات با دستور <span class="mono" dir="ltr">/status</span> قابل دیدن است. روی دستگاه جدید، در بات دستور <span class="mono" dir="ltr">/newcode</span> را بزن و کد تازه را در سایت وارد کن؛ اشتراکت فعال می‌شود و پروفایل برند، علاقه‌مندی‌ها و پرامپت‌های اخیرت هم خودکار برمی‌گردد.</div></details>
-      <details><summary>اشتراک روی چند دستگاه فعال می‌شود؟</summary>
-        <div class="a">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ مثلاً گوشی و لپ‌تاپ خودت. اگر بخواهی روی دستگاه سوم فعالش کنی، اول از یکی از دستگاه‌های قبلی با دکمه «خروج از اشتراک در این دستگاه» خارج شو، یا داخل بات تلگرام دستور <span class="mono" dir="ltr">/devices</span> را بزن و دستگاهی را که دیگر لازم نداری حذف کن. تا وقتی جا آزاد نشود، کد فعال‌سازی مصرف نمی‌شود و بعد از آزاد شدن جا می‌توانی همان کد را دوباره وارد کنی.</div></details>
-      <details><summary>حساب کاربری و پنل «حساب من» چطور کار می‌کند؟</summary>
-        <div class="a">در اولین فعال‌سازی اشتراک، شماره موبایل و ایمیل معتبرت را وارد می‌کنی تا حساب اشتراکت ساخته شود؛ در فعال‌سازی‌های بعدی (مثلاً روی دستگاه دوم) همان اطلاعات حسابت را وارد کن. بعد از فعال‌سازی، پنل «حساب من» در سایت داری: نام، موبایل و ایمیل، پلن و تاریخ پایان اشتراک، روزهای باقی‌مانده، دستگاه‌های فعال و مصرف بهبود با هوش مصنوعی امروزت را می‌بینی و همه پرامپت‌هایی که ساخته‌ای همیشه آنجا قابل مشاهده، جست‌وجو و استفاده دوباره است.</div></details>
-      <details><summary>بهبود با هوش مصنوعی روزی چند بار قابل استفاده است؟</summary>
-        <div class="a">هر اشتراک حرفه‌ای روزانه تا ۱۵ بار می‌تواند از «بهبود با هوش مصنوعی» استفاده کند. تعداد مصرف امروز و باقی‌مانده سهمیه‌ات در پنل «حساب من» و کنار دکمه بهبود نمایش داده می‌شود و هر روز سهمیه از نو شارژ می‌شود. ساخت پرامپت قالب‌محور در پرامپت‌ساز نامحدود و رایگان می‌ماند.</div></details>
-      <details><summary>پشتیبانی چطور است؟ مشکلی پیش آمد چه کار کنم؟</summary>
-        <div class="a">داخل بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) دکمه «پشتیبانی» را بزن و پیامت را بنویس؛ پیام مستقیم برای مدیر می‌رود و جوابش داخل همان بات برایت می‌آید. برای وضعیت اشتراک و دستگاه‌های فعال هم دستورهای <span class="mono" dir="ltr">/status</span> و <span class="mono" dir="ltr">/devices</span> را داری.</div></details>
-      <details><summary>چرا در سایت جای تبلیغ هست؟</summary>
-        <div class="a">نسخه رایگان با تبلیغ پشتیبانی می‌شود تا برای همه رایگان بماند. با اشتراک حرفه‌ای همه تبلیغ‌ها به‌طور کامل حذف می‌شوند.</div></details>
+        <div class="a">از لحظه‌ای که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید. پس اگر کد را چند روز بعد وارد کنی، چیزی از اشتراک یک‌ماهه‌ات کم نمی‌شود. فقط کد تا ۳۰ روز بعد از خرید قابل استفاده است.</div></details>
+      <details><summary>کد را گم کردم یا دستگاهم عوض شد؛ چه کار کنم؟</summary>
+        <div class="a">وضعیت اشتراکت در بات با دستور <span class="mono" dir="ltr">/status</span> دیده می‌شود و روی دستگاه جدید با دستور <span class="mono" dir="ltr">/newcode</span> کد تازه می‌گیری. هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ برای دستگاه سوم اول از یکی از دستگاه‌های قبلی خارج شو یا در بات با دستور <span class="mono" dir="ltr">/devices</span> آن را حذف کن.</div></details>
+      <details><summary>پشتیبانی چطور است؟</summary>
+        <div class="a">داخل بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) دکمه «پشتیبانی» را بزن و پیامت را بنویس؛ پیام مستقیم برای مدیر می‌رود و جوابش داخل همان بات برایت می‌آید.</div></details>
     </div>
   </div>
 </section>
@@ -973,12 +947,9 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span><b>پرامپتینو</b> — پرامپت حرفه‌ای فارسی، در یک دقیقه. بات تلگرام: <a href="https://t.me/Promptino_Bot" target="_blank" rel="noopener" class="mono" dir="ltr">@Promptino_Bot</a></span>
+    <span><b>پرامپتینو</b> — پرامپت حرفه‌ای فارسی، در یک دقیقه.</span>
     <span class="spacer"></span>
-    <a class="nav-link" href="#builder">پرامپت‌ساز</a>
-    <a class="nav-link" href="#pro-tools">امکانات حرفه‌ای</a>
-    <a class="nav-link" href="#pro">اشتراک</a>
-    <a class="nav-link" href="#activate">فعال‌سازی با کد</a>
+    <a class="nav-link" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
     <a class="nav-link" href="#faq">پرسش‌ها</a>
   </div>
 </footer>
@@ -1010,7 +981,7 @@
 
       <div class="pro-card">
         <div class="steps" aria-hidden="true">
-          <span id="step1" class="on">۱. انتخاب پلن</span>
+          <span id="step1" class="on">۱. اشتراک ماهانه</span>
           <span id="step2">۲. پرداخت در تلگرام</span>
           <span id="step3">۳. فعال‌سازی با کد</span>
         </div>
@@ -1022,15 +993,11 @@
 
         <!-- buy -->
         <div id="buyPane">
-          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">پلنت را انتخاب کن</h3>
-          <p style="color:var(--muted);margin:0 0 18px">با زدن دکمه، بات تلگرام پرامپتینو با همین پلن باز می‌شود.</p>
-          <div class="period-toggle" role="group" aria-label="دوره اشتراک" style="margin-bottom:8px">
-            <button type="button" data-period="monthly" aria-pressed="true">ماهانه</button>
-            <button type="button" data-period="yearly" aria-pressed="false">سالانه <span class="save">(۲ ماه رایگان)</span></button>
-          </div>
+          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">اشتراک ماهانه حرفه‌ای</h3>
+          <p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ۴۰ هزار تومان. با زدن دکمه، بات تلگرام پرامپتینو باز می‌شود.</p>
           <div class="order-row"><span>اشتراک حرفه‌ای پرامپتینو</span><b id="orderPlan">ماهانه</b></div>
           <div class="order-row"><span>روش پرداخت</span><span>کارت‌به‌کارت در بات تلگرام</span></div>
-          <div class="order-row total"><span>مبلغ قابل پرداخت</span><span id="orderPrice">۱۴۹٬۰۰۰ تومان</span></div>
+          <div class="order-row total"><span>مبلغ قابل پرداخت</span><span id="orderPrice">۴۰٬۰۰۰ تومان</span></div>
           <a class="btn btn-tg" id="tgBuyBtn" href="https://t.me/Promptino_Bot?start=plan_monthly" target="_blank" rel="noopener" style="margin-top:18px">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
             ادامه خرید در بات تلگرام
@@ -1573,8 +1540,10 @@ var favorites = {};
 var BOT_USERNAME = "Promptino_Bot";
 var PROMPTINO_API_URL = "https://script.google.com/macros/s/AKfycbx0Wjr8Q9lXIKbR0IfarbxtIYFLpdcw6pIjtQwUAb83ygfXNJuVCuO8VwrdgTMeDXNWjA/exec";
 var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-var PLANS = { monthly:{label:"ماهانه", price:"۱۴۹٬۰۰۰ تومان", per:"/ ماهانه"},
-              yearly:{label:"سالانه", price:"۱٬۴۹۰٬۰۰۰ تومان", per:"/ سالانه · معادل ماهی ۱۲۴٬۰۰۰ تومان"} };
+var PLANS = { monthly:{label:"ماهانه", price:"۴۰٬۰۰۰ تومان", per:"/ ماهانه"} };
+/* برچسب پلن برای اشتراک‌های قدیمی؛ پلن سالانه دیگر فروخته نمی‌شود */
+function planLabel(plan){ return plan === "yearly" ? "سالانه" : "ماهانه"; }
+function validPlan(plan){ return plan === "monthly" || plan === "yearly"; }
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -2420,20 +2389,14 @@ $("clearHistory").addEventListener("click", function(){
 });
 
 /* ---------- plans / period ---------- */
-function setPeriod(period){
-  state.period = period;
-  Array.prototype.forEach.call(document.querySelectorAll("[data-period]"), function(b){
-    b.setAttribute("aria-pressed", b.dataset.period === period ? "true" : "false");
-  });
-  $("proPrice").textContent = PLANS[period].price;
-  $("proPeriod").textContent = PLANS[period].per;
-  $("orderPlan").textContent = PLANS[period].label;
-  $("orderPrice").textContent = PLANS[period].price;
-  $("tgBuyBtn").setAttribute("href", "https://t.me/" + BOT_USERNAME + "?start=plan_" + period);
+function setPeriod(){
+  state.period = "monthly";
+  $("proPrice").textContent = PLANS.monthly.price;
+  $("proPeriod").textContent = PLANS.monthly.per;
+  $("orderPlan").textContent = PLANS.monthly.label;
+  $("orderPrice").textContent = PLANS.monthly.price;
+  $("tgBuyBtn").setAttribute("href", "https://t.me/" + BOT_USERNAME + "?start=plan_monthly");
 }
-Array.prototype.forEach.call(document.querySelectorAll("[data-period]"), function(btn){
-  btn.addEventListener("click", function(){ setPeriod(btn.dataset.period); });
-});
 
 /* ---------- pro: buy via Telegram bot + activate with code ---------- */
 function setErr(id, msg){
@@ -2613,7 +2576,7 @@ $("codeForm").addEventListener("submit", function(e){
       setErr("errCode", REDEEM_ERRORS.expired);
       return;
     }
-    state.sub = { plan: PLANS[data.plan] ? data.plan : state.period, expiresAt: expiresAt,
+    state.sub = { plan: validPlan(data.plan) ? data.plan : "monthly", expiresAt: expiresAt,
                   sessionToken: typeof data.sessionToken === "string" ? data.sessionToken : "",
                   phone: typeof data.phone === "string" && data.phone ? data.phone : phone,
                   email: typeof data.email === "string" && data.email ? data.email : email,
@@ -2649,7 +2612,7 @@ function restoreSub(){
     if(!raw) return;
     var sub = JSON.parse(raw);
     if(sub && sub.expiresAt && Date.parse(sub.expiresAt) > Date.now()){
-      state.sub = { plan: PLANS[sub.plan] ? sub.plan : "monthly", expiresAt: sub.expiresAt,
+      state.sub = { plan: validPlan(sub.plan) ? sub.plan : "monthly", expiresAt: sub.expiresAt,
                     sessionToken: typeof sub.sessionToken === "string" ? sub.sessionToken : "",
                     phone: typeof sub.phone === "string" ? sub.phone : "",
                     email: typeof sub.email === "string" ? sub.email : "",
@@ -2675,7 +2638,7 @@ function daysLeft(){
 var deviceCount = null, deviceLimit = 2;
 function updateSuccessText(){
   if(!state.sub) return;
-  $("successSub").textContent = "پلن " + PLANS[state.sub.plan].label + " فعال است و تا "
+  $("successSub").textContent = "پلن " + planLabel(state.sub.plan) + " فعال است و تا "
     + faDate(state.sub.expiresAt) + " (" + FA_NUM(daysLeft()) + " روز دیگر) اعتبار دارد. "
     + (deviceCount !== null ? "دستگاه‌های فعال: " + FA_NUM(deviceCount) + " از " + FA_NUM(deviceLimit) + ". " : "")
     + "همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.";
@@ -2766,7 +2729,7 @@ function checkStatus(done){
       return;
     }
     if(data.expiresAt) state.sub.expiresAt = data.expiresAt;
-    if(PLANS[data.plan]) state.sub.plan = data.plan;
+    if(validPlan(data.plan)) state.sub.plan = data.plan;
     if(typeof data.phone === "string" && data.phone) state.sub.phone = data.phone;
     if(typeof data.email === "string" && data.email) state.sub.email = data.email;
     if(typeof data.name === "string" && data.name) state.sub.name = data.name;
@@ -2856,7 +2819,7 @@ function renderAccount(){
   var name = clean(sub.name || "");
   $("acctName").textContent = name ? name : "حساب من";
   $("acctAvatar").textContent = name ? name.charAt(0) : "پ";
-  $("acctSub").textContent = "اشتراک حرفه‌ای پرامپتینو · پلن " + PLANS[sub.plan].label;
+  $("acctSub").textContent = "اشتراک حرفه‌ای پرامپتینو · پلن " + planLabel(sub.plan);
   $("acctPlanBadge").textContent = state.pro ? "حرفه‌ای فعال" : "اشتراک غیرفعال";
   var days = (typeof sub.daysRemaining === "number") ? sub.daysRemaining : daysLeft();
   $("acctDays").textContent = FA_NUM(days) + " روز";
@@ -2870,7 +2833,7 @@ function renderAccount(){
         : "سهمیه امروز تمام شده؛ فردا از نو شارژ می‌شود")
     : "سهمیه روزانه هر اشتراک " + FA_NUM(usage.limit) + " بار است";
   $("acctDevices").textContent = (deviceCount !== null ? FA_NUM(deviceCount) : "۱") + " از " + FA_NUM(deviceLimit);
-  $("acctPlan").textContent = PLANS[sub.plan].label;
+  $("acctPlan").textContent = planLabel(sub.plan);
   $("acctPhone").textContent = sub.phone ? FA_NUM(sub.phone) : "ثبت نشده";
   $("acctEmail").textContent = sub.email ? sub.email : "ثبت نشده";
 }
@@ -3234,7 +3197,7 @@ function applyUserData(data){
   if(LANGS.indexOf(pr.lang) !== -1) state.lang = pr.lang;
   if(COUNTS.concat(PRO_COUNTS).indexOf(pr.count) !== -1 && (PRO_COUNTS.indexOf(pr.count) === -1 || state.pro))
     state.count = pr.count;
-  if(PLANS[pr.period]) state.period = pr.period;
+  state.period = "monthly";
   if(["pro","short","creative"].indexOf(pr.variant) !== -1) state.variant = pr.variant;
   if(typeof pr.libFilter === "string" && pr.libFilter.length < 40) state.libFilter = pr.libFilter;
   if(data.draft && typeof data.draft === "object" && data.draft.values) pendingDraft = data.draft;
@@ -3244,7 +3207,7 @@ function applyUserData(data){
   renderAccountHistory();
   if(uiReady){
     renderCats(); renderStyleChips(); renderFields(); applyDraft();
-    renderLibFilters(); renderLib(); setPeriod(state.period);
+    renderLibFilters(); renderLib(); setPeriod();
     Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
       t.setAttribute("aria-selected", t.dataset.variant === state.variant ? "true" : "false");
     });
@@ -3387,7 +3350,7 @@ restoreLocalData();
 renderFields();
 applyDraft();
 renderBreakdown(qualityBreakdown(collect()));
-setPeriod(state.period);
+setPeriod();
 applyProUI();
 renderAccountHistory();
 uiReady = true;
