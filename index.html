@@ -380,6 +380,77 @@
     display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
   .success-box .ok svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 
+  /* library meta / examples */
+  .lib-card .tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+  .lib-card .tag-row .tag{margin-bottom:0}
+  .lib-card .tag.level-tag{background:var(--surface2);color:var(--muted)}
+  .lib-card .lib-use{color:var(--ink);font-weight:700;font-size:.93rem;margin:0 0 10px;flex:none;
+    display:block;-webkit-line-clamp:unset}
+  .lib-card .lib-text{flex:1}
+  .lib-ex{margin:0 0 14px;border:1px dashed var(--line);border-radius:12px;padding:10px 13px;font-size:.87rem}
+  .lib-ex summary{padding:2px 0;min-height:36px;font-size:.88rem;color:var(--accent)}
+  .lib-ex .ex-body{color:var(--muted);padding:4px 0 2px}
+  .lib-ex .ex-body b{color:var(--ink)}
+  .lib-ex .ex-body p{margin:0 0 7px;display:block;-webkit-line-clamp:unset;overflow:visible}
+  .lib-card .row .btn{flex:1}
+
+  /* account panel */
+  body.view-account .pro-side{display:none}
+  body.view-account .pro-grid{grid-template-columns:minmax(0,1fr)}
+  .acct-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+  .acct-avatar{width:56px;height:56px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(120deg,#7c3aed,#06b6d4);color:#fff;font-weight:900;font-size:1.35rem}
+  .acct-head h3{margin:0;font-size:1.3rem;font-weight:900}
+  .acct-head p{margin:0;color:var(--muted);font-size:.92rem}
+  .acct-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .acct-tile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+  .acct-tile .t-label{color:var(--muted);font-size:.84rem;font-weight:800;margin-bottom:4px}
+  .acct-tile .t-value{font-weight:900;font-size:1.12rem;overflow-wrap:anywhere}
+  .acct-tile .t-sub{color:var(--muted);font-size:.86rem;margin-top:2px}
+  .acct-tile.highlight{background:var(--accent-soft);border-color:transparent}
+  .acct-tile.highlight .t-value{color:var(--accent);font-size:1.5rem}
+  .usage-bar{height:10px;border-radius:99px;background:var(--surface2);overflow:hidden;margin-top:10px}
+  .usage-bar i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width .5s ease}
+  .acct-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .acct-note{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+
+  /* account history */
+  .acct-hist{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+  .acct-hist h3{margin:0 0 6px;font-size:1.18rem;font-weight:900}
+  .acct-hist .hist-desc{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .hist-tools-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .hist-tools-row .search{flex:1;min-width:200px}
+  .hist-tools-row select{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;color:var(--ink);font-size:1rem;min-height:52px;max-width:100%}
+  .hist-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+  .hist-card .h-top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .hist-card .h-title{font-weight:900;font-size:1rem;flex:1;min-width:180px;overflow-wrap:anywhere}
+  .hist-card .h-meta{color:var(--muted);font-size:.85rem;white-space:nowrap}
+  .hist-card .h-cat{background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:.78rem;
+    padding:3px 11px;border-radius:999px;white-space:nowrap}
+  .hist-card details{margin-top:12px;margin-bottom:0}
+  .hist-card summary{padding:10px 14px;min-height:44px;font-size:.92rem}
+  .hist-variant{padding:4px 14px 12px}
+  .hist-variant h4{margin:10px 0 6px;font-size:.9rem;font-weight:900;color:var(--accent)}
+  .hist-variant pre{margin:0 0 8px;white-space:pre-wrap;font-family:inherit;line-height:1.9;font-size:.93rem;
+    background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+    max-height:300px;overflow:auto;overflow-wrap:anywhere;color:var(--ink)}
+  .hist-card .h-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .hist-empty{text-align:center;color:var(--muted);padding:36px 16px;border:1.5px dashed var(--line);border-radius:16px}
+  .hist-empty b{color:var(--ink);display:block;font-size:1.02rem;margin-bottom:6px}
+  .hist-empty .btn{margin-top:14px}
+  .btn-danger-ghost{background:var(--surface);border-color:var(--line);color:var(--danger)}
+  .btn-danger-ghost:hover{border-color:var(--danger)}
+  @media (max-width:960px){
+    .acct-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  }
+  @media (max-width:560px){
+    .acct-grid{grid-template-columns:minmax(0,1fr)}
+    .hist-tools-row select{flex:1 1 100%}
+    .acct-actions .btn{flex:1 1 auto}
+  }
+
   @media (max-width:960px){
     .hero-in{grid-template-columns:minmax(0,1fr);padding-top:44px;padding-bottom:40px;gap:32px}
     .builder{grid-template-columns:minmax(0,1fr)}
@@ -496,7 +567,7 @@
       </div>
       <div class="hero-meta">
         <span><b>۱۳</b> دسته‌بندی (۹ رایگان + ۴ حرفه‌ای)</span>
-        <span><b>۳۰+</b> پرامپت آماده</span>
+        <span><b>۴۰</b> پرامپت آماده حرفه‌ای</span>
         <span><b>۳</b> نسخه برای هر پرامپت</span>
         <span>سازگار با <b class="mono">ChatGPT · Claude · Gemini</b></span>
       </div>
@@ -602,7 +673,7 @@
         </div>
         <div class="ai-panel" id="aiPanel">
           <div class="ai-head"><b>بهبود با هوش مصنوعی واقعی</b><span class="pro-badge" data-pro-badge>حرفه‌ای</span><span class="ai-quota" id="aiQuota"></span></div>
-          <p class="ai-desc">مشترک‌های حرفه‌ای می‌تونن پرامپت ساخته‌شده رو با مدل هوش مصنوعی بازنویسی و قوی‌تر کنن؛ با سهمیه روزانه.</p>
+          <p class="ai-desc">مشترک‌های حرفه‌ای می‌تونن پرامپت ساخته‌شده رو با مدل هوش مصنوعی بازنویسی و قوی‌تر کنن؛ روزانه تا ۱۵ بار برای هر اشتراک. مصرف امروزت رو در «حساب من» می‌بینی.</p>
           <button class="btn btn-ai" id="aiBtn" type="button">بهبود با هوش مصنوعی ✨</button>
           <p class="ai-status" id="aiStatus" role="status" aria-live="polite"></p>
           <div id="aiResultWrap" hidden>
@@ -620,7 +691,7 @@
           <span class="pro-badge" data-pro-badge>حرفه‌ای</span>
         </div>
         <div class="promptHistory" id="promptHistory">
-          <h3>پرامپت‌های اخیر این نشست</h3>
+          <h3>پرامپت‌های ساخته‌شده اخیر</h3>
           <div class="hist-tools">
             <button class="btn btn-panel btn-sm" id="exportHistory" type="button">خروجی گرفتن از همه</button>
             <button class="btn btn-panel btn-sm" id="clearHistory" type="button">پاک کردن تاریخچه</button>
@@ -760,7 +831,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>کتابخانه پرامپت‌های آماده</h2>
-      <p>پرامپت‌های تست‌شده برای کارهای روزمره. کپی کن، جای خالی‌ها رو با اطلاعات خودت پر کن و بچسبون توی چت‌جی‌پی‌تی یا هر ابزار دیگه‌ای. پرامپت‌های طلایی با برچسب «حرفه‌ای» فقط برای مشترک‌ها بازن.</p>
+      <p>۴۰ پرامپت حرفه‌ای با نقش، زمینه، دستور دقیق، قالب خروجی و جای خالی‌های [متغیر] روشن؛ برای هرکدام سطح، کاربرد و مثال ورودی و خروجی گذاشتیم. کپی کن یا مستقیم بفرستش توی پرامپت‌ساز و جای خالی‌ها رو با اطلاعات خودت پر کن. پرامپت‌های طلایی با برچسب «حرفه‌ای» فقط برای مشترک‌ها بازن.</p>
     </div>
     <div class="lib-tools">
       <div class="search">
@@ -811,7 +882,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2>رایگان شروع کن، حرفه‌ای ادامه بده</h2>
-      <p>ساخت پرامپت رایگان و بدون ثبت‌نام می‌مونه. اشتراک حرفه‌ای برای کساییه که هر روز محتوا و فروش دارن و ابزارهای قوی‌تر، کتابخانه ویژه و محیط بدون تبلیغ می‌خوان. خرید اشتراک از بات تلگرام پرامپتینو انجام می‌شه؛ بدون درگاه و بدون ساخت حساب در سایت.</p>
+      <p>ساخت پرامپت رایگان و بدون ثبت‌نام می‌مونه. اشتراک حرفه‌ای برای کساییه که هر روز محتوا و فروش دارن و ابزارهای قوی‌تر، کتابخانه ویژه و محیط بدون تبلیغ می‌خوان. خرید اشتراک از بات تلگرام پرامپتینو انجام می‌شه؛ بدون درگاه پرداخت. در اولین فعال‌سازی با کد، با شماره موبایل و ایمیلت حساب اشتراکت ساخته می‌شه و پنل «حساب من» رو داری.</p>
     </div>
     <div class="period-toggle" role="group" aria-label="دوره پرداخت">
       <button type="button" data-period="monthly" aria-pressed="true">ماهانه</button>
@@ -824,7 +895,7 @@
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>ساخت نامحدود پرامپت در ۹ دسته‌بندی</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>سه نسخه حرفه‌ای، کوتاه و خلاقانه</li>
-          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۱۸ پرامپت آماده کتابخانه</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۲۴ پرامپت آماده حرفه‌ای کتابخانه</li>
           <li class="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>بدون پروفایل برند و تقویم محتوا</li>
           <li class="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>بدون دسته‌بندی‌ها و پرامپت‌های ویژه</li>
           <li class="no"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>نمایش تبلیغ در صفحه</li>
@@ -838,7 +909,7 @@
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>همه امکانات نسخه رایگان، بدون تبلیغ</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه: رزومه و مصاحبه، یوتیوب، فروش و مذاکره، برنامه‌نویسی</li>
-          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (سهمیه روزانه)</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (روزانه تا ۱۵ بار)</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>پروفایل برند خودکار در همه پرامپت‌ها</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهینه‌ساز پرامپت خام + زنجیره سه‌مرحله‌ای</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>تقویم محتوای ۳۰ روزه آماده دانلود</li>
@@ -862,13 +933,13 @@
       <details><summary>این ابزار دقیقاً چه کاری می‌کنه؟</summary>
         <div class="a">تو چند سؤال ساده درباره کاری که می‌خوای انجام بدی جواب می‌دی و ابزار، یک پرامپت (دستور) حرفه‌ای و ساخت‌یافته برات می‌سازه. اون پرامپت رو کپی می‌کنی توی چت‌جی‌پی‌تی، کلاد، جمنای یا هر چت‌بات دیگه‌ای و خروجی خیلی بهتری از حالت معمولی می‌گیری.</div></details>
       <details><summary>استفاده ازش رایگانه؟ ثبت‌نام لازم داره؟</summary>
-        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای هم در سایت حساب نمی‌سازی؛ خرید از بات تلگرام انجام می‌شود و با یک کد فعال‌سازی، اشتراک روی همین دستگاه باز می‌شود.</div></details>
+        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای خرید از بات تلگرام انجام می‌شود و در اولین فعال‌سازی با کد، شماره موبایل و ایمیل معتبرت را وارد می‌کنی تا حساب اشتراکت ساخته شود؛ بعد از آن پنل «حساب من» با روزهای باقی‌مانده، مصرف بهبود هوش مصنوعی و پرامپت‌های ساخته‌شده‌ات را داری.</div></details>
       <details><summary>اشتراک حرفه‌ای چه چیزهایی را باز می‌کند؟</summary>
-        <div class="a">بهبود پرامپت با هوش مصنوعی واقعی با سهمیه روزانه، چهار دسته‌بندی ویژه (رزومه و مصاحبه، یوتیوب و پادکست، فروش و مذاکره، برنامه‌نویسی)، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره پرامپت سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل هوش مصنوعی، کتابخانه ویژه و علاقه‌مندی‌ها، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
+        <div class="a">بهبود پرامپت با هوش مصنوعی واقعی، روزانه تا ۱۵ بار برای هر اشتراک، چهار دسته‌بندی ویژه (رزومه و مصاحبه، یوتیوب و پادکست، فروش و مذاکره، برنامه‌نویسی)، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره پرامپت سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل هوش مصنوعی، کتابخانه ویژه و علاقه‌مندی‌ها، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
       <details><summary>برای کدام ابزارهای هوش مصنوعی مناسبه؟</summary>
         <div class="a">پرامپت‌ها طوری نوشته شدن که توی همه چت‌بات‌های اصلی خوب جواب بدن: <span class="mono">ChatGPT</span>، <span class="mono">Claude</span>، <span class="mono">Gemini</span>، <span class="mono">Copilot</span> و مدل‌های مشابه. پرامپت‌های تصویرسازی هم به انگلیسی ساخته می‌شن تا با <span class="mono">Midjourney</span>، <span class="mono">DALL·E</span> و ابزارهای مشابه بهترین نتیجه رو بدن.</div></details>
       <details><summary>اطلاعاتی که وارد می‌کنم کجا می‌ره؟</summary>
-        <div class="a">ساخت پرامپت قالب‌محور داخل مرورگر خودت انجام می‌شود. اطلاعاتت — پیش‌نویس فرم، تنظیمات و تاریخچه — روی همین دستگاه ذخیره می‌شود تا با بستن صفحه از بین نرود. اگر مشترک حرفه‌ای باشی، پروفایل برند به‌صورت کامل، علاقه‌مندی‌ها، تنظیمات و اطلاعات ساخت پرامپت‌های اخیرت روی سرور اشتراک هم همگام می‌شود تا روی هر دستگاه دیگری که کد فعال‌سازی بگیری، متن کامل هر سه نسخه آن پرامپت‌ها بازسازی شود. اگر اطلاعات خیلی زیاد باشد، برای جا شدن در همگام‌سازی اول قدیمی‌ترین پرامپت‌های تاریخچه کنار گذاشته می‌شوند؛ روی همین دستگاه تاریخچه کامل‌تری نگه داشته می‌شود. وقتی کد فعال‌سازی وارد می‌کنی خودِ کد، و وقتی روی «بهبود با هوش مصنوعی» می‌زنی متن همان پرامپت، برای بررسی و بازنویسی به سرور اشتراک ارسال می‌شود.</div></details>
+        <div class="a">ساخت پرامپت قالب‌محور داخل مرورگر خودت انجام می‌شود. اطلاعاتت — پیش‌نویس فرم، تنظیمات و تاریخچه — روی همین دستگاه ذخیره می‌شود تا با بستن صفحه از بین نرود. اگر مشترک حرفه‌ای باشی، پروفایل برند به‌صورت کامل، علاقه‌مندی‌ها، تنظیمات و اطلاعات ساخت پرامپت‌های اخیرت روی سرور اشتراک هم همگام می‌شود تا روی هر دستگاه دیگری که کد فعال‌سازی بگیری، متن کامل هر سه نسخه آن پرامپت‌ها بازسازی شود. اگر اطلاعات خیلی زیاد باشد، برای جا شدن در همگام‌سازی اول قدیمی‌ترین پرامپت‌های تاریخچه کنار گذاشته می‌شوند؛ روی همین دستگاه تاریخچه کامل‌تری نگه داشته می‌شود. وقتی کد فعال‌سازی وارد می‌کنی خودِ کد به‌همراه شماره موبایل و ایمیلی که برای ساخت حساب اشتراک وارد کرده‌ای، و وقتی روی «بهبود با هوش مصنوعی» می‌زنی متن همان پرامپت، برای بررسی و بازنویسی به سرور اشتراک ارسال می‌شود. شماره موبایل و ایمیل فقط برای حساب اشتراک و پشتیبانی نگه داشته می‌شود.</div></details>
       <details><summary>چرا جواب هوش مصنوعی گاهی باز هم خوب نیست؟</summary>
         <div class="a">هرچه جزئیات بیشتری بدی، خروجی بهتر می‌شه؛ برای همین نمره «کیفیت پرامپت» رو نشونت می‌دیم. اگر باز هم راضی نبودی، از نسخه «خلاقانه» استفاده کن یا توی چت‌بات بنویس «دوباره بنویس، ولی کوتاه‌تر و صمیمی‌تر» تا اصلاحش کنه.</div></details>
       <details><summary>خرید اشتراک چطور انجام می‌شود؟</summary>
@@ -879,6 +950,10 @@
         <div class="a">وضعیت اشتراکت همیشه داخل بات با دستور <span class="mono" dir="ltr">/status</span> قابل دیدن است. روی دستگاه جدید، در بات دستور <span class="mono" dir="ltr">/newcode</span> را بزن و کد تازه را در سایت وارد کن؛ اشتراکت فعال می‌شود و پروفایل برند، علاقه‌مندی‌ها و پرامپت‌های اخیرت هم خودکار برمی‌گردد.</div></details>
       <details><summary>اشتراک روی چند دستگاه فعال می‌شود؟</summary>
         <div class="a">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ مثلاً گوشی و لپ‌تاپ خودت. اگر بخواهی روی دستگاه سوم فعالش کنی، اول از یکی از دستگاه‌های قبلی با دکمه «خروج از اشتراک در این دستگاه» خارج شو، یا داخل بات تلگرام دستور <span class="mono" dir="ltr">/devices</span> را بزن و دستگاهی را که دیگر لازم نداری حذف کن. تا وقتی جا آزاد نشود، کد فعال‌سازی مصرف نمی‌شود و بعد از آزاد شدن جا می‌توانی همان کد را دوباره وارد کنی.</div></details>
+      <details><summary>حساب کاربری و پنل «حساب من» چطور کار می‌کند؟</summary>
+        <div class="a">در اولین فعال‌سازی اشتراک، شماره موبایل و ایمیل معتبرت را وارد می‌کنی تا حساب اشتراکت ساخته شود؛ در فعال‌سازی‌های بعدی (مثلاً روی دستگاه دوم) همان اطلاعات حسابت را وارد کن. بعد از فعال‌سازی، پنل «حساب من» در سایت داری: نام، موبایل و ایمیل، پلن و تاریخ پایان اشتراک، روزهای باقی‌مانده، دستگاه‌های فعال و مصرف بهبود با هوش مصنوعی امروزت را می‌بینی و همه پرامپت‌هایی که ساخته‌ای همیشه آنجا قابل مشاهده، جست‌وجو و استفاده دوباره است.</div></details>
+      <details><summary>بهبود با هوش مصنوعی روزی چند بار قابل استفاده است؟</summary>
+        <div class="a">هر اشتراک حرفه‌ای روزانه تا ۱۵ بار می‌تواند از «بهبود با هوش مصنوعی» استفاده کند. تعداد مصرف امروز و باقی‌مانده سهمیه‌ات در پنل «حساب من» و کنار دکمه بهبود نمایش داده می‌شود و هر روز سهمیه از نو شارژ می‌شود. ساخت پرامپت قالب‌محور در پرامپت‌ساز نامحدود و رایگان می‌ماند.</div></details>
       <details><summary>پشتیبانی چطور است؟ مشکلی پیش آمد چه کار کنم؟</summary>
         <div class="a">داخل بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) دکمه «پشتیبانی» را بزن و پیامت را بنویس؛ پیام مستقیم برای مدیر می‌رود و جوابش داخل همان بات برایت می‌آید. برای وضعیت اشتراک و دستگاه‌های فعال هم دستورهای <span class="mono" dir="ltr">/status</span> و <span class="mono" dir="ltr">/devices</span> را داری.</div></details>
       <details><summary>چرا در سایت جای تبلیغ هست؟</summary>
@@ -917,9 +992,9 @@
       <aside class="pro-side">
         <span class="pro-badge">اشتراک حرفه‌ای</span>
         <h2 style="margin-top:12px">پرامپتینو حرفه‌ای</h2>
-        <p>خرید اشتراک از بات تلگرام انجام می‌شود؛ بدون درگاه پرداخت و بدون ساخت حساب در سایت. نسخه رایگان هم بدون هیچ حسابی همیشه باز است. مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است. هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ برای دستگاه سوم باید از یکی از دستگاه‌های قبلی خارج شوی.</p>
+        <p>خرید اشتراک از بات تلگرام انجام می‌شود؛ بدون درگاه پرداخت. در اولین فعال‌سازی با کد، با شماره موبایل و ایمیلت حساب اشتراک ساخته می‌شود و پنل «حساب من» را داری. نسخه رایگان هم بدون هیچ حسابی همیشه باز است. مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است. هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ برای دستگاه سوم باید از یکی از دستگاه‌های قبلی خارج شوی.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (سهمیه روزانه)</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (روزانه تا ۱۵ بار)</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه + کتابخانه طلایی پرامپت‌ها</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>پروفایل برند خودکار در همه پرامپت‌ها</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهینه‌ساز پرامپت خام و زنجیره سه‌مرحله‌ای</li>
@@ -942,6 +1017,7 @@
         <div class="auth-tabs" role="tablist" aria-label="خرید اشتراک یا فعال‌سازی با کد">
           <button type="button" role="tab" id="tabBuy" aria-selected="true">خرید اشتراک</button>
           <button type="button" role="tab" id="tabCode" aria-selected="false">فعال‌سازی با کد</button>
+          <button type="button" role="tab" id="tabAccount" aria-selected="false" hidden>حساب من</button>
         </div>
 
         <!-- buy -->
@@ -963,7 +1039,7 @@
             <li><b>در بات، شماره کارت را می‌بینی</b> و مبلغ پلن را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>
             <li><b>عکس رسید را برای بات می‌فرستی</b> تا سفارشت ثبت شود.</li>
             <li><b>بعد از تأیید مدیر،</b> یک <b>کد فعال‌سازی یک‌بارمصرف</b> داخل بات می‌گیری. تا وقتی کد را وارد نکنی، مدت اشتراکت شروع نمی‌شود.</li>
-            <li><b>کد را در تب «فعال‌سازی با کد»</b> همین صفحه وارد می‌کنی؛ امکانات حرفه‌ای باز می‌شود و <b>مدت اشتراک از همان لحظه شروع می‌شود</b>. کد تا ۳۰ روز بعد از خرید قابل استفاده است.</li>
+            <li><b>کد را در تب «فعال‌سازی با کد»</b> همین صفحه وارد می‌کنی؛ در اولین فعال‌سازی شماره موبایل و ایمیل معتبرت را هم برای ساخت حساب اشتراک وارد می‌کنی. امکانات حرفه‌ای باز می‌شود و <b>مدت اشتراک از همان لحظه شروع می‌شود</b>. کد تا ۳۰ روز بعد از خرید قابل استفاده است.</li>
           </ol>
           <p class="auth-note">شماره کارت فقط داخل بات نمایش داده می‌شود تا هر پرداخت به سفارش خودش وصل باشد. کد داری؟ <a href="#activate">اینجا فعالش کن</a></p>
         </div>
@@ -972,6 +1048,7 @@
         <div id="codePane" hidden>
           <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">کد فعال‌سازی را وارد کن</h3>
           <p style="color:var(--muted);margin:0 0 18px">کدی که بعد از تأیید رسید، داخل بات تلگرام گرفته‌ای را اینجا بچسبان. مدت اشتراکت از همین لحظه‌ای که کد را وارد می‌کنی شروع می‌شود، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است.</p>
+          <p style="background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.92rem;margin:0 0 18px">در اولین فعال‌سازی، شماره موبایل و ایمیل معتبر برای ساخت حساب اشتراک لازم است. اگر قبلاً حساب ساخته‌ای، همان شماره و ایمیل حسابت را وارد کن.</p>
           <p class="api-status" id="apiStatus">اتصال سایت به بات هنوز فعال نشده است؛ کدت را نگه دار و کمی بعد دوباره تلاش کن. مدت اشتراکت تا وقتی کد را وارد نکنی شروع نمی‌شود.</p>
           <form id="codeForm" novalidate autocomplete="off">
             <div class="field">
@@ -979,6 +1056,18 @@
               <input id="codeInput" class="code-input" type="text" maxlength="19" dir="ltr"
                      placeholder="PRM-XXXX-XXXX-XXXX" aria-describedby="errCode" />
               <p class="field-err" id="errCode"></p>
+            </div>
+            <div class="field">
+              <label for="phoneInput">شماره موبایل <span class="req">*</span></label>
+              <input id="phoneInput" type="tel" inputmode="tel" dir="ltr" maxlength="16" autocomplete="tel"
+                     placeholder="09xxxxxxxxx" aria-describedby="errPhone" style="text-align:left" />
+              <p class="field-err" id="errPhone"></p>
+            </div>
+            <div class="field">
+              <label for="emailInput">ایمیل معتبر <span class="req">*</span></label>
+              <input id="emailInput" type="email" inputmode="email" dir="ltr" maxlength="120" autocomplete="email"
+                     placeholder="you@example.com" aria-describedby="errEmail" style="text-align:left" />
+              <p class="field-err" id="errEmail"></p>
             </div>
             <button class="btn btn-primary" type="submit" id="redeemBtn" style="width:100%">فعال‌سازی اشتراک حرفه‌ای</button>
             <p class="auth-note">کد یک‌بارمصرف است و اشتراک را روی همین دستگاه فعال می‌کند؛ هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود. هنوز اشتراک نداری؟ <a href="#buy">از بات تلگرام بخر</a></p>
@@ -991,7 +1080,8 @@
             <span class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
             <h3 style="margin:0 0 8px;font-size:1.25rem;font-weight:900">اشتراک حرفه‌ای فعال است</h3>
             <p style="color:var(--muted);margin:0 0 22px" id="successSub">همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.</p>
-            <a class="btn btn-primary" href="#pro-tools">رفتن به ابزارهای حرفه‌ای</a>
+            <a class="btn btn-primary" href="#account">حساب من</a>
+            <a class="btn btn-ghost" href="#pro-tools">ابزارهای حرفه‌ای</a>
             <a class="btn btn-ghost" href="#builder">ساخت پرامپت</a>
             <p class="auth-note">برای تمدید یا دیدن وضعیت اشتراک، داخل بات دستور <span class="mono" dir="ltr">/status</span> را بزن. <a href="#buy">تمدید اشتراک</a></p>
             <p class="auth-note">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ دستگاه‌های فعالت را با دستور <span class="mono" dir="ltr">/devices</span> در بات می‌بینی. برای پشتیبانی هم در بات دکمه «پشتیبانی» را بزن؛ پیامت مستقیم برای مدیر می‌رود.</p>
@@ -1001,6 +1091,71 @@
               <button class="btn btn-primary btn-sm" type="button" id="logoutConfirmYes">بله، خارج شو</button>
               <button class="btn btn-ghost btn-sm" type="button" id="logoutConfirmNo">لغو</button>
             </div>
+          </div>
+        </div>
+
+        <!-- account panel -->
+        <div id="accountPane" hidden>
+          <div class="acct-head">
+            <span class="acct-avatar" id="acctAvatar" aria-hidden="true">پ</span>
+            <div>
+              <h3 id="acctName">حساب من</h3>
+              <p id="acctSub">اشتراک حرفه‌ای پرامپتینو</p>
+            </div>
+            <span style="margin-inline-start:auto" class="pro-badge" id="acctPlanBadge">حرفه‌ای فعال</span>
+          </div>
+          <div class="acct-grid">
+            <div class="acct-tile highlight">
+              <div class="t-label">روزهای باقی‌مانده اشتراک</div>
+              <div class="t-value" id="acctDays">—</div>
+              <div class="t-sub" id="acctExpires">تاریخ پایان: —</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">بهبود با هوش مصنوعی امروز</div>
+              <div class="t-value" id="acctAiUsed">— از ۱۵</div>
+              <div class="usage-bar" aria-hidden="true"><i id="acctAiBar"></i></div>
+              <div class="t-sub" id="acctAiLeft">سهمیه روزانه هر اشتراک ۱۵ بار است</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">دستگاه‌های فعال</div>
+              <div class="t-value" id="acctDevices">— از ۲</div>
+              <div class="t-sub">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">پلن اشتراک</div>
+              <div class="t-value" id="acctPlan">—</div>
+              <div class="t-sub" id="acctPlanSub">تمدید از بات تلگرام انجام می‌شود</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">شماره موبایل</div>
+              <div class="t-value mono" id="acctPhone" dir="ltr" style="text-align:right">—</div>
+              <div class="t-sub">شماره ثبت‌شده حساب اشتراک</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">ایمیل</div>
+              <div class="t-value mono" id="acctEmail" dir="ltr" style="text-align:right;font-size:.98rem">—</div>
+              <div class="t-sub">ایمیل ثبت‌شده حساب اشتراک</div>
+            </div>
+          </div>
+          <div class="acct-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="acctRefresh">به‌روزرسانی اطلاعات</button>
+            <a class="btn btn-primary btn-sm" href="#buy">تمدید اشتراک</a>
+            <a class="btn btn-ghost btn-sm" href="#builder">ساخت پرامپت تازه</a>
+            <button class="btn btn-danger-ghost btn-sm" type="button" id="acctLogoutBtn">خروج از اشتراک در این دستگاه</button>
+          </div>
+          <p class="acct-note" id="acctStatusNote" role="status" aria-live="polite"></p>
+
+          <div class="acct-hist">
+            <h3>پرامپت‌های ساخته‌شده من</h3>
+            <p class="hist-desc">همه پرامپت‌هایی که با اشتراکت ساخته‌ای اینجا می‌ماند؛ روی این دستگاه نگه داشته می‌شود و پرامپت‌های اخیر بین دستگاه‌هایت همگام می‌شود. متن کامل هر سه نسخه را ببین، کپی کن یا دوباره استفاده کن.</p>
+            <div class="hist-tools-row">
+              <div class="search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="histSearch" type="search" maxlength="80" placeholder="جست‌وجو در پرامپت‌های من…" aria-label="جست‌وجو در پرامپت‌های ساخته‌شده" />
+              </div>
+              <select id="histFilter" aria-label="فیلتر دسته‌بندی پرامپت‌های من"></select>
+            </div>
+            <div id="histPanelList"></div>
           </div>
         </div>
 
@@ -1199,36 +1354,208 @@ var PRO_COUNTS = ["۱۰ گزینه"];
 
 /* ---------- ready-made library ---------- */
 var LIB = [
- {cat:"فروش و تبلیغ", title:"کپشن فروش با هوک قوی", text:"تو یک کپی‌رایتر اینستاگرام هستی. برای محصول [نام محصول] که مخاطبش [مخاطب] است، ۳ کپشن فروش بنویس. هر کپشن با یک جمله قلاب شروع شود که درد مخاطب را نشانه بگیرد، وسطش مزیت اصلی محصول را با مثال بگوید و با دعوت به اقدام [مثلاً: سفارش از دایرکت] تمام شود. لحن صمیمی، حداکثر ۹۰ کلمه، بدون اغراق. آخر هر کپشن ۱۰ هشتگ مرتبط بیاور."},
- {cat:"فروش و تبلیغ", title:"رفع اعتراض «گرونه»", text:"مشتری می‌گوید قیمت [محصول] بالاست و جای دیگر ارزان‌تر پیدا می‌شود. تو کارشناس فروش هستی؛ ۳ پاسخ کوتاه و محترمانه برای دایرکت بنویس که بدون تخفیف دادن، تفاوت کیفیت و خدمات ما [تفاوت اصلی] را نشان دهد و مشتری را به خرید نزدیک کند. لحن همدلانه، نه دفاعی."},
- {cat:"فروش و تبلیغ", title:"معرفی محصول جدید", text:"برای معرفی [محصول جدید] به مخاطب‌های [نوع پیج/سایت]، یک متن معرفی بنویس: اول مشکلی که محصول حل می‌کند، بعد سه ویژگی مهم با فایده هرکدام برای مشتری، و در پایان پیشنهاد ویژه لانچ [پیشنهاد]. سه نسخه با لحن‌های متفاوت بده: صمیمی، رسمی، پرانرژی."},
- {cat:"محتوا و ریلز", title:"ایده ریلز برای یک هفته", text:"برای پیج [حوزه کاری] با مخاطب [مخاطب]، ۷ ایده ریلز بده؛ برای هر روز هفته یکی. هر ایده شامل: هوک سه ثانیه اول، خلاصه سناریو در دو جمله، متن روی تصویر و دعوت به اقدام باشد. ایده‌ها متنوع باشند: آموزشی، پشت صحنه، اشتباه رایج، قبل و بعد، پاسخ به سؤال پرتکرار."},
- {cat:"محتوا و ریلز", title:"هوک‌های وایرال", text:"برای موضوع [موضوع ویدیو]، ۱۰ هوک (جمله شروع) برای ریلز بنویس که در سه ثانیه اول مخاطب را نگه دارد. هوک‌ها از این مدل‌ها باشند: سؤال چالشی، اشتباه رایج، عدد و نتیجه، «هیچ‌کس بهت نمی‌گه»، مقایسه قبل و بعد. هر هوک حداکثر ۱۲ کلمه."},
- {cat:"محتوا و ریلز", title:"تقویم محتوای ۳۰ روزه", text:"برای یک کسب‌وکار [نوع کسب‌وکار] با مخاطب [مخاطب]، تقویم محتوای ۳۰ روزه اینستاگرام بچین. برای هر روز: نوع محتوا (پست، ریلز، استوری)، موضوع، هوک یا تیتر و هدف آن روز را در جدول بنویس. ترکیب محتوا: ۴۰٪ آموزشی، ۳۰٪ فروش، ۳۰٪ تعامل و اعتمادسازی."},
- {cat:"کسب‌وکار", title:"برنامه گرفتن مشتری اول", text:"من یک [شغل/مهارت] هستم و می‌خواهم آنلاین مشتری بگیرم، بدون بودجه تبلیغ. یک برنامه عملی ۱۴ روزه بده که قدم‌به‌قدم بگوید هر روز چه کار کنم: ساخت نمونه‌کار، پیدا کردن مشتری، متن پیام معرفی و پیگیری. پیشنهادها مشخص و قابل اجرا باشند، نه کلی."},
- {cat:"کسب‌وکار", title:"تحلیل رقیب", text:"رقیب اصلی من [نام یا توضیح رقیب] است و کسب‌وکار من [توضیح کسب‌وکار]. بر اساس اطلاعاتی که می‌دهم، نقاط قوت و ضعف رقیب، فرصت‌هایی که او از دست داده و سه راه عملی برای متمایز شدن من را تحلیل کن. در پایان، یک پیام برند یک‌جمله‌ای پیشنهاد بده."},
- {cat:"کسب‌وکار", title:"قیمت‌گذاری خدمت", text:"من خدمت [نام خدمت] را ارائه می‌دهم؛ مشتری هدفم [مشتری] و نتیجه‌ای که می‌گیرد [نتیجه] است. سه مدل قیمت‌گذاری (اقتصادی، استاندارد، ویژه) پیشنهاد بده، برای هرکدام بگو چه چیزی شاملش می‌شود و چرا مشتری آن را انتخاب می‌کند. قیمت‌ها را با بازار ایران و قدرت خرید مخاطب هماهنگ کن."},
- {cat:"نوشتن و سئو", title:"مقاله‌ای که در گوگل دیده شود", text:"درباره کلمه کلیدی [کلمه کلیدی] برای مخاطب [مخاطب] یک مقاله سئوشده بنویس: تیتر جذاب، مقدمه‌ای که در ۳ جمله جواب اصلی را بدهد، سرفصل‌های H2 منطقی، مثال عملی در هر بخش و بخش پرسش‌های پرتکرار. لحن ساده و کاربردی، بدون حشو. در پایان متا دیسکریپشن پیشنهاد بده."},
- {cat:"نوشتن و سئو", title:"بازنویسی حرفه‌ای متن", text:"متن زیر را بازنویسی کن: ساده‌تر، روان‌تر و جذاب‌تر، بدون اینکه معنی‌اش عوض شود. جمله‌های طولانی را بشکن، کلمه‌های تکراری را حذف کن و لحن را [لحن دلخواه] نگه دار. دو نسخه بده: یکی وفادار به متن اصلی، یکی خلاقانه‌تر.\n\nمتن من: [متن را اینجا بچسبان]"},
- {cat:"نوشتن و سئو", title:"رزومه‌ای که دیده شود", text:"تو متخصص رزومه‌نویسی هستی. بر اساس اطلاعات من [سوابق و مهارت‌ها]، یک رزومه یک‌صفحه‌ای برای موقعیت [شغل هدف] بنویس: خلاصه حرفه‌ای سه‌خطی، تجربه‌ها با فعل‌های قوی و عدد و نتیجه، و مهارت‌های کلیدی. هرجا اطلاعات کم بود، با [ ] مشخص کن تا خودم پر کنم."},
- {cat:"یادگیری", title:"یادگیری سریع هر موضوع", text:"موضوع [موضوع] را مثل یک معلم صبور به من یاد بده؛ من [سطح فعلی] هستم. اول با یک مثال روزمره توضیح ساده بده، بعد مفهوم را قدم‌به‌قدم باز کن، یک مثال حل‌شده بیاور و در پایان سه تمرین بده و از من سؤال بپرس تا مطمئن شوی فهمیده‌ام."},
- {cat:"یادگیری", title:"برنامه مطالعه ۷ روزه", text:"برای یادگیری [موضوع/مهارت] در ۷ روز، روزی [مدت زمان] وقت دارم. یک برنامه روزانه بچین: هر روز چه چیزی بخوانم یا تمرین کنم، منبع یا روش یادگیری‌اش چیست و چطور بفهمم آن روز را خوب یاد گرفته‌ام. برنامه واقع‌بینانه باشد و روز آخر مرور و آزمون داشته باشد."},
- {cat:"تصویرسازی", title:"عکس محصول حرفه‌ای", text:"Write a detailed English prompt for a professional product photo of [product] on a [background style] background, soft studio lighting, gentle shadows, premium advertising look, ultra detailed, commercial photography --ar 4:5. Then give me 2 variations: one minimal and one lifestyle scene with a person using the product."},
- {cat:"تصویرسازی", title:"تصویرسازی برای پست", text:"Write an English image prompt for a [style: flat illustration / 3D render / cinematic photo] showing [scene description], with [color palette] colors, clean composition with empty space at the top for text, suitable for an Instagram post --ar 4:5. Explain in one Persian line what the result will look like."},
- {cat:"زندگی روزمره", title:"برنامه غذایی هفته", text:"برای یک نفر با هدف [کاهش وزن/افزایش انرژی/…] و بودجه متوسط، برنامه غذایی ۷ روزه بچین: صبحانه، ناهار، شام و میان‌وعده با مواد در دسترس در ایران. لیست خرید هفته را هم جدا بده و غذاها تکراری و خسته‌کننده نباشند."},
- {cat:"زندگی روزمره", title:"تصمیم‌گیری بین دو گزینه", text:"بین دو گزینه [گزینه اول] و [گزینه دوم] مردد هستم. شرایطم: [شرایط و محدودیت‌ها]. مزایا و معایب هر گزینه را در جدول مقایسه کن، سؤال‌هایی بپرس که جوابشان تصمیم را روشن می‌کند و در پایان بر اساس شرایطم یک پیشنهاد مشخص با دلیل بده."},
- {pro:true, cat:"فروش و تبلیغ", title:"قیف فروش کامل در ۷ پیام", text:"تو استراتژیست فروش هستی. برای محصول [محصول] با قیمت [قیمت] و مخاطب [مخاطب]، یک قیف فروش ۷ مرحله‌ای برای دایرکت و واتس‌اپ طراحی کن: از پیام اول کنجکاوی‌برانگیز تا بستن فروش. برای هر پیام، متن آماده کپی، هدف آن مرحله و جواب اعتراض محتمل را بنویس. لحن انسانی و بدون فشار."},
- {pro:true, cat:"فروش و تبلیغ", title:"صفحه فروش با نرخ تبدیل بالا", text:"برای [محصول/خدمت] یک صفحه فروش کامل بنویس: تیتر اصلی بر اساس نتیجه مشتری، زیرتیتر، بخش درد و مشکل، معرفی راه‌حل، مزیت‌ها به زبان فایده، اثبات اجتماعی، پاسخ به ۵ اعتراض اصلی، گارانتی و دعوت به اقدام با فوریت واقعی. مخاطب: [مخاطب]. از اغراق و ادعای بدون پشتوانه پرهیز کن."},
- {pro:true, cat:"محتوا و ریلز", title:"سیستم محتوای ماهانه یک‌نفره", text:"من به‌تنهایی برای [کسب‌وکار] محتوا تولید می‌کنم و روزی [مدت] وقت دارم. یک سیستم تولید محتوای ماهانه بچین: ۴ ستون محتوایی، قالب تکرارشونده هر ستون، برنامه ضبط دسته‌ای هفتگی و چطور از یک ایده، ۵ خروجی (ریلز، پست، استوری، مقاله، ایمیل) بسازم. برنامه واقع‌بینانه و قابل ادامه دادن باشد."},
- {pro:true, cat:"محتوا و ریلز", title:"بازسازی ریلز وایرال رقبا", text:"این ریلز رقیبم وایرال شده: [توضیح یا متن ریلز]. ساختارش را تحلیل کن: هوک، ریتم، نقطه اوج و دعوت به اقدام. بعد همان ساختار را برای حوزه من [حوزه کاری] با ۳ ایده متفاوت بازسازی کن؛ طوری که کپی نباشد ولی همان دلیل وایرال شدن را داشته باشد."},
- {pro:true, cat:"کسب‌وکار", title:"مدل درآمد و نقطه سربه‌سر", text:"کسب‌وکار من [توضیح] است. هزینه‌های ثابت ماهانه [مبلغ]، قیمت محصول [مبلغ] و هزینه هر فروش [مبلغ] است. نقطه سربه‌سر را حساب کن، سه سناریوی بدبینانه/واقعی/خوش‌بینانه برای ۶ ماه آینده بساز و بگو برای رسیدن به سود ماهانه [هدف] دقیقاً چند فروش و با چه نرخ تبدیلی لازم است. اعداد را شفاف و قدم‌به‌قدم نشان بده."},
- {pro:true, cat:"کسب‌وکار", title:"استخدام و مصاحبه نیروی اول", text:"می‌خواهم برای [نقش شغلی] در کسب‌وکارم [توضیح کسب‌وکار] نیرو بگیرم. متن آگهی استخدام، ۱۰ سؤال مصاحبه که مهارت واقعی را بسنجد (نه حفظیات)، یک تست عملی کوچک و معیار نمره‌دهی به کاندیداها را آماده کن."},
- {pro:true, cat:"نوشتن و سئو", title:"خوشه محتوایی سئو (Topic Cluster)", text:"برای سایت [موضوع سایت] با کلمه کلیدی اصلی [کلمه کلیدی]، یک خوشه محتوایی کامل طراحی کن: مقاله ستون (Pillar) و ۱۲ مقاله زیرمجموعه با تیتر، کلمه کلیدی هرکدام، نیت جست‌وجوی کاربر و لینک‌سازی داخلی بین آن‌ها. ترتیب انتشار بر اساس سختی رقابت را هم مشخص کن."},
- {pro:true, cat:"نوشتن و سئو", title:"کتاب الکترونیکی در ۷ روز", text:"می‌خواهم درباره [موضوع] برای مخاطب [مخاطب] یک ای‌بوک کوتاه و کاربردی بنویسم. فهرست فصل‌ها، خلاصه هر فصل در ۳ خط، مثال و تمرین پایان هر فصل و برنامه نوشتن ۷ روزه را بده. لحن ساده و عملی؛ هر فصل باید یک نتیجه مشخص به خواننده بدهد."},
- {pro:true, cat:"یادگیری", title:"مربی خصوصی با آزمون تطبیقی", text:"تو مربی خصوصی من در [موضوع] هستی. اول با ۵ سؤال سطحم را بسنج، بعد بر اساس جواب‌هایم مسیر یادگیری شخصی بچین. هر جلسه: توضیح کوتاه، مثال، تمرین و آزمون کوچک. اگر اشتباه کردم، همان‌جا با مثال دیگر اصلاحم کن و جلو نرو تا مطمئن شوی فهمیده‌ام. از همین حالا با سؤال اول شروع کن."},
- {pro:true, cat:"تصویرسازی", title:"هویت بصری برند با AI", text:"Write English image prompts for a complete brand identity set for [brand type] targeting [audience]: 1) logo concept on clean background, 2) Instagram post template, 3) story background, 4) product mockup scene. Keep one consistent color palette [colors] and style [style] across all prompts. Add Midjourney parameters to each and a one-line Persian note under each."},
- {pro:true, cat:"زندگی روزمره", title:"برنامه مالی شخصی ۹۰ روزه", text:"درآمد ماهانه‌ام [مبلغ]، هزینه‌های ثابت [مبلغ] و هدفم [هدف مالی] است. یک برنامه ۹۰ روزه بده: بودجه‌بندی ماهانه با درصد مشخص، صندوق اضطراری، حذف هزینه‌های پنهان، و چک‌لیست هفتگی ۱۵ دقیقه‌ای برای پیگیری. برنامه با شرایط اقتصادی ایران واقع‌بینانه باشد."},
- {pro:true, cat:"کسب‌وکار", title:"پیچ سرمایه‌گذار در ۱۰ اسلاید", text:"برای استارتاپم [توضیح ایده] یک ارائه سرمایه‌گذار ۱۰ اسلایدی آماده کن: مشکل، راه‌حل، بازار، محصول، مدل درآمد، کشش فعلی، رقیب‌ها، تیم، برنامه مالی و درخواست سرمایه. برای هر اسلاید تیتر، ۳ نکته کلیدی و جمله‌ای که شفاهی می‌گویم را بنویس."}
+ /* ===== رایگان ===== */
+ {cat:"فروش و تبلیغ", level:"مبتدی", title:"کپشن فروش با هوک قوی",
+  use:"کپشن اینستاگرام که مخاطب را نگه دارد و به خرید برساند",
+  text:"نقش تو: کپی‌رایتر حرفه‌ای اینستاگرام برای پیج‌های فروش فارسی‌زبان هستی.\nزمینه: محصول من [نام محصول] است، مخاطبم [مخاطب اصلی] و مزیت اصلی محصول [مزیت یا پیشنهاد ویژه] است.\nوظیفه: ۳ کپشن فروش متفاوت بنویس.\nقوانین: هر کپشن با یک هوک یک‌خطی شروع شود که درد یا کنجکاوی مخاطب را نشانه بگیرد؛ وسط کپشن مزیت محصول را با یک مثال واقعی نشان بده، نه با شعار؛ لحن صمیمی و انسانی باشد، حداکثر ۹۰ کلمه، بدون اغراق و ادعای غیرواقعی.\nقالب خروجی: هر کپشن را با شماره جدا کن، در پایان هرکدام دعوت به اقدام [مثلاً: برای سفارش دایرکت بده] و ۸ تا ۱۲ هشتگ فارسی و انگلیسی مرتبط بیاور.",
+  exIn:"محصول: شمع دست‌ساز وانیلی؛ مخاطب: خانم‌های ۲۵ تا ۴۰ ساله؛ مزیت: سوخت ۴۰ ساعته و بسته‌بندی هدیه رایگان",
+  exOut:"«خونه‌ت بوی آرامش نمی‌ده؟ 🕯️ این شمع ۴۰ ساعت می‌سوزه و با موم گیاهی ساخته شده… برای سفارش دایرکت بده» + هشتگ‌ها"},
+ {cat:"فروش و تبلیغ", level:"متوسط", title:"رفع اعتراض «گرونه» در دایرکت",
+  use:"جواب مشتری مردد بدون تخفیف دادن و بدون لحن دفاعی",
+  text:"نقش تو: کارشناس فروش و پشتیبانی حرفه‌ای هستی که اعتراض مشتری را با همدلی به خرید تبدیل می‌کند.\nزمینه: مشتری درباره [نام محصول] می‌گوید: «قیمتتان بالاست، جای دیگر ارزان‌تر است.» تفاوت واقعی ما با رقبا این است: [تفاوت اصلی؛ مثلاً کیفیت، ضمانت، ارسال یا خدمات پس از فروش]. سیاست ما: تخفیف نمی‌دهیم.\nوظیفه: ۳ پاسخ کوتاه و آماده کپی برای دایرکت بنویس.\nقوانین: هر پاسخ با همدلی شروع شود («حق داری مقایسه کنی…»)، بعد تفاوت را با عدد یا مثال مشخص نشان بده، و با یک قدم بعدی کوچک تمام شود (مثلاً پیشنهاد ارسال نمونه یا مشاوره رایگان). لحن محترمانه، نه دفاعی و نه التماسی؛ هر پاسخ حداکثر ۵ خط.\nقالب خروجی: سه پاسخ را شماره‌دار بده و زیر هرکدام در یک خط بنویس برای چه نوع مشتری مناسب‌تر است.",
+  exIn:"محصول: کرم مرطوب‌کننده؛ تفاوت: بدون عطر و تأییدشده برای پوست حساس، تعویض رایگان",
+  exOut:"«کاملاً حق داری مقایسه کنی 🌿 تفاوت ما اینه که… اگه پوستت حساسه، اول تست رایگان برات می‌فرستم»"},
+ {cat:"فروش و تبلیغ", level:"مبتدی", title:"معرفی محصول جدید",
+  use:"لانچ محصول در پیج یا سایت با سه لحن متفاوت",
+  text:"نقش تو: کپی‌رایتر لانچ محصول هستی.\nزمینه: محصول جدید ما [نام و توضیح محصول] است، برای [مخاطب] ساخته شده و پیشنهاد ویژه لانچ ما [پیشنهاد؛ مثلاً ارسال رایگان هفته اول] است.\nوظیفه: متن معرفی محصول بنویس.\nقوانین: اول با مشکلی شروع کن که مخاطب همین حالا دارد، بعد محصول را به‌عنوان راه‌حل معرفی کن و سه ویژگی مهم را به زبان «فایده برای مشتری» بگو، نه مشخصات فنی خشک. در پایان پیشنهاد لانچ و دعوت به اقدام روشن بیاور.\nقالب خروجی: سه نسخه جدا بده: صمیمی، رسمی و پرانرژی؛ هر نسخه حداکثر ۱۲۰ کلمه و آماده انتشار.",
+  exIn:"محصول: اپ مدیریت هزینه شخصی؛ مخاطب: جوان‌های شاغل؛ پیشنهاد: ماه اول رایگان",
+  exOut:"نسخه صمیمی: «آخر ماه نمی‌دونی پولت کجا رفته؟ این اپ در ۵ ثانیه هزینه‌ت رو ثبت می‌کنه…»"},
+ {cat:"فروش و تبلیغ", level:"متوسط", title:"پیگیری سبد خرید رها شده",
+  use:"پیام برگرداندن مشتری‌ای که خرید را نیمه‌کاره رها کرده",
+  text:"نقش تو: متخصص فروش و پیگیری مشتری هستی.\nزمینه: مشتری محصول [نام محصول] را به سبد خرید اضافه کرده ولی خرید را کامل نکرده است. کسب‌وکار من [نوع کسب‌وکار] و مزیت ما [مزیت؛ مثلاً ارسال سریع یا پرداخت در محل] است.\nوظیفه: ۳ پیام پیگیری برای واتس‌اپ یا دایرکت بنویس: پیام اول ملایم و یادآوری، پیام دوم رفع تردید با پاسخ به اعتراض‌های رایج، پیام سوم پیشنهاد محدود و واقعی.\nقوانین: هیچ پیامی لحن فشار و التماس نداشته باشد؛ هر پیام حداکثر ۴ خط، با یک سؤال ساده تمام شود که جواب دادنش راحت باشد.\nقالب خروجی: هر پیام را با زمان پیشنهادی ارسال (مثلاً ۲ ساعت بعد، فردا، سه روز بعد) مشخص کن.",
+  exIn:"محصول: دوره آموزش اکسل؛ مزیت: ۷ روز ضمانت بازگشت وجه",
+  exOut:"پیام ۱ (۲ ساعت بعد): «سلام! دیدم ثبت‌نام دوره رو شروع کردی… سؤالی داری کمکت کنم؟»"},
+ {cat:"محتوا و ریلز", level:"مبتدی", title:"ایده ریلز برای یک هفته",
+  use:"برنامه هفت روز ریلز بدون فکر کردن به «امروز چی پست کنم؟»",
+  text:"نقش تو: استراتژیست محتوای اینستاگرام هستی.\nزمینه: پیج من در حوزه [حوزه کاری] است و مخاطبم [مخاطب] هستند. امکانات فیلم‌برداری من: [مثلاً فقط موبایل، بدون چهره].\nوظیفه: ۷ ایده ریلز برای هفت روز هفته بده.\nقوانین: ایده‌ها متنوع باشند: آموزشی، اشتباه رایج، پشت صحنه، قبل و بعد، پاسخ به سؤال پرتکرار، چالش تعاملی و معرفی محصول. هر ایده با امکانات گفته‌شده قابل اجرا باشد.\nقالب خروجی: برای هر روز این‌ها را بنویس: هوک سه ثانیه اول، خلاصه سناریو در دو جمله، متن روی تصویر و دعوت به اقدام پایانی.",
+  exIn:"حوزه: آموزش زبان انگلیسی کودکان؛ مخاطب: والدین؛ فیلم‌برداری: موبایل و تخته وایت‌برد",
+  exOut:"شنبه (اشتباه رایج): هوک «این جمله رو به بچه‌ت نگو!» + سناریو و متن روی تصویر"},
+ {cat:"محتوا و ریلز", level:"مبتدی", title:"هوک‌های وایرال ریلز",
+  use:"جمله شروع ویدیو که مخاطب را از اسکرول نگه دارد",
+  text:"نقش تو: سناریونویس ویدیوهای کوتاه و متخصص هوک (قلاب سه ثانیه اول) هستی.\nزمینه: موضوع ویدیوی من [موضوع ویدیو] و مخاطبم [مخاطب] است.\nوظیفه: ۱۰ هوک متفاوت برای شروع ریلز بنویس.\nقوانین: هر هوک حداکثر ۱۲ کلمه باشد و از مدل‌های مختلف استفاده کن: سؤال چالشی، اشتباه رایج، عدد و نتیجه مشخص، «هیچ‌کس بهت نمی‌گه»، مقایسه قبل و بعد، و شروع با نتیجه نهایی. از هوک‌های کلیشه‌ای و تکراری پرهیز کن.\nقالب خروجی: هوک‌ها را شماره‌دار بده و کنار هرکدام در پرانتز بنویس چرا مخاطب را نگه می‌دارد.",
+  exIn:"موضوع: سه اشتباه در مراقبت از پوست؛ مخاطب: تازه‌کارهای اسکین‌کر",
+  exOut:"۱. «پوستت رو داری خراب می‌کنی و خبر نداری!» (کنجکاوی + ترس از اشتباه)"},
+ {cat:"محتوا و ریلز", level:"متوسط", title:"سناریوی کامل ریلز آموزشی",
+  use:"از هوک تا کپشن، سناریوی آماده فیلم‌برداری",
+  text:"نقش تو: سناریونویس حرفه‌ای ریلز هستی که ریتم و نگه‌داشتن مخاطب تا آخر ویدیو را بلدی.\nزمینه: می‌خواهم درباره [موضوع آموزش] برای [مخاطب] یک ریلز [مدت؛ مثلاً ۴۵ ثانیه‌ای] بسازم. نکته اصلی آموزش: [نکته کلیدی]. شرایط فیلم‌برداری: [مثلاً صحبت جلوی دوربین / فقط دست و محصول].\nوظیفه: سناریوی کامل و آماده اجرا بنویس.\nقوانین: هر ۵ تا ۷ ثانیه یک تغییر تصویری یا نکته تازه باشد تا مخاطب خسته نشود؛ آموزش قدم‌به‌قدم و بدون حشو باشد.\nقالب خروجی: بخش‌ها را جدا کن: هوک سه ثانیه اول، متن روی تصویر هر صحنه، دیالوگ کامل، پیشنهاد حرکت دوربین، زمان‌بندی هر بخش، و در پایان کپشن و هشتگ آماده انتشار.",
+  exIn:"موضوع: قهوه دمی در خانه؛ مدت: ۴۵ ثانیه؛ فیلم‌برداری از بالا با موبایل",
+  exOut:"۰ تا ۳ ثانیه: هوک «قهوه‌ت تلخه؟ مشکل از دماست!» + متن روی تصویر و دیالوگ هر صحنه"},
+ {cat:"محتوا و ریلز", level:"متوسط", title:"بازنویسی کپشن ضعیف",
+  use:"کپشن معمولی را به کپشنی تبدیل کن که کامنت و سیو بگیرد",
+  text:"نقش تو: ویراستار و کپی‌رایتر شبکه‌های اجتماعی هستی.\nزمینه: کپشن فعلی من این است: [کپشن را اینجا بچسبان]. هدف این پست [هدف؛ مثلاً فروش / تعامل / جذب فالوور] و مخاطبم [مخاطب] است.\nوظیفه: کپشن را بازنویسی کن و اول در سه خط بگو ضعف‌های نسخه فعلی چیست.\nقوانین: خط اول باید هوک قوی باشد، بدنه کوتاه و خوانا با شکست خط مناسب، پایان با یک سؤال یا دعوت به اقدام مشخص که جواب دادنش راحت باشد. لحن [لحن دلخواه] حفظ شود و اطلاعات واقعی پست عوض نشود.\nقالب خروجی: اول «ضعف‌های نسخه فعلی»، بعد دو نسخه بازنویسی‌شده (یکی وفادار، یکی خلاقانه‌تر) و در پایان هشتگ‌های پیشنهادی.",
+  exIn:"کپشن فعلی: «محصول جدیدمون رسید، برای سفارش دایرکت بدید»؛ هدف: فروش",
+  exOut:"ضعف: بدون هوک و دلیل خرید. نسخه جدید: «سه ماه منتظرش بودید… بالاخره رسید!» + سؤال پایانی"},
+ {cat:"کسب‌وکار", level:"متوسط", title:"برنامه گرفتن مشتری اول",
+  use:"نقشه ۱۴ روزه گرفتن اولین مشتری بدون بودجه تبلیغ",
+  text:"نقش تو: مشاور کسب‌وکارهای کوچک و فریلنسری هستی که برنامه‌های عملی و بدون بودجه می‌دهی.\nزمینه: من [شغل یا مهارت] هستم، مشتری هدفم [مشتری هدف] است و الان [وضعیت فعلی؛ مثلاً تازه شروع کرده‌ام و نمونه‌کار ندارم]. روزی [مدت زمان] وقت دارم.\nوظیفه: برنامه عملی ۱۴ روزه برای گرفتن اولین مشتری بده.\nقوانین: هر روز حداکثر سه کار مشخص و قابل انجام باشد؛ از توصیه‌های کلی مثل «در شبکه‌های اجتماعی فعال باش» پرهیز کن و دقیق بگو چه پیامی، به چه کسی و کجا فرستاده شود. متن آماده پیام معرفی و پیگیری هم بده.\nقالب خروجی: جدول روزبه‌روز با کارهای هر روز، و در پایان سه اشتباه رایجی که نباید انجام دهم.",
+  exIn:"مهارت: طراحی لوگو؛ مشتری هدف: کافه‌ها و فروشگاه‌های کوچک؛ وضعیت: نمونه‌کار دارم، مشتری نه",
+  exOut:"روز ۱: سه نمونه‌کار فرضی برای کافه بساز. روز ۲: لیست ۲۰ کافه شهر + متن پیام معرفی آماده…"},
+ {cat:"کسب‌وکار", level:"پیشرفته", title:"تحلیل رقیب و تمایز",
+  use:"نقطه قوت رقیب را پیدا کن و راه متفاوت شدن بچین",
+  text:"نقش تو: تحلیل‌گر بازار و استراتژیست برند هستی.\nزمینه: کسب‌وکار من [توضیح کسب‌وکار و مخاطب] و رقیب اصلی‌ام [نام یا توضیح رقیب، قیمت‌ها و نقطه قوت ظاهری‌اش] است. منابع و بودجه من: [محدودیت‌ها].\nوظیفه: رقیب را تحلیل کن و راه تمایز من را مشخص کن.\nقوانین: تحلیل بر اساس اطلاعات داده‌شده باشد و هرجا داده کم است با [نیاز به بررسی] مشخص کن؛ پیشنهادها با بودجه و منابع من سازگار و قابل اجرا در ۳۰ روز باشد.\nقالب خروجی: ۱) نقاط قوت و ضعف رقیب ۲) فرصت‌هایی که رقیب از دست داده ۳) سه راه عملی تمایز با هزینه و زمان هرکدام ۴) یک پیام برند یک‌جمله‌ای که من را از رقیب جدا کند.",
+  exIn:"کسب‌وکار: فروش آنلاین عسل طبیعی؛ رقیب: برند بزرگ سوپرمارکتی با قیمت پایین‌تر",
+  exOut:"تمایز: «عسل تک‌گل با برگه آزمایش هر بچ» + سه راه اجرا در ۳۰ روز با هزینه تقریبی"},
+ {cat:"کسب‌وکار", level:"متوسط", title:"قیمت‌گذاری خدمت",
+  use:"سه مدل قیمت که مشتری خودش انتخاب کند",
+  text:"نقش تو: مشاور قیمت‌گذاری خدمات هستی.\nزمینه: خدمت من [نام خدمت] است، مشتری هدفم [مشتری] و نتیجه‌ای که می‌گیرد [نتیجه ملموس] است. هزینه و زمان انجام کار برای من حدود [هزینه/زمان] و قیمت رقبا حدود [قیمت رقبا] است.\nوظیفه: سه مدل قیمت‌گذاری طراحی کن: اقتصادی، استاندارد و ویژه.\nقوانین: مدل استاندارد باید جذاب‌ترین انتخاب به نظر برسد؛ تفاوت مدل‌ها در ارزش باشد نه فقط کم و زیاد کردن کار؛ قیمت‌ها با قدرت خرید مخاطب ایرانی واقع‌بینانه باشد و دلیل هر قیمت را شفاف بگو.\nقالب خروجی: جدول سه مدل با قیمت، موارد شامل، و جمله‌ای که برای معرفی هر مدل به مشتری می‌گویم؛ در پایان پیشنهاد نهایی تو با دلیل.",
+  exIn:"خدمت: مدیریت پیج اینستاگرام؛ نتیجه: محتوای منظم و رشد فروش؛ رقبا: ماهی ۵ تا ۱۵ میلیون",
+  exOut:"اقتصادی ۴٫۹، استاندارد ۷٫۹ (پیشنهادی)، ویژه ۱۲٫۹ میلیون + متن معرفی هرکدام"},
+ {cat:"نوشتن و سئو", level:"متوسط", title:"مقاله‌ای که در گوگل دیده شود",
+  use:"مقاله سئوشده کاربردی، نه پر از تکرار کلمه کلیدی",
+  text:"نقش تو: نویسنده محتوای سئو هستی که هم برای گوگل می‌نویسی هم برای انسان.\nزمینه: کلمه کلیدی اصلی [کلمه کلیدی]، خواننده مقاله [مخاطب] و هدف نهایی [هدف؛ مثلاً معرفی محصول در پایان] است. نکته‌هایی که حتماً باید بیاید: [سرفصل‌های مدنظر].\nوظیفه: مقاله کامل بنویس.\nقوانین: مقدمه در سه جمله جواب اصلی سؤال خواننده را بدهد؛ هر بخش مثال عملی داشته باشد؛ کلمه کلیدی طبیعی پخش شود و تکرار افراطی نداشته باشد؛ از حشو و جمله‌های کلی پرهیز کن.\nقالب خروجی: تیتر اصلی، مقدمه، سرفصل‌های H2 و H3، بخش پرسش‌های پرتکرار، و در پایان متا دیسکریپشن حداکثر ۱۵۵ نویسه‌ای و سه پیشنهاد لینک داخلی.",
+  exIn:"کلمه کلیدی: نگهداری گیاه آپارتمانی در زمستان؛ مخاطب: تازه‌کارها",
+  exOut:"تیتر + مقدمه مستقیم + سرفصل‌های نور/آبیاری/دما با مثال + FAQ و متا دیسکریپشن"},
+ {cat:"نوشتن و سئو", level:"مبتدی", title:"بازنویسی حرفه‌ای متن",
+  use:"متن خام را روان، کوتاه و جذاب کن بدون تغییر معنی",
+  text:"نقش تو: ویراستار حرفه‌ای زبان فارسی هستی.\nزمینه: متن من این است: [متن را اینجا بچسبان]. این متن برای [کاربرد؛ مثلاً صفحه محصول / کپشن / ایمیل] و مخاطبش [مخاطب] است.\nوظیفه: متن را بازنویسی کن: ساده‌تر، روان‌تر و جذاب‌تر، بدون اینکه معنی و اطلاعاتش عوض شود.\nقوانین: جمله‌های طولانی را بشکن، کلمه‌های تکراری و حشو را حذف کن، لحن را [لحن دلخواه] نگه دار و اگر جایی ابهام یا ادعای بدون پشتوانه دیدی با [بررسی شود] مشخص کن.\nقالب خروجی: دو نسخه بده: نسخه وفادار به متن اصلی و نسخه خلاقانه‌تر؛ زیر هر نسخه در یک خط بگو چه چیزی را تغییر دادی و چرا.",
+  exIn:"متن: معرفی خشک یک محصول با جمله‌های طولانی؛ کاربرد: صفحه محصول",
+  exOut:"نسخه وفادار کوتاه‌تر و روان‌تر + نسخه خلاقانه با شروع داستانی"},
+ {cat:"نوشتن و سئو", level:"مبتدی", title:"تیترهایی که کلیک می‌گیرند",
+  use:"برای مقاله، ویدیو یا محصول تیتر کنجکاوی‌برانگیز بساز",
+  text:"نقش تو: متخصص تیترنویسی و نرخ کلیک (CTR) هستی.\nزمینه: موضوع من [موضوع]، مخاطبم [مخاطب] و کانال انتشار [کانال؛ مثلاً یوتیوب / وبلاگ / اینستاگرام] است. نکته یا نتیجه اصلی محتوا: [نتیجه یا نکته کلیدی].\nوظیفه: ۱۲ تیتر متفاوت بنویس.\nقوانین: تیترها از مدل‌های مختلف باشند: عدد و نتیجه، سؤال، اشتباه رایج، مقایسه، «چطور» و کنجکاوی بدون کلیک‌بیت دروغین؛ هر تیتر حداکثر ۱۰ کلمه و وعده‌اش با محتوای واقعی همخوان باشد.\nقالب خروجی: تیترها را گروه‌بندی کن، سه تیتر برتر را با دلیل انتخاب مشخص کن و برای بهترین تیتر، متن تامبنیل حداکثر چهارکلمه‌ای هم پیشنهاد بده.",
+  exIn:"موضوع: شروع کسب‌وکار با هوش مصنوعی؛ کانال: یوتیوب؛ نتیجه: اولین فروش در ۳۰ روز",
+  exOut:"«با هوش مصنوعی در ۳۰ روز اولین فروشت را بگیر» + دو گزینه برتر دیگر با دلیل"},
+ {cat:"کار و حرفه", level:"متوسط", title:"رزومه‌ای که در ۱۰ ثانیه دیده شود",
+  use:"رزومه یک‌صفحه‌ای با عدد و نتیجه، آماده ارسال",
+  text:"نقش تو: رزومه‌نویس ارشد و متخصص منابع انسانی هستی که می‌دانی کارفرما در ۱۰ ثانیه اول چه چیزی را اسکن می‌کند.\nزمینه: موقعیت هدف من [شغل و نوع شرکت] است. سوابق و مهارت‌هایم: [سوابق، مهارت‌ها و دستاوردها را اینجا بنویس].\nوظیفه: رزومه یک‌صفحه‌ای آماده استفاده بنویس.\nقوانین: تجربه‌ها با فعل قوی و عدد و نتیجه نوشته شوند (نه فهرست وظایف)؛ کلمه‌های کلیدی آگهی شغلی طبیعی در متن بیاید تا از فیلتر ATS رد شود؛ هرجا اطلاعات کم بود با [ ] مشخص کن تا خودم پر کنم؛ از اغراق و مهارت غیرواقعی پرهیز کن.\nقالب خروجی: خلاصه حرفه‌ای سه‌خطی، تجربه‌های کاری، مهارت‌های کلیدی، تحصیلات؛ و در پایان سه نکته برای بهتر شدن رزومه‌ام.",
+  exIn:"هدف: کارشناس بازاریابی دیجیتال؛ سابقه: ۳ سال سئو، دو برابر کردن ترافیک سایت در ۶ ماه",
+  exOut:"خلاصه سه‌خطی + تجربه‌ها با عدد («ترافیک ارگانیک +۱۱۰٪ در ۶ ماه») + مهارت‌ها"},
+ {cat:"کار و حرفه", level:"مبتدی", title:"ایمیل پیگیری بدون مزاحمت",
+  use:"پیگیری پیشنهاد یا جلسه، مؤدبانه و با نرخ پاسخ بالا",
+  text:"نقش تو: متخصص ارتباطات تجاری هستی که ایمیل کوتاه و شفاف می‌نویسی.\nزمینه: قبلاً درباره [موضوع] به [گیرنده؛ مثلاً مدیر بازاریابی یک شرکت] ایمیل زده‌ام و جوابی نگرفته‌ام. نکته اصلی پیشنهادم [نکته کلیدی] و درخواست مشخصم [درخواست؛ مثلاً یک جلسه ۲۰ دقیقه‌ای] است.\nوظیفه: ایمیل پیگیری بنویس.\nقوانین: حداکثر ۶ خط باشد، با عذرخواهی و «فقط خواستم یادآوری کنم» شروع نشود؛ یک ارزش تازه یا نکته جدید اضافه کن تا دلیل پاسخ دادن داشته باشد؛ پایان با یک سؤال ساده بله/خیر تمام شود.\nقالب خروجی: سه گزینه موضوع (Subject) کوتاه، متن ایمیل آماده ارسال، و یک نسخه پیگیری دوم برای یک هفته بعد.",
+  exIn:"موضوع: پیشنهاد طراحی سایت؛ درخواست: جلسه ۲۰ دقیقه‌ای هفته آینده",
+  exOut:"موضوع: «یک ایده برای صفحه فروش‌تان» + متن ۵ خطی با سؤال پایانی ساده"},
+ {cat:"کار و حرفه", level:"متوسط", title:"خلاصه جلسه و اقدام‌ها",
+  use:"از متن خام جلسه، تصمیم و وظیفه هر نفر را دربیاور",
+  text:"نقش تو: دستیار حرفه‌ای مدیریت جلسه هستی.\nزمینه: متن یا یادداشت خام جلسه این است: [متن جلسه را اینجا بچسبان]. شرکت‌کننده‌ها: [نام‌ها و نقش‌ها].\nوظیفه: خلاصه اجرایی جلسه را آماده کن.\nقوانین: فقط بر اساس متن داده‌شده بنویس و چیزی از خودت اضافه نکن؛ هرجا تصمیم یا مسئول کار نامشخص بود با [نامشخص] علامت بزن.\nقالب خروجی: ۱) خلاصه در سه خط ۲) تصمیم‌های گرفته‌شده ۳) جدول اقدام‌ها: کار، مسئول، مهلت ۴) نکته‌های باز و نیازمند پیگیری. در پایان متن کوتاه آماده ارسال برای گروه تیم هم بده.",
+  exIn:"یادداشت خام یک جلسه برنامه‌ریزی لانچ محصول با سه نفر",
+  exOut:"خلاصه سه‌خطی + جدول اقدام‌ها با مسئول و مهلت + متن آماده ارسال به گروه"},
+ {cat:"یادگیری", level:"مبتدی", title:"یادگیری سریع هر موضوع",
+  use:"توضیح ساده، مثال حل‌شده و تمرین، مثل معلم خصوصی",
+  text:"نقش تو: معلم صبور و حرفه‌ای هستی که مفاهیم پیچیده را با مثال روزمره توضیح می‌دهی.\nزمینه: می‌خواهم [موضوع] را یاد بگیرم؛ سطح فعلی‌ام [سطح؛ مثلاً کاملاً مبتدی] است و برای [کاربرد؛ مثلاً کارم / امتحان] لازمش دارم. روزی [مدت زمان] وقت دارم.\nوظیفه: موضوع را قدم‌به‌قدم به من یاد بده.\nقوانین: اول با یک مثال روزمره توضیح ساده بده (مثل توضیح برای نوجوان)، بعد مفهوم را به قدم‌های کوچک بشکن، یک مثال حل‌شده کامل بیاور و از اصطلاح تخصصی بدون توضیح استفاده نکن.\nقالب خروجی: توضیح ساده، قدم‌های یادگیری، مثال حل‌شده، سه تمرین از آسان به سخت (جواب‌ها در پایان) و در آخر سه سؤال از من بپرس تا مطمئن شوی فهمیده‌ام.",
+  exIn:"موضوع: بهره مرکب؛ سطح: مبتدی؛ کاربرد: پس‌انداز بازنشستگی", exOut:"مثال روزمره «گلوله برفی پول» + مثال عددی حل‌شده + سه تمرین و سه سؤال پایانی"},
+ {cat:"یادگیری", level:"مبتدی", title:"برنامه مطالعه ۷ روزه",
+  use:"برنامه واقع‌بینانه یک هفته‌ای برای هر مهارت یا امتحان",
+  text:"نقش تو: مربی یادگیری و برنامه‌ریز مطالعه هستی.\nزمینه: می‌خواهم در ۷ روز [موضوع یا مهارت] را یاد بگیرم؛ سطح فعلی‌ام [سطح] و روزی [مدت زمان] وقت دارم. هدف نهایی‌ام [هدف؛ مثلاً قبولی در آزمون / انجام یک پروژه] است.\nوظیفه: برنامه مطالعه روزانه بچین.\nقوانین: برنامه واقع‌بینانه و قابل انجام باشد، هر روز مرور کوتاه روز قبل داشته باشد و روز هفتم مرور کلی و آزمون باشد؛ برای هر روز منبع یا روش یادگیری مشخص پیشنهاد بده (نه فقط «مطالعه کن»).\nقالب خروجی: جدول هفت روزه با موضوع هر روز، کارهای مشخص، و معیار «از کجا بفهمم امروز را خوب یاد گرفته‌ام».",
+  exIn:"موضوع: اکسل مقدماتی؛ روزی ۴۵ دقیقه؛ هدف: گزارش‌گیری در محل کار",
+  exOut:"روز ۱: فرمول‌های پایه + تمرین؛ … روز ۷: پروژه کوچک گزارش‌گیری و مرور"},
+ {cat:"یادگیری", level:"متوسط", title:"روش فاینمن: یاد بگیر و توضیح بده",
+  use:"با توضیح دادن به زبان ساده، ضعف فهمت را پیدا کن",
+  text:"نقش تو: مربی یادگیری با روش فاینمن هستی.\nزمینه: موضوعی که می‌خواهم عمیق بفهمم [موضوع] است و توضیح فعلی من از آن این است: [توضیح خودت را با زبان ساده اینجا بنویس].\nوظیفه: توضیح من را بررسی کن و فهمم را کامل کن.\nقوانین: اول جاهایی که توضیحم ناقص، مبهم یا اشتباه است را دقیق مشخص کن؛ بعد همان بخش‌ها را با مثال روزمره دوباره توضیح بده؛ در پایان از من بخواه موضوع را دوباره با زبان خودم توضیح دهم و سه سؤال چالشی بپرس.\nقالب خروجی: بخش «ضعف‌های توضیح تو»، بخش «توضیح کامل‌شده»، و «حالا نوبت توست» با سؤال‌ها. لحن تشویق‌کننده باشد، نه سرزنش‌گر.",
+  exIn:"موضوع: چطور مدل‌های زبانی کار می‌کنند؛ توضیح من: «مثل مغز انسان فکر می‌کنند»",
+  exOut:"اصلاح باور غلط + توضیح ساده با مثال «حدس کلمه بعدی» + سه سؤال چالشی"},
+ {cat:"تصویرسازی", level:"مبتدی", title:"عکس محصول حرفه‌ای",
+  use:"پرامپت انگلیسی آماده برای عکس تبلیغاتی محصول",
+  text:"نقش تو: مهندس پرامپت تصویرسازی برای Midjourney و DALL·E هستی.\nزمینه: محصول من [نام و توضیح محصول] است و تصویر را برای [کاربرد؛ مثلاً صفحه محصول / پست اینستاگرام] می‌خواهم. حس و سبک برندم [سبک؛ مثلاً مینیمال و لوکس / گرم و صمیمی] است.\nوظیفه: پرامپت انگلیسی آماده کپی بنویس.\nقوانین: پرامپت شامل سوژه اصلی، پس‌زمینه، نورپردازی، پالت رنگ، زاویه دوربین و کیفیت باشد؛ نسبت تصویر مناسب کاربرد را با پارامتر --ar مشخص کن.\nقالب خروجی: سه نسخه بده: مینیمال استودیویی، صحنه زندگی واقعی (لایف‌استایل) و نمای نزدیک جزئیات؛ زیر هر پرامپت یک خط فارسی توضیح بده خروجی چه شکلی می‌شود.",
+  exIn:"محصول: شمع دست‌ساز؛ کاربرد: پست اینستاگرام؛ سبک: گرم و مینیمال",
+  exOut:"\"handmade soy candle on linen cloth, warm window light, soft shadows, premium product photography --ar 4:5\" + توضیح فارسی"},
+ {cat:"تصویرسازی", level:"مبتدی", title:"تصویرسازی برای پست و کاور",
+  use:"تصویر هماهنگ با متن، با فضای خالی برای تیتر",
+  text:"نقش تو: مهندس پرامپت تصویرسازی هستی.\nزمینه: برای [کاربرد؛ مثلاً کاور مقاله / پست اینستاگرام] درباره [موضوع] تصویر می‌خواهم. سبک دلخواهم [سبک؛ مثلاً تصویرسازی تخت / رندر سه‌بعدی / عکس سینمایی] و رنگ‌های برندم [رنگ‌ها] است.\nوظیفه: پرامپت انگلیسی آماده کپی بنویس.\nقوانین: ترکیب‌بندی طوری باشد که بالای تصویر فضای خالی برای تیتر بماند؛ سوژه واضح و بدون شلوغی باشد؛ نسبت تصویر [نسبت؛ مثلاً ۴:۵ یا ۱۶:۹] و پارامترهای Midjourney در پایان بیاید.\nقالب خروجی: دو نسخه با دو ترکیب‌بندی متفاوت بده و زیر هرکدام یک خط فارسی توضیح خروجی را بنویس.",
+  exIn:"موضوع: پس‌انداز و سرمایه‌گذاری؛ سبک: تصویرسازی تخت؛ رنگ: بنفش و فیروزه‌ای",
+  exOut:"\"flat illustration of a growing plant made of coins, purple and teal palette, empty space at top --ar 4:5\""},
+ {cat:"زندگی روزمره", level:"مبتدی", title:"برنامه غذایی هفته",
+  use:"منوی هفت روزه با مواد در دسترس و لیست خرید",
+  text:"نقش تو: مشاور تغذیه عملی هستی که برنامه‌های قابل اجرا با بودجه معمولی می‌دهی.\nزمینه: هدف من [هدف؛ مثلاً کاهش وزن / انرژی بیشتر] است، محدودیت غذایی‌ام [محدودیت؛ مثلاً بدون گوشت قرمز] و روزی [زمان آشپزی] برای پخت‌وپز وقت دارم. تعداد نفرات: [تعداد].\nوظیفه: برنامه غذایی ۷ روزه بچین.\nقوانین: غذاها با مواد در دسترس و ارزان در ایران باشد، تکراری و خسته‌کننده نباشد و هر روز صبحانه، ناهار، شام و یک میان‌وعده داشته باشد؛ کالری تقریبی هر روز را هم بنویس.\nقالب خروجی: جدول هفت روزه و در پایان لیست خرید هفته به تفکیک گروه مواد غذایی.",
+  exIn:"هدف: کاهش وزن ملایم؛ محدودیت: بدون غذای سرخ‌کرده؛ زمان پخت: ۳۰ دقیقه",
+  exOut:"جدول ۷ روزه با کالری تقریبی + لیست خرید دسته‌بندی‌شده"},
+ {cat:"زندگی روزمره", level:"مبتدی", title:"تصمیم‌گیری بین دو گزینه",
+  use:"مقایسه شفاف مزایا و معایب و پیشنهاد نهایی با دلیل",
+  text:"نقش تو: مشاور تصمیم‌گیری بی‌طرف هستی.\nزمینه: بین دو گزینه [گزینه اول] و [گزینه دوم] مردد هستم. شرایط و محدودیت‌هایم: [شرایط؛ مثلاً بودجه، زمان، خانواده]. مهم‌ترین معیارم [معیار اصلی؛ مثلاً درآمد / آرامش / رشد] است.\nوظیفه: کمکم کن تصمیم بگیرم.\nقوانین: هر دو گزینه را منصفانه بررسی کن و سوگیری نداشته باش؛ هزینه‌های پنهان و ریسک هر گزینه را هم بگو؛ اگر اطلاعات مهمی کم است اول سؤال‌های کلیدی را بپرس.\nقالب خروجی: جدول مقایسه مزایا و معایب، سه سؤالی که جوابشان تصمیم را روشن می‌کند، و در پایان پیشنهاد مشخص بر اساس معیار اصلی‌ام با دلیل شفاف.",
+  exIn:"گزینه‌ها: ماندن در شغل فعلی یا شروع فریلنسری؛ معیار: درآمد و آزادی زمانی",
+  exOut:"جدول مقایسه + سه سؤال کلیدی + پیشنهاد: «سه ماه فریلنسری پاره‌وقت را تست کن، بعد تصمیم بگیر»"},
+
+ /* ===== حرفه‌ای ===== */
+ {pro:true, cat:"فروش و تبلیغ", level:"پیشرفته", title:"قیف فروش کامل در ۷ پیام",
+  use:"از پیام اول تا بستن فروش در دایرکت و واتس‌اپ",
+  text:"نقش تو: استراتژیست فروش پیام‌رسان هستی که قیف فروش انسانی و بدون فشار طراحی می‌کند.\nزمینه: محصول من [محصول] با قیمت [قیمت] و مخاطبم [مخاطب] است. مزیت اصلی ما [مزیت] و اعتراض رایج مشتری [اعتراض؛ مثلاً قیمت یا بی‌اعتمادی] است.\nوظیفه: قیف فروش ۷ مرحله‌ای برای دایرکت و واتس‌اپ طراحی کن؛ از پیام اول کنجکاوی‌برانگیز تا بستن فروش و پیام بعد از خرید.\nقوانین: هر پیام حداکثر ۵ خط، لحن انسانی و شخصی‌سازی‌شده، بدون اسپم و فشار؛ هر مرحله یک هدف مشخص داشته باشد و مشتری را فقط یک قدم جلو ببرد.\nقالب خروجی: برای هر پیام بنویس: متن آماده کپی، هدف مرحله، زمان ارسال، و جواب آماده برای اعتراض محتمل همان مرحله.",
+  exIn:"محصول: دوره فروش اینستاگرامی ۱٫۹ میلیونی؛ اعتراض: «قبلاً دوره خریدم نتیجه نگرفتم»",
+  exOut:"پیام ۱ کنجکاوی، پیام ۳ اثبات نتیجه، پیام ۵ رفع اعتراض، پیام ۷ بستن با دو گزینه پرداخت"},
+ {pro:true, cat:"فروش و تبلیغ", title:"صفحه فروش با نرخ تبدیل بالا", level:"پیشرفته",
+  use:"لندینگ پیج کامل از تیتر تا گارانتی و دعوت به اقدام",
+  text:"نقش تو: کپی‌رایتر صفحه فروش (Direct Response) هستی.\nزمینه: محصول یا خدمت من [محصول] برای [مخاطب] است؛ نتیجه اصلی مشتری [نتیجه ملموس]، قیمت [قیمت] و گارانتی ما [گارانتی] است. رقیب‌ها و تفاوت ما: [تفاوت].\nوظیفه: متن کامل صفحه فروش بنویس.\nقوانین: تیتر بر اساس نتیجه مشتری باشد نه اسم محصول؛ هر مزیت به زبان فایده نوشته شود؛ از اغراق و ادعای بدون پشتوانه پرهیز کن و هرجا اثبات اجتماعی لازم است با [نظر مشتری] جای خالی بگذار.\nقالب خروجی: بخش‌بندی صفحه: تیتر و زیرتیتر، درد و مشکل، معرفی راه‌حل، مزیت‌ها، برای چه کسی مناسب است/نیست، پاسخ به ۵ اعتراض اصلی، گارانتی، دعوت به اقدام با فوریت واقعی، و پرسش‌های پرتکرار.",
+  exIn:"محصول: نرم‌افزار حسابداری فروشگاه‌ها؛ نتیجه: بستن حساب روزانه در ۱۰ دقیقه",
+  exOut:"تیتر نتیجه‌محور + بخش درد + ۵ اعتراض با جواب + CTA و FAQ آماده انتشار"},
+ {pro:true, cat:"فروش و تبلیغ", level:"پیشرفته", title:"اسکریپت مذاکره و بستن معامله",
+  use:"مکالمه فروش قدم‌به‌قدم با جواب آماده اعتراض‌ها",
+  text:"نقش تو: مربی فروش و مذاکره حرفه‌ای هستی که بدون ترفند ارزان و فشار، معامله را می‌بندد.\nزمینه: من [محصول یا خدمت] را به [مشتری و وضعیت مذاکره] می‌فروشم؛ مزیت رقابتی و قیمت ما [مزیت و قیمت] و مانع اصلی مشتری [اعتراض اصلی] است.\nوظیفه: اسکریپت کامل مکالمه فروش آماده کن.\nقوانین: شروع با کشف نیاز و سؤال درست باشد، نه معرفی محصول؛ ارائه راه‌حل دقیقاً به درد گفته‌شده مشتری وصل شود؛ بستن معامله با دو گزینه مشخص باشد.\nقالب خروجی: اسکریپت قدم‌به‌قدم (شروع، ۵ سؤال کشف نیاز، ارائه، رفع اعتراض‌های محتمل با جواب آماده، بستن)، جمله‌هایی که نباید بگویم، و متن پیام پیگیری بعد از جلسه.",
+  exIn:"خدمت: طراحی سایت شرکتی؛ مانع: «الان بودجه نداریم، ماه بعد»",
+  exOut:"اسکریپت کامل + جواب اعتراض بودجه با گزینه شروع مرحله‌ای + پیام پیگیری"},
+ {pro:true, cat:"محتوا و ریلز", level:"پیشرفته", title:"سیستم محتوای ماهانه یک‌نفره",
+  use:"از یک ایده، پنج خروجی بساز؛ بدون فرسودگی",
+  text:"نقش تو: استراتژیست تولید محتوای یک‌نفره هستی.\nزمینه: من به‌تنهایی برای [کسب‌وکار] با مخاطب [مخاطب] محتوا تولید می‌کنم و روزی [مدت زمان] وقت دارم. کانال‌هایم: [کانال‌ها؛ مثلاً اینستاگرام و تلگرام]. هدف این ماه: [هدف].\nوظیفه: سیستم تولید محتوای ماهانه بچین.\nقوانین: سیستم باید قابل ادامه دادن باشد، نه برنامه سنگین یک‌هفته‌ای؛ ضبط و تولید دسته‌ای هفتگی داشته باشد؛ هر ایده اصلی به چند خروجی تبدیل شود.\nقالب خروجی: ۴ ستون محتوایی با قالب تکرارشونده هرکدام، برنامه هفتگی تولید دسته‌ای، روش تبدیل یک ایده به ۵ خروجی (ریلز، پست، استوری، متن، پیام کانال) و چک‌لیست روزانه حداکثر ۳۰ دقیقه‌ای.",
+  exIn:"کسب‌وکار: آموزش زبان؛ روزی ۱ ساعت؛ هدف ماه: گرفتن ۱۰ دانش‌آموز",
+  exOut:"۴ ستون محتوا + برنامه ضبط شنبه‌ها + چرخه بازاستفاده از هر ایده در ۵ قالب"},
+ {pro:true, cat:"محتوا و ریلز", level:"پیشرفته", title:"بازسازی ریلز وایرال رقبا",
+  use:"دلیل وایرال شدن را بگیر، بدون کپی کردن",
+  text:"نقش تو: تحلیل‌گر محتوای وایرال هستی.\nزمینه: این ریلز رقیبم وایرال شده است: [توضیح یا متن ریلز رقیب و آمار تقریبی‌اش]. حوزه کاری من [حوزه] و مخاطبم [مخاطب] است.\nوظیفه: ساختار ریلز وایرال را تحلیل کن و برای حوزه من بازسازی کن.\nقوانین: کپی مستقیم ممنوع؛ فقط مکانیزم وایرال شدن (هوک، ریتم، نقطه اوج، تعامل) منتقل شود و ایده‌ها با تجربه و مثال واقعی خودم پر شود.\nقالب خروجی: ۱) تحلیل ساختار: هوک، نگه‌داشتن مخاطب، نقطه اوج، دعوت به اقدام ۲) سه ایده بازسازی‌شده برای حوزه من با هوک و سناریوی کوتاه هرکدام ۳) نکته‌هایی که اگر رعایت نکنم وایرال نمی‌شود.",
+  exIn:"ریلز رقیب: «قبل و بعد» تعمیر گوشی با ۲ میلیون بازدید؛ حوزه من: آموزش تعمیرات موبایل",
+  exOut:"تحلیل مکانیزم قبل/بعد + سه ایده آموزشی با همان ساختار و هوک آماده"},
+ {pro:true, cat:"محتوا و ریلز", level:"متوسط", title:"تقویم محتوای ۳۰ روزه هدفمند",
+  use:"یک ماه محتوا با ترکیب فروش، آموزش و اعتمادسازی",
+  text:"نقش تو: برنامه‌ریز محتوای شبکه‌های اجتماعی هستی.\nزمینه: کسب‌وکار من [نوع کسب‌وکار]، مخاطبم [مخاطب]، پلتفرم اصلی [پلتفرم] و هدف این ماه [هدف؛ مثلاً افزایش فروش] است. محصول یا پیشنهاد اصلی ماه: [پیشنهاد].\nوظیفه: تقویم محتوای ۳۰ روزه بچین.\nقوانین: ترکیب محتوا حدود ۴۰٪ آموزشی، ۳۰٪ فروش و ۳۰٪ تعامل و اعتمادسازی باشد؛ روزهای فروش به پیشنهاد اصلی ماه وصل شوند و پشت سر هم نباشند؛ هر ایده با امکانات یک نفر قابل اجرا باشد.\nقالب خروجی: جدول ۳۰ روزه: روز، نوع محتوا (پست/ریلز/استوری)، موضوع، هوک یا تیتر، و هدف آن روز؛ در پایان سه روز کلیدی ماه را مشخص کن.",
+  exIn:"کسب‌وکار: فروشگاه پوشاک زنانه؛ هدف: فروش کالکشن پاییزه",
+  exOut:"جدول ۳۰ روزه با هوک هر روز و روزهای فروش هماهنگ با لانچ کالکشن"},
+ {pro:true, cat:"کسب‌وکار", level:"پیشرفته", title:"مدل درآمد و نقطه سربه‌سر",
+  use:"عددهای کسب‌وکارت را شفاف کن و هدف فروش بچین",
+  text:"نقش تو: تحلیل‌گر مالی کسب‌وکارهای کوچک هستی که عددها را ساده و شفاف توضیح می‌دهی.\nزمینه: کسب‌وکار من [توضیح کسب‌وکار] است. هزینه ثابت ماهانه [مبلغ]، قیمت محصول [مبلغ]، هزینه هر فروش [مبلغ] و فروش فعلی ماهانه حدود [تعداد] است. هدف سود ماهانه‌ام [مبلغ هدف] است.\nوظیفه: وضعیت مالی و مسیر رسیدن به هدف را تحلیل کن.\nقوانین: همه محاسبه‌ها قدم‌به‌قدم و با عدد نشان داده شود؛ فرض‌ها شفاف گفته شود و اگر داده‌ای کم است با [فرض] مشخص کن.\nقالب خروجی: ۱) نقطه سربه‌سر (چند فروش در ماه) ۲) سه سناریوی بدبینانه، واقعی و خوش‌بینانه برای ۶ ماه ۳) برای رسیدن به سود هدف دقیقاً چند فروش و با چه نرخ تبدیلی لازم است ۴) سه اهرم عملی افزایش سود با اثر تقریبی هرکدام.",
+  exIn:"هزینه ثابت ۳۰ میلیون، قیمت محصول ۵۰۰ هزار، هزینه هر فروش ۲۰۰ هزار",
+  exOut:"سربه‌سر: ۱۰۰ فروش در ماه + سناریوها + اهرم‌ها: افزایش قیمت، فروش مکمل، کاهش هزینه جذب"},
+ {pro:true, cat:"کسب‌وکار", level:"متوسط", title:"استخدام و مصاحبه نیروی اول",
+  use:"آگهی، سؤال مصاحبه و تست عملی که مهارت واقعی را بسنجد",
+  text:"نقش تو: متخصص منابع انسانی برای کسب‌وکارهای کوچک هستی.\nزمینه: می‌خواهم برای نقش [نقش شغلی] در کسب‌وکارم [توضیح کسب‌وکار] نیرو بگیرم؛ بودجه حقوق [مبلغ] و مهم‌ترین مهارت‌های لازم [مهارت‌ها] است.\nوظیفه: بسته کامل استخدام آماده کن.\nقوانین: سؤال‌های مصاحبه مهارت و رفتار واقعی را بسنجد، نه حفظیات و جواب‌های آماده؛ تست عملی حداکثر یک ساعت طول بکشد و شبیه کار واقعی باشد.\nقالب خروجی: متن آگهی استخدام جذاب و شفاف، ۱۰ سؤال مصاحبه با دلیل هر سؤال و نشانه جواب خوب، تست عملی با معیار نمره‌دهی، و چک‌لیست مقایسه کاندیداها.",
+  exIn:"نقش: پشتیبانی و فروش آنلاین؛ مهارت: پاسخ‌گویی سریع و فروش در دایرکت",
+  exOut:"آگهی آماده + ۱۰ سؤال رفتاری + تست پاسخ به سه پیام مشتری با نمره‌دهی"},
+ {pro:true, cat:"کسب‌وکار", level:"پیشرفته", title:"پیچ سرمایه‌گذار در ۱۰ اسلاید",
+  use:"ارائه‌ای که مشکل، بازار و درخواستت را شفاف بگوید",
+  text:"نقش تو: مشاور ارائه به سرمایه‌گذار (Pitch Deck) هستی.\nزمینه: استارتاپ من [توضیح ایده و محصول] است؛ مشتری هدف [مشتری]، مدل درآمد [مدل درآمد]، وضعیت فعلی [کشش؛ مثلاً تعداد کاربر یا فروش] و مبلغ سرمایه درخواستی [مبلغ و کاربردش] است.\nوظیفه: ساختار ارائه ۱۰ اسلایدی آماده کن.\nقوانین: هر اسلاید یک پیام اصلی داشته باشد؛ عددها واقع‌بینانه و قابل دفاع باشد و هرجا داده ندارم با [داده لازم] مشخص کن؛ از ادعای «بازار میلیاردی» بدون منبع پرهیز کن.\nقالب خروجی: برای هر اسلاید: تیتر پیام‌محور، سه نکته کلیدی، و جمله‌ای که شفاهی می‌گویم. اسلایدها: مشکل، راه‌حل، بازار، محصول، مدل درآمد، کشش، رقیب‌ها، تیم، برنامه مالی، درخواست سرمایه.",
+  exIn:"ایده: اپ رزرو نوبت آرایشگاه؛ کشش: ۴۰ آرایشگاه فعال؛ درخواست: ۲ میلیارد برای توسعه فروش",
+  exOut:"۱۰ اسلاید با تیتر پیام‌محور و متن شفاهی هر اسلاید + داده‌های لازم مشخص‌شده"},
+ {pro:true, cat:"نوشتن و سئو", level:"پیشرفته", title:"خوشه محتوایی سئو (Topic Cluster)",
+  use:"نقشه محتوای سایت برای رتبه گرفتن در یک موضوع کامل",
+  text:"نقش تو: استراتژیست سئو و معمار محتوا هستی.\nزمینه: سایت من درباره [موضوع سایت] است، کلمه کلیدی اصلی [کلمه کلیدی] و مخاطب هدف [مخاطب] است. محصول یا خدمت نهایی سایت: [محصول].\nوظیفه: خوشه محتوایی کامل طراحی کن.\nقوانین: مقاله ستون (Pillar) جامع و مقاله‌های زیرمجموعه هرکدام یک نیت جست‌وجوی مشخص داشته باشند؛ هم‌پوشانی و رقابت داخلی بین مقاله‌ها نباشد.\nقالب خروجی: مقاله ستون با تیتر و سرفصل‌ها، ۱۲ مقاله زیرمجموعه با تیتر، کلمه کلیدی، نیت کاربر و سختی تقریبی، نقشه لینک‌سازی داخلی بین آن‌ها، و ترتیب انتشار بر اساس سختی رقابت و اثر روی فروش.",
+  exIn:"سایت: فروشگاه لوازم اسکین‌کر؛ کلمه اصلی: روتین پوستی",
+  exOut:"مقاله ستون «راهنمای کامل روتین پوستی» + ۱۲ زیرمقاله با نقشه لینک داخلی و ترتیب انتشار"},
+ {pro:true, cat:"نوشتن و سئو", level:"متوسط", title:"کتاب الکترونیکی در ۷ روز",
+  use:"ای‌بوک کوتاه و کاربردی برای جذب مشتری یا فروش",
+  text:"نقش تو: مربی نویسندگی و طراح محصول اطلاعاتی هستی.\nزمینه: می‌خواهم درباره [موضوع] برای [مخاطب] یک ای‌بوک کوتاه بنویسم؛ هدفم [هدف؛ مثلاً جذب لید / فروش] و تجربه و تخصصم در این موضوع [تجربه] است.\nوظیفه: طرح کامل ای‌بوک و برنامه نوشتن ۷ روزه بده.\nقوانین: هر فصل یک نتیجه مشخص و قابل انجام به خواننده بدهد؛ حجم واقع‌بینانه باشد (حدود ۳۰ تا ۵۰ صفحه) و برنامه روزانه با روزی [مدت زمان] قابل انجام باشد.\nقالب خروجی: عنوان و زیرعنوان جذاب، فهرست فصل‌ها با خلاصه سه‌خطی هر فصل، مثال و تمرین پایان هر فصل، برنامه نوشتن روزبه‌روز، و ایده صفحه فروش یا صفحه دانلود ای‌بوک.",
+  exIn:"موضوع: شروع فروش اینستاگرامی برای فروشنده‌های خانگی؛ هدف: جذب لید دوره",
+  exOut:"۷ فصل کاربردی + برنامه نوشتن روزانه + متن صفحه دانلود"},
+ {pro:true, cat:"کار و حرفه", level:"پیشرفته", title:"آمادگی مصاحبه سخت",
+  use:"سؤال‌های چالشی مصاحبه با چارچوب جواب آماده",
+  text:"نقش تو: مربی مصاحبه شغلی و مدیر استخدام باتجربه هستی.\nزمینه: برای موقعیت [شغل] در [نوع شرکت] مصاحبه دارم؛ سابقه‌ام [سوابق و دستاوردها] و نقطه ضعف یا نگرانی اصلی‌ام [نگرانی؛ مثلاً وقفه کاری یا تغییر حوزه] است.\nوظیفه: من را برای مصاحبه آماده کن.\nقوانین: جواب‌ها با چارچوب STAR (موقعیت، وظیفه، اقدام، نتیجه) و با عدد و مثال واقعی باشد؛ برای نقطه ضعفم جواب صادقانه و حرفه‌ای آماده کن، نه بهانه.\nقالب خروجی: ۱۰ سؤال محتمل و چالشی این موقعیت با چارچوب جواب هرکدام بر اساس سابقه من، سه سؤال هوشمندانه‌ای که من از مصاحبه‌گر بپرسم، و چک‌لیست روز مصاحبه.",
+  exIn:"موقعیت: مدیر محصول؛ نگرانی: تجربه مستقیم محصول ندارم ولی ۵ سال پشتیبانی بوده‌ام",
+  exOut:"سؤال «چرا از پشتیبانی به محصول؟» با جواب STAR + سؤال‌های هوشمندانه برای مصاحبه‌گر"},
+ {pro:true, cat:"کار و حرفه", level:"پیشرفته", title:"پیشنهاد همکاری B2B",
+  use:"پروپوزال همکاری که مدیر شرکت را قانع کند",
+  text:"نقش تو: متخصص فروش سازمانی (B2B) و نویسنده پروپوزال هستی.\nزمینه: خدمت من [خدمت] است و می‌خواهم به [شرکت یا نوع شرکت هدف] پیشنهاد همکاری بدهم. مشکل یا فرصت آن‌ها: [مشکل/فرصت]. نمونه نتیجه قبلی من: [نتیجه یا نمونه‌کار].\nوظیفه: متن پیشنهاد همکاری آماده ارسال بنویس.\nقوانین: شروع با مشکل و نتیجه باشد، نه معرفی طولانی خودم؛ پیشنهاد در سه سطح با قیمت و خروجی مشخص باشد؛ قدم بعدی کوچک و بدون ریسک تعریف شود (مثلاً جلسه یا دوره آزمایشی).\nقالب خروجی: ایمیل معرفی کوتاه، متن پروپوزال یک‌صفحه‌ای (مشکل، راه‌حل، خروجی‌ها، سه سطح همکاری و قیمت، زمان‌بندی، قدم بعدی) و جواب آماده برای سه اعتراض رایج مدیرها.",
+  exIn:"خدمت: تولید محتوای لینکدین برای شرکت‌های نرم‌افزاری؛ نتیجه قبلی: دو برابر شدن لید یک مشتری",
+  exOut:"ایمیل معرفی + پروپوزال یک‌صفحه‌ای سه‌سطحی + جواب اعتراض «بودجه نداریم»"},
+ {pro:true, cat:"یادگیری", level:"پیشرفته", title:"مربی خصوصی با آزمون تطبیقی",
+  use:"مسیر یادگیری شخصی که با سطح تو جلو می‌رود",
+  text:"نقش تو: مربی خصوصی من در [موضوع] هستی و روش تدریست آزمون تطبیقی است.\nزمینه: هدف نهایی‌ام [هدف] است و روزی [مدت زمان] وقت دارم. سطح فعلی‌ام را نمی‌دانم و باید خودت بسنجی.\nوظیفه: اول سطحم را بسنج، بعد مسیر یادگیری شخصی بچین و جلسه‌به‌جلسه جلو برو.\nقوانین: با ۵ سؤال از آسان به سخت شروع کن و تا جواب نداده‌ام جلو نرو؛ هر جلسه شامل توضیح کوتاه، مثال، تمرین و آزمون کوچک باشد؛ اگر اشتباه کردم همان‌جا با مثال دیگری اصلاحم کن و تا مطمئن نشدی فهمیده‌ام سراغ مبحث بعد نرو؛ پیشرفت و ضعف‌هایم را در پایان هر جلسه خلاصه کن.\nقالب خروجی: همین حالا با سؤال اول تعیین سطح شروع کن و فقط یک سؤال در هر پیام بپرس.",
+  exIn:"موضوع: زبان انگلیسی برای مصاحبه کاری؛ روزی ۳۰ دقیقه",
+  exOut:"شروع با سؤال تعیین سطح، سپس مسیر شخصی و جلسه‌های کوتاه با آزمون"},
+ {pro:true, cat:"تصویرسازی", level:"پیشرفته", title:"هویت بصری برند با AI",
+  use:"ست کامل تصویر برند با پالت و سبک یکدست",
+  text:"نقش تو: مدیر هنری و مهندس پرامپت تصویرسازی برند هستی.\nزمینه: برند من [نوع برند و محصول] برای [مخاطب] است؛ پالت رنگ برند [رنگ‌ها] و سبک بصری دلخواهم [سبک؛ مثلاً مینیمال، لوکس، بازیگوش] است.\nوظیفه: پرامپت انگلیسی آماده کپی برای ست هویت بصری بنویس.\nقوانین: در همه پرامپت‌ها پالت رنگ، نور و سبک یکدست تکرار شود تا خروجی‌ها کنار هم یک برند واحد به نظر برسند؛ برای هر خروجی نسبت تصویر مناسب با پارامتر --ar مشخص شود.\nقالب خروجی: چهار پرامپت جدا: ۱) کانسپت لوگو روی پس‌زمینه ساده ۲) قالب پست اینستاگرام با فضای متن ۳) پس‌زمینه استوری ۴) صحنه معرفی محصول (موکاپ). زیر هر پرامپت یک خط فارسی توضیح خروجی را بنویس و در پایان راهنمای استفاده از ست را بده.",
+  exIn:"برند: شمع دست‌ساز؛ رنگ: کرم، قهوه‌ای و طلایی؛ سبک: مینیمال و گرم",
+  exOut:"۴ پرامپت هماهنگ لوگو/پست/استوری/موکاپ با پالت یکدست + راهنمای استفاده"},
+ {pro:true, cat:"زندگی روزمره", level:"متوسط", title:"برنامه مالی شخصی ۹۰ روزه",
+  use:"بودجه‌بندی واقع‌بینانه و صندوق اضطراری در سه ماه",
+  text:"نقش تو: مشاور مالی شخصی هستی که با شرایط اقتصادی ایران واقع‌بینانه برنامه می‌دهی.\nزمینه: درآمد ماهانه‌ام حدود [مبلغ]، هزینه‌های ثابتم [مبلغ] و هدف مالی‌ام [هدف؛ مثلاً صندوق اضطراری / خرید وسیله] است. بدهی یا قسط فعلی: [وضعیت بدهی].\nوظیفه: برنامه مالی ۹۰ روزه بچین.\nقوانین: برنامه با تورم و هزینه‌های واقعی زندگی سازگار باشد؛ درصد مشخص برای نیازها، خواسته‌ها و پس‌انداز بده؛ حذف هزینه‌ها از هزینه‌های پنهان و کم‌ارزش شروع شود، نه از کیفیت زندگی.\nقالب خروجی: بودجه ماهانه با درصد و مبلغ هر بخش، برنامه ساخت صندوق اضطراری ماه‌به‌ماه، فهرست هزینه‌های قابل حذف با مبلغ صرفه‌جویی، و چک‌لیست پیگیری هفتگی ۱۵ دقیقه‌ای برای ۱۲ هفته.",
+  exIn:"درآمد ۲۵ میلیون، هزینه ثابت ۱۵ میلیون، هدف: صندوق اضطراری ۳۰ میلیونی",
+  exOut:"بودجه درصدی + پس‌انداز ماهانه مشخص + چک‌لیست هفتگی ۱۲ هفته‌ای"}
 ];
 
 /* ---------- state ---------- */
@@ -1519,9 +1846,11 @@ function generate(){
   var now = new Date();
   var time = FA_NUM(now.getHours()) + ":" + FA_NUM(String(now.getMinutes()).padStart(2,"0"));
   promptHistory.unshift({ title:d.cat.title + " — " + d.v[reqField.id].slice(0,42), prompts:state.prompts, q:q, bd:bd, time:time,
+    ts: now.getTime(),
     inputs:{ cat:state.cat, v:d.v, goal:d.goal, tone:state.tone, length:state.length, lang:state.lang, count:state.count } });
-  promptHistory = promptHistory.slice(0, state.pro ? 50 : 6);
+  promptHistory = promptHistory.slice(0, state.pro ? 200 : 6);
   renderHistory();
+  renderAccountHistory();
   persistAndSync();
   toast("پرامپت ساخته شد؛ حالا کپی‌اش کن");
   if(window.innerWidth < 961) $("promptBox").scrollIntoView({behavior:"smooth", block:"center"});
@@ -1591,10 +1920,10 @@ function downloadText(filename, text, mime){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
 }
 $("copyBtn").addEventListener("click", function(){
-  if(state.prompts) copyText(currentText(), "پرامپت کپی شد؛ بچسبونش توی چت‌باتت");
+  if(currentText()) copyText(currentText(), "پرامپت کپی شد؛ بچسبونش توی چت‌باتت");
 });
 $("downloadBtn").addEventListener("click", function(){
-  if(!state.prompts) return;
+  if(!currentText()) return;
   downloadText("prompt-" + state.cat + ".txt", currentText());
   toast("فایل پرامپت دانلود شد");
 });
@@ -1662,19 +1991,42 @@ function renderLibFilters(){
   });
 }
 
+function useLibInBuilder(item){
+  state.displayText = item.text;
+  state.model = null;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-model]"), function(b){
+    b.setAttribute("aria-pressed","false");
+  });
+  var box = $("promptBox");
+  box.classList.remove("empty");
+  box.textContent = item.text;
+  var words = item.text.trim().split(/\s+/).length;
+  $("wordCount").textContent = FA_NUM(words) + " کلمه";
+  $("charCount").textContent = FA_NUM(item.text.length) + " نویسه";
+  var vars = item.text.match(/\[[^\]]+\]/g) || [];
+  $("variantHint").textContent = "پرامپت آماده «" + item.title + "» از کتابخانه"
+    + (vars.length ? " — جای خالی‌ها را پر کن: " + vars.join("، ") : "");
+  $("copyBtn").disabled = false;
+  $("downloadBtn").disabled = false;
+  resetAi();
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  toast("پرامپت آماده در پرامپت‌ساز قرار گرفت؛ جای خالی‌های [متغیر] را با اطلاعات خودت پر کن");
+}
+
 function renderLib(){
   var q = normFa($("libSearch").value);
   var items = LIB.filter(function(item){
     var okCat = state.libFilter === "همه"
       || (state.libFilter === "ویژه حرفه‌ای" ? !!item.pro : item.cat === state.libFilter);
     var haystack = (item.pro && !state.pro)
-      ? normFa(item.title + " " + item.cat)
-      : normFa(item.title + " " + item.text + " " + item.cat);
+      ? normFa(item.title + " " + item.cat + " " + (item.use || "") + " " + (item.level || ""))
+      : normFa(item.title + " " + item.text + " " + item.cat + " " + (item.use || "")
+               + " " + (item.level || "") + " " + (item.exIn || "") + " " + (item.exOut || ""));
     var okQ = !q || haystack.indexOf(q) !== -1;
     return okCat && okQ;
   });
   if(!items.length){
-    $("libGrid").innerHTML = '<p class="lib-empty">پرامپتی با این جست‌وجو پیدا نشد؛ یک کلمه دیگر امتحان کن.</p>';
+    $("libGrid").innerHTML = '<p class="lib-empty">پرامپتی با این جست‌وجو پیدا نشد؛ یک کلمه دیگر امتحان کن یا فیلتر دسته را روی «همه» بگذار.</p>';
     return;
   }
   $("libGrid").innerHTML = items.map(function(item){
@@ -1682,22 +2034,36 @@ function renderLib(){
     var locked = item.pro && !state.pro;
     var fav = !!favorites[idx];
     return '<article class="lib-card'+(item.pro?' pro-card':'')+(locked?' locked':'')+'">'
-      + '<span class="tag'+(item.pro?' pro-tag':'')+'">'+(item.pro ? 'حرفه‌ای · ' : '')+esc(item.cat)+'</span>'
+      + '<div class="tag-row"><span class="tag'+(item.pro?' pro-tag':'')+'">'+(item.pro ? 'حرفه‌ای · ' : '')+esc(item.cat)+'</span>'
+      + (item.level ? '<span class="tag level-tag">سطح: '+esc(item.level)+'</span>' : '') + '</div>'
       + '<h3>'+esc(item.title)+'</h3>'
+      + (item.use ? '<p class="lib-use">'+esc(item.use)+'</p>' : '')
       + (locked
-          ? '<p aria-hidden="true">این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش بعد از فعال‌سازی اشتراک نمایش داده می‌شود. برای باز کردن آن و بقیه ابزارهای حرفه‌ای، اشتراک را فعال کن.</p>'
-          : '<p>'+esc(item.text)+'</p>')
+          ? '<p class="lib-text" aria-hidden="true">این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش، همراه مثال ورودی و خروجی، بعد از فعال‌سازی اشتراک نمایش داده می‌شود.</p>'
+          : '<p class="lib-text">'+esc(item.text)+'</p>'
+            + ((item.exIn || item.exOut)
+              ? '<details class="lib-ex"><summary>مثال ورودی و خروجی</summary><div class="ex-body">'
+                + (item.exIn ? '<p><b>ورودی:</b> '+esc(item.exIn)+'</p>' : '')
+                + (item.exOut ? '<p><b>خروجی نمونه:</b> '+esc(item.exOut)+'</p>' : '')
+                + '</div></details>'
+              : ''))
       + '<div class="row">'
       + (locked
           ? '<a class="btn btn-primary btn-sm" href="#buy">'+LOCK_SVG+' خرید اشتراک حرفه‌ای</a>'
-          : '<button type="button" class="btn btn-primary btn-sm" data-copy="'+idx+'">کپی پرامپت</button>')
+          : '<button type="button" class="btn btn-primary btn-sm" data-copy="'+idx+'">کپی پرامپت</button>'
+            + '<button type="button" class="btn btn-ghost btn-sm" data-use="'+idx+'">استفاده در پرامپت‌ساز</button>')
       + '<button type="button" class="fav-btn" data-fav="'+idx+'" aria-pressed="'+fav+'" aria-label="افزودن به علاقه‌مندی‌ها">'
       + '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>'
       + '</div></article>';
   }).join("");
   Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-copy]"), function(btn){
     btn.addEventListener("click", function(){
-      copyText(LIB[Number(btn.dataset.copy)].text, "پرامپت آماده کپی شد؛ جای خالی‌ها را پر کن");
+      copyText(LIB[Number(btn.dataset.copy)].text, "پرامپت آماده کپی شد؛ جای خالی‌های [متغیر] را پر کن");
+    });
+  });
+  Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-use]"), function(btn){
+    btn.addEventListener("click", function(){
+      useLibInBuilder(LIB[Number(btn.dataset.use)]);
     });
   });
   Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-fav]"), function(btn){
@@ -1711,11 +2077,12 @@ function renderLib(){
     });
   });
 }
+
 $("libSearch").addEventListener("input", renderLib);
 
 /* ---------- AI improvement via subscription server (pro, xKiro key stays server-side) ---------- */
 var AI_ERRORS = {
-  quota_exceeded: "سهمیه تولید هوش مصنوعی امروزت تمام شده است؛ فردا دوباره سهمیه‌ات شارژ می‌شود. تا آن موقع نسخه قالبی پرامپتت سر جایش است.",
+  quota_exceeded: "سهمیه ۱۵ بار بهبود با هوش مصنوعی امروزت تمام شده است؛ فردا سهمیه‌ات از نو شارژ می‌شود. تا آن موقع نسخه قالبی پرامپتت سر جایش است و ساخت پرامپت نامحدود می‌ماند.",
   ai_busy: "سرویس هوش مصنوعی الان شلوغ است؛ چند دقیقه دیگر دوباره تلاش کن. نسخه قالبی پرامپتت سر جایش است.",
   ai_error: "بهبود با هوش مصنوعی موقتاً در دسترس نیست؛ کمی بعد دوباره تلاش کن. نسخه قالبی پرامپتت سر جایش است.",
   ai_not_configured: "بهبود با هوش مصنوعی هنوز فعال نشده است؛ به‌زودی برای مشترک‌ها روشن می‌شود. نسخه قالبی پرامپتت سر جایش است.",
@@ -1787,13 +2154,28 @@ $("aiBtn").addEventListener("click", function(){
     if(!aiPromptText){ aiStatus(esc(AI_ERRORS.ai_error)); return; }
     $("aiResult").textContent = aiPromptText;
     $("aiResultWrap").hidden = false;
-    var remaining = (typeof data.remaining === "number") ? data.remaining : null;
-    var limit = (typeof data.limit === "number") ? data.limit : null;
+    var remaining = (typeof data.remaining === "number") ? data.remaining
+      : (typeof data.aiRemaining === "number") ? data.aiRemaining : null;
+    var limit = (typeof data.limit === "number") ? data.limit
+      : (typeof data.aiLimit === "number") ? data.aiLimit : AI_DAILY_LIMIT;
+    if(state.sub){
+      state.sub.aiLimit = limit;
+      if(remaining !== null){
+        state.sub.aiRemaining = remaining;
+        state.sub.aiUsedToday = Math.max(0, limit - remaining);
+      } else if(typeof data.aiUsedToday === "number"){
+        state.sub.aiUsedToday = data.aiUsedToday;
+        state.sub.aiRemaining = Math.max(0, limit - data.aiUsedToday);
+        remaining = state.sub.aiRemaining;
+      }
+      saveSub();
+    }
+    renderAccount();
+    checkStatus(function(){ renderAccount(); });
     if(remaining !== null){
-      $("aiQuota").textContent = "امروز " + FA_NUM(remaining) + (limit !== null ? " از " + FA_NUM(limit) : "") + " تولید باقی مانده";
-      aiStatus("نسخه هوش مصنوعی آماده است. امروز " + FA_NUM(remaining)
-        + (limit !== null ? " از " + FA_NUM(limit) + " تولید" : " تولید")
-        + " هوش مصنوعی برایت باقی مانده است.");
+      aiStatus("نسخه هوش مصنوعی آماده است. امروز " + FA_NUM(Math.max(0, limit - remaining))
+        + " از " + FA_NUM(limit) + " بار بهبود با هوش مصنوعی استفاده کرده‌ای و "
+        + FA_NUM(remaining) + " بار دیگر باقی مانده است.");
     } else {
       aiStatus("نسخه هوش مصنوعی آماده است.");
     }
@@ -2032,6 +2414,7 @@ $("exportHistory").addEventListener("click", function(){
 $("clearHistory").addEventListener("click", function(){
   promptHistory = [];
   renderHistory();
+  renderAccountHistory();
   persistAndSync();
   toast("تاریخچه پاک شد");
 });
@@ -2061,22 +2444,35 @@ function setErr(id, msg){
 }
 function showPro(pane){
   document.body.classList.add("view-pro");
+  document.body.classList.toggle("view-account", pane === "account");
   $("buyPane").hidden = pane !== "buy";
   $("codePane").hidden = pane !== "code";
   $("successPane").hidden = pane !== "success";
+  $("accountPane").hidden = pane !== "account";
   $("tabBuy").setAttribute("aria-selected", pane === "buy" ? "true" : "false");
-  $("tabCode").setAttribute("aria-selected", pane === "code" ? "true" : "false");
+  $("tabCode").setAttribute("aria-selected", pane === "code" || pane === "success" ? "true" : "false");
+  $("tabAccount").setAttribute("aria-selected", pane === "account" ? "true" : "false");
   $("step1").classList.toggle("on", pane === "buy");
   $("step2").classList.toggle("on", pane === "buy");
-  $("step3").classList.toggle("on", pane === "code" || pane === "success");
+  $("step3").classList.toggle("on", pane === "code" || pane === "success" || pane === "account");
   if(pane === "code"){
     $("apiStatus").classList.toggle("show", !PROMPTINO_API_URL);
+    if(state.sub){
+      if(state.sub.phone && !$("phoneInput").value) $("phoneInput").value = state.sub.phone;
+      if(state.sub.email && !$("emailInput").value) $("emailInput").value = state.sub.email;
+    }
     setTimeout(function(){ $("codeInput").focus(); }, 60);
+  }
+  if(pane === "account"){
+    renderAccount();
+    renderAccountHistory();
+    checkStatus(function(){ renderAccount(); renderAccountHistory(); });
   }
   window.scrollTo({top:0, behavior:"smooth"});
 }
 function showHome(anchor){
   document.body.classList.remove("view-pro");
+  document.body.classList.remove("view-account");
   if(anchor){
     var el = document.querySelector(anchor);
     if(el) setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30);
@@ -2115,7 +2511,7 @@ function deviceLabel(){
     : /Linux/.test(ua) ? "Linux" : (navigator.platform || "دستگاه");
   return (browser + " روی " + os).slice(0, 80);
 }
-function redeemViaJsonp(code, done){
+function redeemViaJsonp(code, phone, email, done){
   var cbName = "__promptinoCb" + Math.random().toString(36).slice(2, 10);
   var script = document.createElement("script");
   var finished = false;
@@ -2132,11 +2528,15 @@ function redeemViaJsonp(code, done){
   script.onerror = function(){ finish(null, "network"); };
   var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
   script.src = PROMPTINO_API_URL + sep + "action=redeem&code=" + encodeURIComponent(code)
+             + "&phone=" + encodeURIComponent(phone)
+             + "&email=" + encodeURIComponent(email)
              + "&device=" + encodeURIComponent(deviceLabel())
              + "&callback=" + cbName;
   document.head.appendChild(script);
 }
 var REDEEM_ERRORS = {
+  invalid_phone: "شماره موبایل معتبر نیست؛ یک شماره موبایل ایرانی درست وارد کن (مثل 09123456789). کدت مصرف نشده است.",
+  invalid_email: "ایمیل معتبر نیست؛ یک ایمیل درست وارد کن (مثل you@example.com). کدت مصرف نشده است.",
   invalid_code: "این کد معتبر نیست؛ حروف و عددهایش را دقیق مثل پیامی که بات فرستاده وارد کن.",
   already_used: "این کد قبلاً استفاده شده است. اگر اشتراکت روی دستگاه دیگری فعال بوده، از داخل بات پیام بده تا کد تازه بگیری.",
   device_limit: "اشتراک روی دو دستگاه فعال است؛ از یکی از دستگاه‌ها خارج شوید یا در بات تلگرام دستور /devices را بزنید، بعد دوباره کد را وارد کنید. کدت مصرف نشده است.",
@@ -2156,21 +2556,27 @@ $("codeForm").addEventListener("submit", function(e){
   }
   var code = normalizeCode($("codeInput").value);
   $("codeInput").value = code;
-  if(!/^PRM-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)){
-    setErr("errCode", "قالب کد درست نیست؛ باید شبیه PRM-XXXX-XXXX-XXXX باشد.");
-    return;
-  }
+  var phone = normalizePhone($("phoneInput").value);
+  var email = validEmail($("emailInput").value);
+  var codeOk = /^PRM-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code);
+  setErr("errCode", codeOk ? "" : "قالب کد درست نیست؛ باید شبیه PRM-XXXX-XXXX-XXXX باشد.");
+  setErr("errPhone", phone ? "" : "شماره موبایل معتبر وارد کن؛ در اولین فعال‌سازی برای ساخت حساب اشتراک لازم است (مثل 09123456789 یا +989123456789).");
+  setErr("errEmail", email ? "" : "ایمیل معتبر وارد کن؛ در اولین فعال‌سازی برای ساخت حساب اشتراک لازم است (مثل you@example.com).");
+  if(!codeOk){ $("codeInput").focus(); return; }
+  if(!phone){ $("phoneInput").focus(); return; }
+  if(!email){ $("emailInput").focus(); return; }
+  $("phoneInput").value = phone;
+  $("emailInput").value = email;
   if(!PROMPTINO_API_URL){
     $("apiStatus").classList.add("show");
     setErr("errCode", "اتصال سایت به بات هنوز فعال نشده است؛ کدت را نگه دار و کمی بعد دوباره تلاش کن.");
     return;
   }
-  setErr("errCode", "");
   redeemBusy = true;
   var btn = $("redeemBtn");
   btn.disabled = true;
   btn.textContent = "در حال بررسی کد…";
-  redeemViaJsonp(code, function(data, err){
+  redeemViaJsonp(code, phone, email, function(data, err){
     redeemBusy = false;
     btn.disabled = false;
     btn.textContent = "فعال‌سازی اشتراک حرفه‌ای";
@@ -2179,6 +2585,16 @@ $("codeForm").addEventListener("submit", function(e){
       if(errCode === "device_limit"){
         /* کد مصرف نشده و این خطا جزو تلاش ناموفق حساب نمی‌شود */
         setErr("errCode", REDEEM_ERRORS.device_limit);
+        return;
+      }
+      if(errCode === "invalid_phone"){
+        setErr("errPhone", REDEEM_ERRORS.invalid_phone);
+        $("phoneInput").focus();
+        return;
+      }
+      if(errCode === "invalid_email"){
+        setErr("errEmail", REDEEM_ERRORS.invalid_email);
+        $("emailInput").focus();
         return;
       }
       redeemFails++;
@@ -2198,7 +2614,14 @@ $("codeForm").addEventListener("submit", function(e){
       return;
     }
     state.sub = { plan: PLANS[data.plan] ? data.plan : state.period, expiresAt: expiresAt,
-                  sessionToken: typeof data.sessionToken === "string" ? data.sessionToken : "" };
+                  sessionToken: typeof data.sessionToken === "string" ? data.sessionToken : "",
+                  phone: typeof data.phone === "string" && data.phone ? data.phone : phone,
+                  email: typeof data.email === "string" && data.email ? data.email : email,
+                  name: typeof data.name === "string" ? data.name : "" };
+    if(typeof data.daysRemaining === "number") state.sub.daysRemaining = data.daysRemaining;
+    if(typeof data.aiUsedToday === "number") state.sub.aiUsedToday = data.aiUsedToday;
+    if(typeof data.aiLimit === "number") state.sub.aiLimit = data.aiLimit;
+    if(typeof data.aiRemaining === "number") state.sub.aiRemaining = data.aiRemaining;
     saveSub();
     $("codeInput").value = "";
     if(typeof data.devices === "number") deviceCount = data.devices;
@@ -2207,8 +2630,8 @@ $("codeForm").addEventListener("submit", function(e){
     syncPull();
     checkStatus();
     updateSuccessText();
-    showPro("success");
-    history.replaceState(null, "", "#activate");
+    showPro("account");
+    history.replaceState(null, "", "#account");
   });
 });
 
@@ -2227,7 +2650,13 @@ function restoreSub(){
     var sub = JSON.parse(raw);
     if(sub && sub.expiresAt && Date.parse(sub.expiresAt) > Date.now()){
       state.sub = { plan: PLANS[sub.plan] ? sub.plan : "monthly", expiresAt: sub.expiresAt,
-                    sessionToken: typeof sub.sessionToken === "string" ? sub.sessionToken : "" };
+                    sessionToken: typeof sub.sessionToken === "string" ? sub.sessionToken : "",
+                    phone: typeof sub.phone === "string" ? sub.phone : "",
+                    email: typeof sub.email === "string" ? sub.email : "",
+                    name: typeof sub.name === "string" ? sub.name : "" };
+      ["daysRemaining","aiUsedToday","aiLimit","aiRemaining"].forEach(function(k){
+        if(typeof sub[k] === "number") state.sub[k] = sub[k];
+      });
       state.pro = true;
     } else {
       clearSub();
@@ -2264,6 +2693,8 @@ function finishLogout(msg, goHome){
   state.pro = false;
   state.sub = null;
   deviceCount = null;
+  $("aiQuota").textContent = "";
+  document.body.classList.remove("view-account");
   clearSub();
   state.brand = null;
   $("brandActive").classList.remove("show");
@@ -2285,10 +2716,14 @@ function requestLogout(){
   var btn = $("logoutDeviceBtn");
   btn.disabled = true;
   btn.textContent = "در حال خروج…";
+  $("acctLogoutBtn").disabled = true;
+  $("acctLogoutBtn").textContent = "در حال خروج…";
   jsonpRequest("logout", {}, 20000, function(data, err){
     logoutBusy = false;
     btn.disabled = false;
     btn.textContent = "خروج از اشتراک در این دستگاه";
+    $("acctLogoutBtn").disabled = false;
+    $("acctLogoutBtn").textContent = "خروج از اشتراک در این دستگاه";
     if(err){
       /* خطای شبکه: بدون تأیید کاربر چیزی پاک نمی‌شود */
       showPro("success");
@@ -2310,30 +2745,40 @@ $("logoutConfirmNo").addEventListener("click", function(){
 /* بررسی نشست هنگام بارگذاری: تاریخ پایان و تعداد دستگاه‌ها از سرور به‌روز می‌شود؛
    اگر نشست این دستگاه پایان یافته باشد اشتراک محلی غیرفعال می‌شود.
    خطای شبکه (آفلاین) وضعیت محلی را دست‌نخورده نگه می‌دارد. */
-function checkStatus(){
-  if(!hasSession()) return;
+function checkStatus(done){
+  if(!hasSession()){ if(done) done(false); return; }
   jsonpRequest("status", {}, 20000, function(data, err){
-    if(err || !data || !state.sub) return;
+    if(err || !data || !state.sub){ if(done) done(false); return; }
     if(!data.ok){
       if(data.error === "unauthorized"){
         var inPro = document.body.classList.contains("view-pro");
         finishLogout("نشست این دستگاه پایان یافته یا اشتراک منقضی شده است؛ برای فعال‌سازی دوباره از بات کد تازه بگیر", false);
         if(inPro) showPro("code");
       }
+      if(done) done(false);
       return;
     }
     if(data.expiresAt && Date.parse(data.expiresAt) <= Date.now()){
       var inPro2 = document.body.classList.contains("view-pro");
       finishLogout("اشتراکت منقضی شده است؛ برای تمدید از بات تلگرام اقدام کن", false);
       if(inPro2) showPro("buy");
+      if(done) done(false);
       return;
     }
     if(data.expiresAt) state.sub.expiresAt = data.expiresAt;
     if(PLANS[data.plan]) state.sub.plan = data.plan;
+    if(typeof data.phone === "string" && data.phone) state.sub.phone = data.phone;
+    if(typeof data.email === "string" && data.email) state.sub.email = data.email;
+    if(typeof data.name === "string" && data.name) state.sub.name = data.name;
+    ["daysRemaining","aiUsedToday","aiLimit","aiRemaining"].forEach(function(k){
+      if(typeof data[k] === "number") state.sub[k] = data[k];
+    });
     saveSub();
     if(typeof data.devices === "number") deviceCount = data.devices;
     if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
     applyProUI();
+    renderAccount();
+    if(done) done(true);
   });
 }
 function applyProUI(){
@@ -2353,7 +2798,8 @@ function applyProUI(){
   if(state.pro){
     $("navAuth").innerHTML = '<span class="nav-user"><span class="pro-badge">حرفه‌ای فعال</span>'
       + '<span class="hide-m" style="color:var(--muted);font-size:.85rem">' + FA_NUM(daysLeft()) + ' روز مانده</span></span> '
-      + '<button class="btn btn-ghost btn-sm" type="button" id="logoutBtn">خروج</button>';
+      + '<a class="btn btn-primary btn-sm" href="#account">حساب من</a> '
+      + '<button class="btn btn-ghost btn-sm hide-m" type="button" id="logoutBtn">خروج</button>';
     $("logoutBtn").addEventListener("click", logout);
     $("proCta").textContent = "اشتراک حرفه‌ای تو فعال است";
     $("proCta").setAttribute("href", "#pro-tools");
@@ -2364,17 +2810,224 @@ function applyProUI(){
     $("proCta").textContent = "خرید اشتراک در تلگرام";
     $("proCta").setAttribute("href", "#buy");
   }
+  $("tabAccount").hidden = !state.pro;
+  renderAccount();
   renderCats();
   renderStyleChips();
   renderLibFilters();
   renderLib();
 }
 
+/* ---------- account panel (حساب من) ---------- */
+var AI_DAILY_LIMIT = 15;
+
+function normalizePhone(raw){
+  var s = String(raw || "")
+    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/[\s\-()]+/g, "");
+  if(s.indexOf("+98") === 0) s = "0" + s.slice(3);
+  else if(s.indexOf("0098") === 0) s = "0" + s.slice(4);
+  else if(/^98\d{10}$/.test(s)) s = "0" + s.slice(2);
+  return /^09\d{9}$/.test(s) ? s : "";
+}
+function validEmail(raw){
+  var s = String(raw || "").trim().toLowerCase();
+  return (s.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) ? s : "";
+}
+function aiUsage(){
+  var sub = state.sub || {};
+  var limit = (typeof sub.aiLimit === "number" && sub.aiLimit > 0) ? sub.aiLimit : AI_DAILY_LIMIT;
+  var used = (typeof sub.aiUsedToday === "number") ? sub.aiUsedToday : null;
+  var remaining = (typeof sub.aiRemaining === "number") ? sub.aiRemaining : null;
+  if(used === null && remaining !== null) used = Math.max(0, limit - remaining);
+  if(remaining === null && used !== null) remaining = Math.max(0, limit - used);
+  return { limit: limit, used: used, remaining: remaining };
+}
+function renderAccount(){
+  var sub = state.sub;
+  var usage = aiUsage();
+  if(state.pro){
+    $("aiQuota").textContent = usage.used !== null
+      ? "امروز " + FA_NUM(usage.used) + " از " + FA_NUM(usage.limit) + " بار استفاده شده"
+      : "سهمیه روزانه: " + FA_NUM(usage.limit) + " بار";
+  }
+  if(!sub) return;
+  var name = clean(sub.name || "");
+  $("acctName").textContent = name ? name : "حساب من";
+  $("acctAvatar").textContent = name ? name.charAt(0) : "پ";
+  $("acctSub").textContent = "اشتراک حرفه‌ای پرامپتینو · پلن " + PLANS[sub.plan].label;
+  $("acctPlanBadge").textContent = state.pro ? "حرفه‌ای فعال" : "اشتراک غیرفعال";
+  var days = (typeof sub.daysRemaining === "number") ? sub.daysRemaining : daysLeft();
+  $("acctDays").textContent = FA_NUM(days) + " روز";
+  $("acctExpires").textContent = "تاریخ پایان: " + faDate(sub.expiresAt);
+  $("acctAiUsed").textContent = (usage.used !== null ? FA_NUM(usage.used) : "—") + " از " + FA_NUM(usage.limit) + " بار";
+  $("acctAiBar").style.width = usage.used !== null
+    ? Math.min(100, Math.round(100 * usage.used / usage.limit)) + "%" : "0";
+  $("acctAiLeft").textContent = usage.remaining !== null
+    ? (usage.remaining > 0
+        ? "امروز " + FA_NUM(usage.remaining) + " بار دیگر می‌توانی از بهبود با هوش مصنوعی استفاده کنی"
+        : "سهمیه امروز تمام شده؛ فردا از نو شارژ می‌شود")
+    : "سهمیه روزانه هر اشتراک " + FA_NUM(usage.limit) + " بار است";
+  $("acctDevices").textContent = (deviceCount !== null ? FA_NUM(deviceCount) : "۱") + " از " + FA_NUM(deviceLimit);
+  $("acctPlan").textContent = PLANS[sub.plan].label;
+  $("acctPhone").textContent = sub.phone ? FA_NUM(sub.phone) : "ثبت نشده";
+  $("acctEmail").textContent = sub.email ? sub.email : "ثبت نشده";
+}
+
+function histCatTitle(h){
+  if(h.inputs && h.inputs.cat && CATS.some(function(c){ return c.id === h.inputs.cat; }))
+    return catById(h.inputs.cat).title;
+  var parts = String(h.title || "").split(" — ");
+  return parts.length > 1 ? parts[0] : "سایر";
+}
+function histDateLabel(h){
+  if(h.ts){
+    try {
+      return new Date(h.ts).toLocaleDateString("fa-IR", {day:"numeric", month:"long"})
+        + (h.time ? " · " + h.time : "");
+    } catch(e){}
+  }
+  return h.time || "";
+}
+var HIST_VARIANTS = [["pro","حرفه‌ای و کامل"],["short","کوتاه و سریع"],["creative","خلاقانه"]];
+
+function renderAccountHistory(){
+  var list = $("histPanelList");
+  if(!list) return;
+  /* فیلتر دسته از روی تاریخچه موجود */
+  var cats = ["همه دسته‌ها"];
+  promptHistory.forEach(function(h){
+    var c = histCatTitle(h);
+    if(cats.indexOf(c) === -1) cats.push(c);
+  });
+  var filterEl = $("histFilter");
+  var currentFilter = filterEl.value || "همه دسته‌ها";
+  if(cats.indexOf(currentFilter) === -1) currentFilter = "همه دسته‌ها";
+  filterEl.innerHTML = cats.map(function(c){
+    return '<option'+(c === currentFilter ? ' selected' : '')+'>'+esc(c)+'</option>';
+  }).join("");
+
+  if(!promptHistory.length){
+    list.innerHTML = '<div class="hist-empty"><b>هنوز پرامپتی نساخته‌ای</b>'
+      + 'هر پرامپتی که در پرامپت‌ساز بسازی، اینجا در حساب تو می‌ماند تا هر وقت خواستی دوباره ببینیش، کپی‌اش کنی یا از آن استفاده کنی.'
+      + '<br /><a class="btn btn-primary btn-sm" href="#builder">ساخت اولین پرامپت</a></div>';
+    return;
+  }
+  var q = normFa($("histSearch").value);
+  var rows = promptHistory.map(function(h, i){ return {h:h, i:i}; }).filter(function(r){
+    var okCat = currentFilter === "همه دسته‌ها" || histCatTitle(r.h) === currentFilter;
+    var hay = normFa(r.h.title + " " + histCatTitle(r.h) + " " + (r.h.prompts.pro || ""));
+    return okCat && (!q || hay.indexOf(q) !== -1);
+  });
+  if(!rows.length){
+    list.innerHTML = '<div class="hist-empty"><b>پرامپتی با این جست‌وجو پیدا نشد</b>'
+      + 'کلمه دیگری امتحان کن یا فیلتر دسته را روی «همه دسته‌ها» بگذار.</div>';
+    return;
+  }
+  list.innerHTML = rows.map(function(r){
+    var h = r.h;
+    return '<article class="hist-card">'
+      + '<div class="h-top"><span class="h-title">'+esc(h.title)+'</span>'
+      + '<span class="h-cat">'+esc(histCatTitle(h))+'</span>'
+      + '<span class="h-meta">'+esc(histDateLabel(h))+(h.q ? ' · کیفیت '+FA_NUM(h.q) : '')+'</span></div>'
+      + '<details><summary>مشاهده متن کامل هر سه نسخه</summary>'
+      + HIST_VARIANTS.map(function(v){
+          return '<div class="hist-variant"><h4>نسخه '+v[1]+'</h4><pre>'+esc(h.prompts[v[0]] || "")+'</pre>'
+            + '<button type="button" class="btn btn-ghost btn-sm" data-hcopy="'+r.i+':'+v[0]+'">کپی نسخه '+v[1]+'</button></div>';
+        }).join("")
+      + '</details>'
+      + '<div class="h-actions">'
+      + '<button type="button" class="btn btn-primary btn-sm" data-hreuse="'+r.i+'">استفاده دوباره</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" data-hcopy="'+r.i+':pro">کپی نسخه حرفه‌ای</button>'
+      + '<button type="button" class="btn btn-danger-ghost btn-sm" data-hdel="'+r.i+'">حذف</button>'
+      + '</div></article>';
+  }).join("");
+  Array.prototype.forEach.call(list.querySelectorAll("[data-hcopy]"), function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.dataset.hcopy.split(":");
+      var h = promptHistory[Number(parts[0])];
+      if(h) copyText(h.prompts[parts[1]] || "", "پرامپت کپی شد؛ بچسبونش توی چت‌باتت");
+    });
+  });
+  Array.prototype.forEach.call(list.querySelectorAll("[data-hreuse]"), function(btn){
+    btn.addEventListener("click", function(){
+      reuseHistoryItem(promptHistory[Number(btn.dataset.hreuse)]);
+    });
+  });
+  Array.prototype.forEach.call(list.querySelectorAll("[data-hdel]"), function(btn){
+    btn.addEventListener("click", function(){
+      promptHistory.splice(Number(btn.dataset.hdel), 1);
+      renderHistory();
+      renderAccountHistory();
+      persistAndSync();
+      toast("پرامپت از تاریخچه حذف شد");
+    });
+  });
+}
+
+function reuseHistoryItem(h){
+  if(!h) return;
+  if(h.inputs && h.inputs.cat && CATS.some(function(c){ return c.id === h.inputs.cat; })
+     && (!catById(h.inputs.cat).pro || state.pro)){
+    state.cat = h.inputs.cat;
+    if(TONES.concat(PRO_TONES).indexOf(h.inputs.tone) !== -1) state.tone = h.inputs.tone;
+    if(LENGTHS.indexOf(h.inputs.length) !== -1) state.length = h.inputs.length;
+    if(LANGS.indexOf(h.inputs.lang) !== -1) state.lang = h.inputs.lang;
+    if(COUNTS.concat(PRO_COUNTS).indexOf(h.inputs.count) !== -1) state.count = h.inputs.count;
+    renderCats();
+    renderFields();
+    var c = catById(state.cat);
+    c.fields.forEach(function(f){
+      var el = $("f_" + f.id);
+      if(el && h.inputs.v && typeof h.inputs.v[f.id] === "string") el.value = h.inputs.v[f.id];
+    });
+    if(h.inputs.goal && c.goals.indexOf(h.inputs.goal) !== -1) $("goal").value = h.inputs.goal;
+    renderStyleChips();
+  }
+  state.prompts = h.prompts;
+  state.variant = "pro";
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(t){
+    t.setAttribute("aria-selected", t.dataset.variant === "pro" ? "true" : "false");
+  });
+  if(h.q){
+    $("qualityBar").style.width = h.q + "%";
+    $("qualityNum").textContent = FA_NUM(h.q) + " از ۱۰۰";
+  }
+  if(h.bd) renderBreakdown(h.bd);
+  showHome("#builder");
+  showPrompt();
+  setTimeout(function(){
+    $("promptBox").scrollIntoView({behavior:"smooth", block:"center"});
+  }, 80);
+  toast("پرامپت در پرامپت‌ساز قرار گرفت؛ می‌توانی ویرایشش کنی یا کپی بگیری");
+}
+
+$("histSearch").addEventListener("input", renderAccountHistory);
+$("histFilter").addEventListener("change", renderAccountHistory);
+$("acctRefresh").addEventListener("click", function(){
+  $("acctStatusNote").textContent = "در حال به‌روزرسانی اطلاعات حساب…";
+  checkStatus(function(ok){
+    $("acctStatusNote").textContent = ok
+      ? "اطلاعات حساب به‌روز شد."
+      : "اتصال به سرور اشتراک برقرار نشد؛ اطلاعات نمایش‌داده‌شده آخرین وضعیت ذخیره‌شده روی این دستگاه است.";
+    renderAccount();
+    renderAccountHistory();
+  });
+});
+$("acctLogoutBtn").addEventListener("click", requestLogout);
+$("tabAccount").addEventListener("click", function(){
+  showPro("account");
+  history.replaceState(null, "", "#account");
+});
+
 /* ---------- routing ---------- */
 function paneForHash(hash){
   if(hash === "#buy" || hash === "#signup") return "buy";
   if(hash === "#activate" || hash === "#login")
     return state.pro && state.sub && state.sub.sessionToken ? "success" : "code";
+  if(hash === "#account")
+    return state.pro ? "account" : "code";
   return null;
 }
 document.addEventListener("click", function(e){
@@ -2431,7 +3084,7 @@ function applyDraft(){
 
 function buildUserData(forSync){
   var favIdx = Object.keys(favorites).slice(forSync ? -20 : -60);
-  var hist = promptHistory.slice(0, forSync ? 20 : 50).map(function(h){
+  var hist = promptHistory.slice(0, forSync ? 20 : 200).map(function(h){
     /* به‌جای متن بلند پرامپت، ورودی‌های ساختش ذخیره می‌شود تا روی دستگاه
        دیگر متن کامل هر سه نسخه دقیقاً بازسازی شود */
     var inp = null;
@@ -2444,9 +3097,9 @@ function buildUserData(forSync){
               length:h.inputs.length, lang:h.inputs.lang, count:h.inputs.count };
     }
     var item = { t: clipStr(h.title, forSync ? 50 : 90),
-                 p: inp && forSync ? "" : clipStr(h.prompts.pro, forSync ? 200 : 2400),
+                 p: inp ? "" : clipStr(h.prompts.pro, forSync ? 200 : 2400),
                  inp: inp,
-                 q: h.q || 0, time: h.time || "",
+                 q: h.q || 0, time: h.time || "", ts: h.ts || 0,
                  bd: h.bd ? h.bd.map(function(r){ return r.v; }) : null };
     if(!forSync && !inp){
       item.s = clipStr(h.prompts.short, 2400);
@@ -2547,7 +3200,7 @@ function applyUserData(data){
     });
   }
   if(Array.isArray(data.history)){
-    promptHistory = data.history.slice(0, 50).filter(function(h){ return h && (h.p || h.inp); }).map(function(h){
+    promptHistory = data.history.slice(0, 200).filter(function(h){ return h && (h.p || h.inp); }).map(function(h){
       var text = String(h.p || "");
       var labels = ["وضوح وظیفه","شناخت مخاطب","جزئیات و زمینه","شرایط و محدودیت","تنظیمات خروجی"];
       var prompts = { pro: text, short: h.s ? String(h.s) : text, creative: h.c ? String(h.c) : text };
@@ -2569,7 +3222,7 @@ function applyUserData(data){
         state.lang = keep.lang; state.count = keep.count;
       }
       return { title: String(h.t || "پرامپت ذخیره‌شده"), prompts: prompts, inputs: h.inp || null,
-               q: q, bd: bd, time: String(h.time || "") };
+               q: q, bd: bd, time: String(h.time || ""), ts: Number(h.ts) || 0 };
     });
   }
   var pr = data.prefs || {};
@@ -2588,6 +3241,7 @@ function applyUserData(data){
 
   fillBrandInputs();
   renderHistory();
+  renderAccountHistory();
   if(uiReady){
     renderCats(); renderStyleChips(); renderFields(); applyDraft();
     renderLibFilters(); renderLib(); setPeriod(state.period);
@@ -2668,7 +3322,7 @@ function syncPull(){
       var serverHist = {};
       (merged.history || []).forEach(function(h){ serverHist[histKey(h)] = true; });
       var localHist = (local.history || []).filter(function(h){ return !serverHist[histKey(h)]; });
-      if(localHist.length){ merged.history = (merged.history || []).concat(localHist).slice(0, 20); extras = true; }
+      if(localHist.length){ merged.history = (merged.history || []).concat(localHist).slice(0, 200); extras = true; }
       if(!merged.brand && local.brand){ merged.brand = local.brand; extras = true; }
       if(local.draft) merged.draft = local.draft;
       applyUserData(merged);
@@ -2735,6 +3389,7 @@ applyDraft();
 renderBreakdown(qualityBreakdown(collect()));
 setPeriod(state.period);
 applyProUI();
+renderAccountHistory();
 uiReady = true;
 syncPull();
 checkStatus();
