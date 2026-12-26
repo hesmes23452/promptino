@@ -1303,8 +1303,8 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
           <p style="color:var(--muted);margin:0 0 6px">رمز عبور لازم نیست. اول از بات کد ورود بگیر، بعد همان کد را اینجا وارد کن؛ اگر اولین بارت باشد، حسابت خودکار با همان حساب تلگرام ساخته می‌شود و اشتراکی که خریده باشی روی همین حساب فعال می‌شود.</p>
           <ol class="flow">
             <li><b>دکمه زیر را بزن</b> تا بات تلگرام پرامپتینو باز شود و دکمه «شروع» (Start) را بزن.</li>
-            <li><b>بات یک کد ورود ۶ رقمی</b> برایت می‌فرستد؛ کد یک‌بارمصرف است و ۱۰ دقیقه اعتبار دارد.</li>
-            <li><b>کد را اینجا وارد کن</b> تا وارد حسابت شوی؛ روی هر دستگاه دیگری هم با همین روش وارد می‌شوی (حداکثر ۲ دستگاه هم‌زمان).</li>
+            <li><b>بات یک کد ورود ۶ رقمی</b> برایت می‌فرستد؛ روی خود کد بزن تا کپی شود. کد یک‌بارمصرف است و ۱۰ دقیقه اعتبار دارد.</li>
+            <li><b>کد را اینجا بچسبان</b>؛ به محض کامل شدن ۶ رقم، خودکار وارد حسابت می‌شوی (حداکثر ۲ دستگاه هم‌زمان).</li>
           </ol>
           <a class="btn btn-tg" href="https://t.me/Promptino_Bot?start=login" target="_blank" rel="noopener" style="margin-top:18px">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
@@ -1314,7 +1314,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
             <div class="field">
               <label for="loginCode">کد ورود ۶ رقمی</label>
               <input id="loginCode" class="code-input login-code" type="text" inputmode="numeric" dir="ltr"
-                     maxlength="6" placeholder="------" aria-describedby="errLogin" autocomplete="one-time-code" />
+                     maxlength="12" placeholder="------" aria-describedby="errLogin" autocomplete="one-time-code" />
               <p class="field-err" id="errLogin"></p>
             </div>
             <button class="btn btn-primary" type="submit" id="loginBtn" style="width:100%">ورود به حساب</button>
@@ -4052,12 +4052,23 @@ function normalizeLoginCode(raw){
     .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
     .replace(/\D/g, "").slice(0, 6);
 }
+var lastAutoLoginCode = "";
 $("loginCode").addEventListener("input", function(){
   var v = normalizeLoginCode(this.value);
   if(this.value !== v) this.value = v;
+  if(v.length < 6){ lastAutoLoginCode = ""; return; }
+  /* به محض کامل شدن ۶ رقم (تایپ یا paste) خودکار وارد شو؛
+     همان کد دوبار خودکار فرستاده نمی‌شود تا بعد از خطا حلقه نشود. */
+  if(!loginBusy && v !== lastAutoLoginCode){
+    lastAutoLoginCode = v;
+    attemptLogin();
+  }
 });
 $("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
+  attemptLogin();
+});
+function attemptLogin(){
   if(loginBusy) return;
   var now = Date.now();
   if(now < loginLockedUntil){
@@ -4083,6 +4094,10 @@ $("loginForm").addEventListener("submit", function(e){
     btn.textContent = "ورود به حساب";
     if(err || !data || !data.ok || typeof data.sessionToken !== "string" || !data.sessionToken){
       var errCode = err || (data && data.error);
+      /* متن کد انتخاب شود تا کاربر با تایپ یا paste کد تازه، راحت جایگزینش کند. */
+      var codeInput = $("loginCode");
+      codeInput.focus();
+      if(codeInput.select) codeInput.select();
       if(errCode === "device_limit"){ setErr("errLogin", LOGIN_ERRORS.device_limit); return; }
       loginFails++;
       if(loginFails >= 5){
@@ -4107,7 +4122,7 @@ $("loginForm").addEventListener("submit", function(e){
     showPro("account");
     history.replaceState(null, "", "#account");
   });
-});
+}
 
 /* --- بررسی وضعیت حساب و اشتراک از سرور ---
    خطای شبکه وضعیت محلی را دست‌نخورده نگه می‌دارد؛ نشست مرده یعنی خروج و ورود دوباره.
