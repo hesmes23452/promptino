@@ -252,6 +252,14 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:.93rem}
   .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
   .foot-in .spacer{flex:1}
+  .foot-copy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+    display:flex;gap:4px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .foot-copy p{margin:0}
+  .copy-line b{color:var(--ink)}
+  .copy-tag{color:var(--accent);font-weight:700;font-size:.9rem;white-space:nowrap}
+  @media (max-width:640px){
+    .foot-copy{justify-content:center;text-align:center}
+  }
 
   /* share */
   .share-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -1095,8 +1103,20 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <a class="nav-link" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
       <a class="nav-link" href="#faq">پرسش‌ها</a>
     </div>
+    <div class="foot-copy">
+      <p class="copy-line">© <span id="copyrightYear">۲۰۲۵–۲۰۲۶</span> <b>پرامپتینو</b> — تمامی حقوق محفوظ است</p>
+      <p class="copy-tag">پرامپت حرفه‌ای، بدون دردسر ✨</p>
+    </div>
   </div>
 </footer>
+<script>
+(function(){
+  var y = new Date().getFullYear();
+  var fa = function(n){ return String(n).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }); };
+  var el = document.getElementById("copyrightYear");
+  if (el) el.textContent = y > 2025 ? fa(2025) + "–" + fa(y) : fa(2025);
+})();
+</script>
 </div><!-- /homeView -->
 
 <!-- ============ ACCOUNT: TELEGRAM LOGIN / BUY / PANEL ============ -->
