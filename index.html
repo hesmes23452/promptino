@@ -566,6 +566,21 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .admin-empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;
     padding:18px;text-align:center;margin:0}
   .lib-card .tag.new-tag{background:var(--accent);color:var(--accent-ink)}
+  .lib-card .tag.access-free{background:var(--accent-soft);color:var(--accent)}
+  .lib-card .tag.access-both{background:var(--accent);color:var(--accent-ink)}
+  .lib-card .tag.access-pro{background:var(--amber);color:#2a1a02}
+  .access-field{border:none;margin:0 0 16px;padding:0;min-width:0}
+  .access-field legend{font-weight:700;font-size:.95rem;margin-bottom:7px;padding:0}
+  .access-field legend .req{color:var(--danger)}
+  .access-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .access-opt{display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--line);
+    border-radius:14px;padding:12px 13px;cursor:pointer;background:var(--surface);min-height:44px}
+  .access-opt input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+  .access-opt b{display:block;font-weight:900}
+  .access-opt small{display:block;color:var(--muted);font-size:.84rem;line-height:1.8;margin-top:2px}
+  .access-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .access-opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:640px){.access-opts{grid-template-columns:minmax(0,1fr)}}
   @media (max-width:560px){
     .admin-box{padding:15px}
     .admin-actions .btn{flex:1 1 auto}
@@ -1090,7 +1105,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   <div class="wrap">
     <div class="sec-head">
       <h2>کتابخانه پرامپت‌های آماده</h2>
-      <p><span id="libTotalCount">۴۰</span> پرامپت حرفه‌ای با نقش، زمینه، دستور دقیق، قالب خروجی، معیار کیفیت و خودارزیابی، سؤال‌های تکمیلی و جای خالی‌های [متغیر] روشن؛ برای هرکدام سطح، کاربرد و مثال ورودی و خروجی گذاشتیم. کپی کن یا مستقیم بفرستش توی پرامپت‌ساز و جای خالی‌ها رو با اطلاعات خودت پر کن. پرامپت‌های طلایی با برچسب «حرفه‌ای» فقط برای مشترک‌ها بازن.</p>
+      <p><span id="libTotalCount">۴۰</span> پرامپت حرفه‌ای با نقش، زمینه، دستور دقیق، قالب خروجی، معیار کیفیت و خودارزیابی، سؤال‌های تکمیلی و جای خالی‌های [متغیر] روشن؛ برای هرکدام سطح، کاربرد و مثال ورودی و خروجی گذاشتیم. کپی کن یا مستقیم بفرستش توی پرامپت‌ساز و جای خالی‌ها رو با اطلاعات خودت پر کن. پرامپت‌های با برچسب «حرفه‌ای» یا «اشتراکی» فقط برای مشترک‌ها بازن؛ برچسب «رایگان» و «هر دو» یعنی متن کامل برای همه، مهمان و مشترک، باز است.</p>
     </div>
     <div class="lib-tools">
       <div class="search">
@@ -1420,21 +1435,30 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
                   <label for="adminDesc">توضیح کوتاه <span class="opt">(روی کارت کتابخانه نمایش داده می‌شود)</span></label>
                   <input id="adminDesc" type="text" maxlength="500" placeholder="مثلاً: کپشنی که مخاطب را نگه دارد و به خرید برساند" />
                 </div>
-                <div class="grid2">
-                  <div class="field">
-                    <label for="adminCategory">دسته‌بندی <span class="req">*</span></label>
-                    <input id="adminCategory" type="text" maxlength="80" list="adminCatList"
-                           placeholder="از دسته‌های موجود انتخاب کن یا دسته تازه بنویس" />
-                    <datalist id="adminCatList"></datalist>
-                  </div>
-                  <div class="field">
-                    <label for="adminPro">نوع پرامپت</label>
-                    <select id="adminPro">
-                      <option value="0">رایگان (برای همه باز است)</option>
-                      <option value="1">حرفه‌ای (فقط مشترک‌ها)</option>
-                    </select>
-                  </div>
+                <div class="field">
+                  <label for="adminCategory">دسته‌بندی <span class="req">*</span></label>
+                  <input id="adminCategory" type="text" maxlength="80" list="adminCatList"
+                         placeholder="از دسته‌های موجود انتخاب کن یا دسته تازه بنویس" />
+                  <datalist id="adminCatList"></datalist>
                 </div>
+                <fieldset class="field access-field">
+                  <legend>دسترسی پرامپت <span class="req">*</span></legend>
+                  <div class="access-opts">
+                    <label class="access-opt">
+                      <input type="radio" name="adminAccess" value="free" checked />
+                      <span><b>رایگان</b><small>مهمان و کاربر بدون اشتراک می‌بینند و استفاده می‌کنند؛ مشترک هم دسترسی دارد.</small></span>
+                    </label>
+                    <label class="access-opt">
+                      <input type="radio" name="adminAccess" value="pro" />
+                      <span><b>اشتراکی</b><small>فقط مشترک فعال (و مدیر) متن کامل را می‌گیرند؛ بقیه قفل می‌بینند.</small></span>
+                    </label>
+                    <label class="access-opt">
+                      <input type="radio" name="adminAccess" value="both" />
+                      <span><b>هر دو</b><small>همه، مهمان و مشترک، متن کامل را می‌گیرند.</small></span>
+                    </label>
+                  </div>
+                  <p class="admin-hint">«رایگان» و «هر دو» از نظر دسترسی هر دو برای همه بازند و مشترک از پرامپت رایگان محروم نمی‌شود؛ تفاوت این دو فقط برچسب روی کارت کتابخانه است.</p>
+                </fieldset>
                 <div class="field">
                   <label for="adminText">متن کامل پرامپت <span class="req">*</span></label>
                   <textarea id="adminText" rows="7" placeholder="متن آماده کپی پرامپت را اینجا بنویس؛ جای خالی‌ها را با [متغیر] مشخص کن."></textarea>
@@ -2959,22 +2983,31 @@ function allLibItems(){
   serverLib.forEach(function(item){ out.push({item:item, key:"srv:" + item.srvId}); });
   return out;
 }
-/* پرامپت حرفه‌ای سرور بدون متن (غیرمشترک) قفل است؛ مدیر و مشترک متن را دارند */
+/* دسترسی سه‌حالته پرامپت‌های مدیر: free (رایگان)، pro (اشتراکی)، both
+   (هر دو). «رایگان» و «هر دو» هر دو برای همه بازند و تفاوتشان فقط برچسب
+   است؛ فقط اشتراکی قفل می‌شود. سرور قدیمی access نمی‌فرستد و از روی pro
+   خوانده می‌شود (حرفه‌ای قدیمی = اشتراکی، رایگان قدیمی = رایگان). */
+var ACCESS_LABELS = {free:"رایگان", pro:"اشتراکی", both:"هر دو"};
+function itemAccess(item){
+  if(item.access === "free" || item.access === "pro" || item.access === "both")
+    return item.access;
+  return item.pro ? "pro" : "free";
+}
+/* پرامپت اشتراکی سرور بدون متن (غیرمشترک) قفل است؛ مدیر و مشترک متن را دارند */
 function isLibLocked(item){
-  if(item.srvId) return !item.text || (item.pro && !state.pro && !state.isAdmin);
+  if(item.srvId) return !item.text || (itemAccess(item) === "pro" && !state.pro && !state.isAdmin);
   return item.pro && !state.pro;
 }
 function renderLibFilters(){
-  var cats = ["همه", "رایگان"];
+  var cats = ["همه", "رایگان", "اشتراکی", "هر دو"];
   allLibItems().forEach(function(e){
     if(cats.indexOf(e.item.cat) === -1) cats.push(e.item.cat);
   });
-  cats.push("ویژه حرفه‌ای");
   if(cats.indexOf(state.libFilter) === -1) state.libFilter = "همه";
   var countEl = $("libTotalCount");
   if(countEl) countEl.textContent = FA_NUM(LIB.length + serverLib.length);
   $("libFilters").innerHTML = cats.map(function(c){
-    var locked = c === "ویژه حرفه‌ای" && !state.pro && !state.isAdmin;
+    var locked = c === "اشتراکی" && !state.pro && !state.isAdmin;
     return '<button type="button" class="chip'+(locked?' locked':'')+'" data-v="'+esc(c)+'" aria-pressed="'+(state.libFilter===c)+'">'
       + (locked ? LOCK_SVG : '') + esc(c) + '</button>';
   }).join("");
@@ -3011,9 +3044,13 @@ function renderLib(){
   var q = normFa($("libSearch").value);
   var entries = allLibItems().filter(function(e){
     var item = e.item;
+    var acc = itemAccess(item);
+    /* فیلتر «رایگان» هرچه بدون اشتراک باز است (رایگان + هر دو) را نشان
+       می‌دهد، «اشتراکی» فقط قفل‌ها و «هر دو» فقط برچسب هر دو را. */
     var okCat = state.libFilter === "همه"
-      || (state.libFilter === "ویژه حرفه‌ای" ? !!item.pro
-        : state.libFilter === "رایگان" ? !item.pro
+      || (state.libFilter === "اشتراکی" ? acc === "pro"
+        : state.libFilter === "رایگان" ? acc !== "pro"
+        : state.libFilter === "هر دو" ? acc === "both"
         : item.cat === state.libFilter);
     var haystack = isLibLocked(item)
       ? normFa(item.title + " " + item.cat + " " + (item.use || "") + " " + (item.level || ""))
@@ -3029,26 +3066,31 @@ function renderLib(){
     var item = e.item;
     var locked = isLibLocked(item);
     var fav = !!favorites[e.key];
+    var acc = itemAccess(item);
     var lockCta;
     if(!item.srvId){
       lockCta = '<a class="btn btn-primary btn-sm" href="#buy">' + LOCK_SVG + ' خرید اشتراک حرفه‌ای</a>';
-    } else if(item.pro && !isLoggedIn()){
+    } else if(acc === "pro" && !isLoggedIn()){
       lockCta = '<a class="btn btn-primary btn-sm" href="#login">' + LOCK_SVG + ' ورود و خرید اشتراک</a>';
-    } else if(item.pro){
+    } else if(acc === "pro"){
       lockCta = '<a class="btn btn-primary btn-sm" href="#buy">' + LOCK_SVG + ' خرید اشتراک حرفه‌ای</a>';
     } else {
       lockCta = '<a class="btn btn-primary btn-sm" href="#login">' + LOCK_SVG + ' ورود با تلگرام</a>';
     }
-    return '<article class="lib-card'+(item.pro?' pro-card':'')+(locked?' locked':'')+'">'
-      + '<div class="tag-row"><span class="tag'+(item.pro?' pro-tag':'')+'">'+(item.pro ? 'حرفه‌ای · ' : '')+esc(item.cat)+'</span>'
+    return '<article class="lib-card'+(acc === "pro"?' pro-card':'')+(locked?' locked':'')+'">'
+      + '<div class="tag-row"><span class="tag'+(!item.srvId && item.pro?' pro-tag':'')+'">'
+      + (!item.srvId && item.pro ? 'حرفه‌ای · ' : '')+esc(item.cat)+'</span>'
+      + (item.srvId ? '<span class="tag access-tag access-'+acc+'">'+ACCESS_LABELS[acc]+'</span>' : '')
       + (item.isNew ? '<span class="tag new-tag">جدید</span>' : '')
       + (item.level ? '<span class="tag level-tag">سطح: '+esc(item.level)+'</span>' : '') + '</div>'
       + '<h3>'+esc(item.title)+'</h3>'
       + (item.use ? '<p class="lib-use">'+esc(item.use)+'</p>' : '')
       + (locked
           ? '<p class="lib-text" aria-hidden="true">'
-            + (item.pro
-                ? 'این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش، همراه مثال ورودی و خروجی، بعد از فعال‌سازی اشتراک نمایش داده می‌شود.'
+            + (acc === "pro"
+                ? (item.srvId
+                    ? 'این پرامپت اشتراکی است و متن کاملش بعد از فعال‌سازی اشتراک نمایش داده می‌شود.'
+                    : 'این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش، همراه مثال ورودی و خروجی، بعد از فعال‌سازی اشتراک نمایش داده می‌شود.')
                 : 'متن این پرامپت بعد از ورود با حساب تلگرام نمایش داده می‌شود.')
             + '</p>'
           : '<p class="lib-text">'+esc(item.text)+'</p>'
@@ -4537,12 +4579,16 @@ $("acctRefresh").addEventListener("click", function(){
 /* ---------- مدیریت: قیمت اشتراک و کتابخانه (فقط مدیر) ----------
    قرارداد سرور (Apps Script با JSONP و همان PROMPTINO_API_URL):
    - action=config[&token] -> {ok, priceToman, isAdmin,
-       library:[{id,title,desc,category,pro,isNew,text?}]}
-     متن کامل پرامپت حرفه‌ای فقط برای مشترک فعال یا مدیر می‌آید.
+       library:[{id,title,desc,category,access,pro,isNew,text?}]}
+     access سه‌حالته است: free (رایگان)، pro (اشتراکی)، both (هر دو)؛
+     متن «رایگان» و «هر دو» برای همه و متن «اشتراکی» فقط برای مشترک
+     فعال یا مدیر می‌آید. سرور قدیمی access ندارد و از pro خوانده می‌شود.
    - action=admin_list&token -> {ok, priceToman, library:[همه با text کامل]} (فقط مدیر)
    - action=admin_set_price&token&price -> {ok, priceToman}
-   - action=admin_add_prompt&token&title&desc&category&pro(0/1)&text -> {ok, prompt}
-   - action=admin_update_prompt&token&id&title&desc&category&pro&text -> {ok, prompt}
+   - action=admin_add_prompt&token&title&desc&category&access&pro(0/1)&text -> {ok, prompt}
+   - action=admin_update_prompt&token&id&title&desc&category&access&pro&text -> {ok, prompt}
+     pro همراه access فرستاده می‌شود تا سرور قدیمی (قبل از Deploy نسخه
+     تازه) هم خراب نشود؛ «هر دو» آنجا موقتاً مثل رایگان ذخیره می‌شود.
    - action=admin_delete_prompt&token&id -> {ok}
    خطاها: unauthorized | forbidden | invalid | not_found
    پاسخ login و status هم isAdmin دارد. هیچ کلیدی در سایت نیست؛ مدیر بودن
@@ -4572,12 +4618,16 @@ function normalizeServerPrompt(p){
     ? String(p.id).slice(0, 80) : "";
   var title = clean(p.title).slice(0, 200);
   if(!id || !title) return null;
+  var access = (p.access === "free" || p.access === "pro" || p.access === "both")
+    ? p.access
+    : (p.pro === true || p.pro === 1 || p.pro === "1" ? "pro" : "free");
   return {
     srvId: id,
     title: title,
     use: clean(p.desc).slice(0, 500),
     cat: clean(p.category).slice(0, 80) || "عمومی",
-    pro: p.pro === true || p.pro === 1 || p.pro === "1",
+    access: access,
+    pro: access === "pro",
     isNew: p.isNew === true || p.isNew === 1 || p.isNew === "1",
     level: "",
     text: typeof p.text === "string"
@@ -4670,7 +4720,7 @@ function renderAdminList(){
   box.innerHTML = items.map(function(item){
     return '<div class="admin-item"><div class="admin-item-main">'
       + '<b>' + esc(item.title) + '</b>'
-      + '<span class="admin-item-meta">' + esc(item.cat) + ' · ' + (item.pro ? 'حرفه‌ای' : 'رایگان') + '</span>'
+      + '<span class="admin-item-meta">' + esc(item.cat) + ' · دسترسی: ' + ACCESS_LABELS[itemAccess(item)] + '</span>'
       + (item.use ? '<span class="admin-item-desc">' + esc(item.use) + '</span>' : '')
       + '</div><div class="admin-item-actions">'
       + '<button type="button" class="btn btn-ghost btn-sm" data-admin-edit="' + esc(item.srvId) + '">ویرایش</button>'
@@ -4689,13 +4739,24 @@ function findAdminItem(id){
   for(var i = 0; i < items.length; i++) if(items[i].srvId === id) return items[i];
   return null;
 }
+function getAdminAccess(){
+  var checked = document.querySelector('input[name="adminAccess"]:checked');
+  var v = checked ? checked.value : "free";
+  return (v === "free" || v === "pro" || v === "both") ? v : "free";
+}
+function setAdminAccess(access){
+  var v = (access === "pro" || access === "both") ? access : "free";
+  Array.prototype.forEach.call(
+    document.querySelectorAll('input[name="adminAccess"]'),
+    function(radio){ radio.checked = radio.value === v; });
+}
 function resetAdminPromptForm(){
   adminEditingId = null;
   if(!$("adminPromptForm")) return;
   $("adminTitle").value = "";
   $("adminDesc").value = "";
   $("adminCategory").value = "";
-  $("adminPro").value = "0";
+  setAdminAccess("free");
   $("adminText").value = "";
   $("adminPromptFormTitle").textContent = "افزودن پرامپت به کتابخانه";
   $("adminPromptSave").textContent = "افزودن پرامپت به کتابخانه";
@@ -4714,7 +4775,7 @@ function startEditAdminPrompt(id){
   $("adminTitle").value = item.title;
   $("adminDesc").value = item.use || "";
   $("adminCategory").value = item.cat;
-  $("adminPro").value = item.pro ? "1" : "0";
+  setAdminAccess(itemAccess(item));
   $("adminText").value = item.text;
   $("adminPromptFormTitle").textContent = "ویرایش پرامپت «" + item.title + "»";
   $("adminPromptSave").textContent = "ذخیره ویرایش";
@@ -4739,6 +4800,9 @@ function setAdminBusy(busy){
   adminBusy = busy;
   ["adminPriceSave", "adminPromptSave", "adminPromptCancel", "adminRefreshBtn"]
     .forEach(function(id){ var el = $(id); if(el) el.disabled = busy; });
+  Array.prototype.forEach.call(
+    document.querySelectorAll('input[name="adminAccess"]'),
+    function(radio){ radio.disabled = busy; });
 }
 /* خطای دسترسی در عملیات مدیریت: نشست مرده یعنی ورود دوباره،
    forbidden یعنی این حساب دیگر مدیر نیست و بخش مدیریت پنهان می‌شود */
@@ -4826,7 +4890,8 @@ $("adminPromptForm").addEventListener("submit", function(e){
   var title = clean($("adminTitle").value).slice(0, 200);
   var desc = clean($("adminDesc").value).slice(0, 500);
   var category = clean($("adminCategory").value).slice(0, 80);
-  var pro = $("adminPro").value === "1" ? 1 : 0;
+  var access = getAdminAccess();
+  var pro = access === "pro" ? 1 : 0;
   var text = $("adminText").value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
   if(!title || !category || !text){
     setAdminMsg("adminPromptMsg",
@@ -4837,7 +4902,7 @@ $("adminPromptForm").addEventListener("submit", function(e){
   var params = {
     action: editing ? "admin_update_prompt" : "admin_add_prompt",
     token: state.account.token,
-    title: title, desc: desc, category: category, pro: pro, text: text
+    title: title, desc: desc, category: category, access: access, pro: pro, text: text
   };
   if(editing) params.id = editing;
   setAdminBusy(true);
@@ -4851,6 +4916,12 @@ $("adminPromptForm").addEventListener("submit", function(e){
     }
     var saved = normalizeServerPrompt(data.prompt);
     if(saved){
+      /* سرور قدیمی access برنمی‌گرداند؛ انتخاب مدیر (مثلاً «هر دو») در
+         همین نشست روی کارت بماند تا Deploy نسخه تازه سرور انجام شود. */
+      if(!data.prompt || !data.prompt.access){
+        saved.access = access;
+        saved.pro = access === "pro";
+      }
       if(!saved.text) saved.text = text;
       upsertServerPrompt(saved);
     }
