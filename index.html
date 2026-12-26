@@ -253,6 +253,38 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
   .foot-in .spacer{flex:1}
 
+  /* share */
+  .share-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .share-btn-nav{background:var(--accent-soft);color:var(--accent)}
+  .share-btn-nav:hover{filter:brightness(.97)}
+  .share-btn-foot{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+  .share-btn-foot:hover{border-color:var(--accent);color:var(--accent)}
+  .share-pop{position:fixed;z-index:70;width:min(280px,calc(100vw - 24px));background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:10px}
+  .share-pop[hidden]{display:none}
+  .share-pop h3{margin:4px 10px 2px;font-size:1rem;font-weight:900;color:var(--ink)}
+  .share-pop .share-sub{margin:0 10px 10px;font-size:.86rem;color:var(--muted);line-height:1.7}
+  .share-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:none;border:none;
+    border-radius:12px;padding:10px;color:var(--ink);font-weight:800;font-size:.98rem;text-decoration:none;min-height:52px}
+  .share-row:hover,.share-row:focus-visible{background:var(--surface2)}
+  .share-row .ic{width:38px;height:38px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+  .share-row .ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .share-row .ic.native{background:var(--accent);color:var(--accent-ink)}
+  .share-row .ic.tg{background:#229ed9}
+  .share-row .ic.wa{background:#1faa55}
+  .share-row .ic.copy{background:var(--surface2);color:var(--muted)}
+  .share-row small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;line-height:1.55}
+
+  /* popular topics */
+  .topics{padding:6px 0 22px;margin-bottom:20px;border-bottom:1px dashed var(--line)}
+  .topics h2{margin:0 0 6px;font-size:1.12rem;font-weight:900;color:var(--ink)}
+  .topics p{margin:0 0 14px;font-size:.93rem}
+  .topic-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .topic-links a{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:10px 18px;min-height:46px;color:var(--ink);font-weight:800;font-size:.95rem;text-decoration:none}
+  .topic-links a:hover{border-color:var(--accent);color:var(--accent)}
+  .topic-links a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.65}
+
   .toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);
     font-weight:800;padding:13px 24px;border-radius:999px;box-shadow:var(--shadow);z-index:60;
@@ -436,6 +468,24 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
     background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width .5s ease}
   .acct-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
   .acct-note{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+
+  /* referral (دعوت دوستان) */
+  .acct-ref{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+  .acct-ref h3{margin:0 0 6px;font-size:1.18rem;font-weight:900}
+  .acct-ref .ref-desc{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .ref-box{background:var(--accent-soft);border-radius:16px;padding:18px}
+  .ref-count{font-weight:900;margin-bottom:14px}
+  .ref-count b{color:var(--accent);font-size:1.35rem}
+  .ref-link-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+  .ref-link{flex:1 1 240px;min-width:0;background:var(--surface);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;color:var(--ink);font-size:.92rem;text-align:left}
+  .ref-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .ref-soon{color:var(--muted);margin:0;border:1.5px dashed var(--line);border-radius:16px;
+    padding:18px;text-align:center}
+  .ref-soon b{color:var(--ink);display:block;margin-bottom:4px}
+  @media (max-width:560px){
+    .ref-link-row .btn,.ref-actions .btn{flex:1 1 auto}
+  }
   .login-code{font-size:1.55rem;letter-spacing:.42em;text-indent:.42em;padding-top:14px;padding-bottom:14px}
   .status-box{border-radius:16px;padding:18px;margin-bottom:18px;background:var(--accent-soft)}
   .status-box.warn{background:var(--amber-soft)}
@@ -576,6 +626,10 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
       <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
     </button>
+    <button class="btn btn-sm share-btn share-btn-nav" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      برای دوستت بفرست
+    </button>
     <span class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden><span class="dot"></span><span id="syncStatusText"></span></span>
     <span id="navAuth">
       <a class="btn btn-ghost btn-sm hide-m" href="#login">ورود با تلگرام</a>
@@ -700,6 +754,10 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
         <div class="out-actions">
           <button class="btn btn-copy" id="copyBtn" type="button" disabled>کپی پرامپت</button>
           <button class="btn btn-panel" id="downloadBtn" type="button" disabled>دانلود فایل متنی</button>
+          <button class="btn btn-panel share-btn" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+            برای دوستت بفرست
+          </button>
         </div>
         <div class="ai-panel" id="aiPanel">
           <div class="ai-head"><b>بهبود با هوش مصنوعی واقعی</b><span class="pro-badge" data-pro-badge>حرفه‌ای</span><span class="ai-quota" id="aiQuota"></span></div>
@@ -931,7 +989,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <div class="plan pro">
         <span class="badge">پرداخت در تلگرام</span>
         <h3>حرفه‌ای</h3>
-        <p class="price"><span id="proPrice">۴۰٬۰۰۰ تومان</span> <small id="proPeriod">/ ماهانه</small></p>
+        <p class="price"><span id="proPrice">۴۹٬۰۰۰ تومان</span> <small id="proPeriod">/ ماهانه</small></p>
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>همه امکانات نسخه رایگان، بدون تبلیغ</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه: رزومه و مصاحبه، یوتیوب، فروش و مذاکره، برنامه‌نویسی</li>
@@ -961,7 +1019,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <details><summary>اشتراک حرفه‌ای چه چیزهایی را باز می‌کند؟</summary>
         <div class="a">بهبود پرامپت با هوش مصنوعی واقعی (روزانه تا ۱۵ بار)، چهار دسته‌بندی ویژه، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل، کتابخانه ویژه، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
       <details><summary>خرید اشتراک چطور انجام می‌شود؟</summary>
-        <div class="a">اشتراک فقط ماهانه و <b>۴۰ هزار تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، اشتراک روی حساب تلگرامت آماده می‌شود؛ در بخش «ورود با تلگرام» همین سایت با کد یک‌بارمصرف بات وارد می‌شوی و اشتراکت فعال می‌شود. هر حساب در هر لحظه فقط یک اشتراک دارد. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
+        <div class="a">اشتراک فقط ماهانه و <b>۴۹٬۰۰۰ تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، اشتراک روی حساب تلگرامت آماده می‌شود؛ در بخش «ورود با تلگرام» همین سایت با کد یک‌بارمصرف بات وارد می‌شوی و اشتراکت فعال می‌شود. هر حساب در هر لحظه فقط یک اشتراک دارد. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
       <details><summary>مدت اشتراک از کی شروع می‌شود؟</summary>
         <div class="a">از اولین ورودت به سایت بعد از تأیید رسید، نه از زمان خرید. پس اگر چند روز بعد از خرید وارد شوی، چیزی از اشتراک یک‌ماهه‌ات کم نمی‌شود.</div></details>
       <details><summary>دستگاهم عوض شد یا اشتراکم تمام شد؛ چه کار کنم؟</summary>
@@ -982,11 +1040,27 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
 </div>
 
 <footer>
-  <div class="wrap foot-in">
-    <span><b>پرامپتینو</b> — پرامپت حرفه‌ای فارسی، در یک دقیقه.</span>
-    <span class="spacer"></span>
-    <a class="nav-link" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
-    <a class="nav-link" href="#faq">پرسش‌ها</a>
+  <div class="wrap">
+    <div class="topics">
+      <h2>موضوع‌های محبوب</h2>
+      <p>برای هر موضوع یک صفحه‌ی آماده داریم؛ با مثال و راهنمای قدم‌به‌قدم:</p>
+      <ul class="topic-links">
+        <li><a href="instagram-caption.html">پرامپت کپشن اینستاگرام<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
+        <li><a href="reels.html">پرامپت سناریوی ریلز<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
+        <li><a href="product-ad.html">پرامپت تبلیغ محصول<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
+        <li><a href="resume.html">پرامپت رزومه و مصاحبه<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="foot-in">
+      <span><b>پرامپتینو</b> — پرامپت حرفه‌ای فارسی، در یک دقیقه.</span>
+      <span class="spacer"></span>
+      <button class="btn btn-sm share-btn share-btn-foot" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        برای دوستت بفرست
+      </button>
+      <a class="nav-link" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
+      <a class="nav-link" href="#faq">پرسش‌ها</a>
+    </div>
   </div>
 </footer>
 </div><!-- /homeView -->
@@ -1092,7 +1166,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
             <div class="acct-tile">
               <div class="t-label">پلن اشتراک</div>
               <div class="t-value" id="acctPlan">—</div>
-              <div class="t-sub" id="acctPlanSub">اشتراک فقط ماهانه و ۴۰ هزار تومان است</div>
+              <div class="t-sub" id="acctPlanSub">اشتراک فقط ماهانه و ۴۹٬۰۰۰ تومان است</div>
             </div>
           </div>
           <div class="acct-actions">
@@ -1107,6 +1181,25 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
             <button class="btn btn-ghost btn-sm" type="button" id="logoutConfirmNo">لغو</button>
           </div>
           <p class="acct-note" id="acctStatusNote" role="status" aria-live="polite"></p>
+
+          <div class="acct-ref" id="acctRef">
+            <h3>دعوت دوستان</h3>
+            <p class="ref-desc" id="refDesc">با هر معرفی موفق، ۴ روز اشتراک رایگان می‌گیری؛ کافی است دوستت با لینک دعوت تو وارد سایت شود و اولین بار با تلگرام لاگین کند. اگر اشتراکت فعال باشد، ۴ روز به پایانش اضافه می‌شود؛ اگر اشتراک نداشته باشی، برایت ذخیره می‌شود و از اولین ورود بعدی‌ات شروع می‌شود.</p>
+            <div class="ref-box" id="refBox" hidden>
+              <div class="ref-count">معرفی‌های موفق تو: <b id="refCount">۰</b></div>
+              <div class="ref-link-row">
+                <input id="refLink" class="ref-link mono" dir="ltr" type="text" readonly
+                       aria-label="لینک دعوت اختصاصی تو" />
+                <button class="btn btn-ghost btn-sm" type="button" id="refCopyBtn">کپی لینک دعوت</button>
+              </div>
+              <div class="ref-actions">
+                <button class="btn btn-primary btn-sm" type="button" id="refShareBtn">اشتراک‌گذاری لینک دعوت</button>
+                <a class="btn btn-ghost btn-sm" id="refTelegram" target="_blank" rel="noopener">ارسال در تلگرام</a>
+                <a class="btn btn-ghost btn-sm" id="refWhatsapp" target="_blank" rel="noopener">ارسال در واتساپ</a>
+              </div>
+            </div>
+            <p class="ref-soon" id="refSoon"><b>دعوت دوستان به‌زودی فعال می‌شود</b>لینک دعوت اختصاصی‌ات اینجا می‌آید تا با هر معرفی موفق، ۴ روز اشتراک رایگان بگیری.</p>
+          </div>
 
           <div class="acct-hist">
             <h3>پرامپت‌های ساخته‌شده من</h3>
@@ -1125,6 +1218,29 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       </div>
     </div>
   </div>
+</div>
+
+<div class="share-pop" id="sharePop" role="dialog" aria-label="اشتراک‌گذاری پرامپتینو" hidden>
+  <h3>برای دوستت بفرست</h3>
+  <p class="share-sub" id="shareSub">پرامپتینو رو دیدی؟ پرامپت حرفه‌ای فارسی برای ChatGPT می‌سازه، رایگان و بدون ثبت‌نام ✨</p>
+  <button class="share-row" type="button" id="shareNative" hidden>
+    <span class="ic native"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></span>
+    <span>اشتراک‌گذاری<small>با اپ‌های گوشی‌ات بفرست</small></span>
+  </button>
+  <a class="share-row" id="shareTelegram" target="_blank" rel="noopener"
+     href="https://t.me/share/url?url=https%3A%2F%2Fhesmes23452.github.io%2Fpromptino%2F&amp;text=%D9%BE%D8%B1%D8%A7%D9%85%D9%BE%D8%AA%DB%8C%D9%86%D9%88%20%D8%B1%D9%88%20%D8%AF%DB%8C%D8%AF%DB%8C%D8%9F%20%D9%BE%D8%B1%D8%A7%D9%85%D9%BE%D8%AA%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20ChatGPT%20%D9%85%DB%8C%E2%80%8C%D8%B3%D8%A7%D8%B2%D9%87%D8%8C%20%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%20%D9%88%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%AB%D8%A8%D8%AA%E2%80%8C%D9%86%D8%A7%D9%85%20%E2%9C%A8">
+    <span class="ic tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>
+    <span>تلگرام<small>ارسال به چت یا کانال</small></span>
+  </a>
+  <a class="share-row" id="shareWhatsapp" target="_blank" rel="noopener"
+     href="https://wa.me/?text=%D9%BE%D8%B1%D8%A7%D9%85%D9%BE%D8%AA%DB%8C%D9%86%D9%88%20%D8%B1%D9%88%20%D8%AF%DB%8C%D8%AF%DB%8C%D8%9F%20%D9%BE%D8%B1%D8%A7%D9%85%D9%BE%D8%AA%20%D8%AD%D8%B1%D9%81%D9%87%E2%80%8C%D8%A7%DB%8C%20%D9%81%D8%A7%D8%B1%D8%B3%DB%8C%20%D8%A8%D8%B1%D8%A7%DB%8C%20ChatGPT%20%D9%85%DB%8C%E2%80%8C%D8%B3%D8%A7%D8%B2%D9%87%D8%8C%20%D8%B1%D8%A7%DB%8C%DA%AF%D8%A7%D9%86%20%D9%88%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%AB%D8%A8%D8%AA%E2%80%8C%D9%86%D8%A7%D9%85%20%E2%9C%A8%20https%3A%2F%2Fhesmes23452.github.io%2Fpromptino%2F">
+    <span class="ic wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2.5-1-1 .8a6.6 6.6 0 0 1-1.8-1.8l.8-1-1-2.5z"/></svg></span>
+    <span>واتساپ<small>ارسال به دوست یا گروه</small></span>
+  </a>
+  <button class="share-row" type="button" id="shareCopy">
+    <span class="ic copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span>
+    <span>کپی لینک<small dir="ltr" id="shareCopySub">hesmes23452.github.io/promptino</small></span>
+  </button>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -1524,7 +1640,7 @@ var LIB = [
 /* ---------- state ---------- */
 var state = { cat:"caption", tone:TONES[0], length:LENGTHS[1], lang:LANGS[0], count:COUNTS[1],
               variant:"pro", prompts:null, libFilter:"همه",
-              pro:false, account:null, sub:null, period:"monthly", brand:null, model:null, displayText:null };
+              pro:false, account:null, sub:null, referral:null, period:"monthly", brand:null, model:null, displayText:null };
 var promptHistory = [];
 var aiPromptText = "";
 var aiBusy = false;
@@ -1536,10 +1652,112 @@ var favorites = {};
 var BOT_USERNAME = "Promptino_Bot";
 var PROMPTINO_API_URL = "https://script.google.com/macros/s/AKfycbx0Wjr8Q9lXIKbR0IfarbxtIYFLpdcw6pIjtQwUAb83ygfXNJuVCuO8VwrdgTMeDXNWjA/exec";
 var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
-var PLANS = { monthly:{label:"ماهانه", price:"۴۰٬۰۰۰ تومان", per:"/ ماهانه"} };
+var PLANS = { monthly:{label:"ماهانه", price:"۴۹٬۰۰۰ تومان", per:"/ ماهانه"} };
 /* برچسب پلن برای اشتراک‌های قدیمی؛ پلن سالانه دیگر فروخته نمی‌شود */
 function planLabel(plan){ return plan === "yearly" ? "سالانه" : "ماهانه"; }
 function validPlan(plan){ return plan === "monthly" || plan === "yearly"; }
+
+/* ---------- referral (دعوت دوستان) ----------
+   لینک دعوت هر کاربر با ?ref=<code> باز می‌شود؛ کد روی همین دستگاه ذخیره
+   می‌شود و هنگام اولین ورود با تلگرام برای سرور فرستاده می‌شود تا اگر حساب
+   کاملاً جدید بود، به معرفی‌کننده ۴ روز اشتراک رایگان بدهد. پاسخ login/status
+   سرور جدید فیلد referral:{code,link,count,rewardDays} دارد؛ اگر سرور قدیمی
+   بود و این فیلد نبود، بخش دعوت پیام «به‌زودی فعال می‌شود» نشان می‌دهد و
+   بقیه سایت عادی کار می‌کند. */
+var REF_KEY = "promptino-ref";
+var REF_REWARD_DAYS = 4;
+(function captureRef(){
+  try {
+    var m = /[?&]ref=([^&#]+)/.exec(location.search || "");
+    if(m){
+      var code = decodeURIComponent(m[1]).trim().slice(0, 64);
+      if(code) localStorage.setItem(REF_KEY, code);
+    }
+  } catch(e){}
+})();
+function storedRef(){
+  try { return (localStorage.getItem(REF_KEY) || "").slice(0, 64); } catch(e){ return ""; }
+}
+function clearStoredRef(){
+  try { localStorage.removeItem(REF_KEY); } catch(e){}
+}
+function validReferral(r){
+  if(!r || typeof r !== "object") return null;
+  var link = typeof r.link === "string" ? r.link.trim() : "";
+  if(!/^https:\/\/[^\s]+$/.test(link)) return null;
+  return {
+    code: typeof r.code === "string" ? r.code.slice(0, 64) : "",
+    link: link.slice(0, 300),
+    count: (typeof r.count === "number" && r.count >= 0) ? Math.floor(r.count) : 0,
+    rewardDays: (typeof r.rewardDays === "number" && r.rewardDays > 0)
+      ? Math.floor(r.rewardDays) : REF_REWARD_DAYS
+  };
+}
+function myReferral(){
+  return (isLoggedIn() && state.referral && state.referral.link) ? state.referral : null;
+}
+function referralShareText(){
+  var r = myReferral();
+  var days = FA_NUM(r ? r.rewardDays : REF_REWARD_DAYS);
+  return "پرامپتینو رو دیدی؟ پرامپت حرفه‌ای فارسی برای ChatGPT می‌سازه، رایگان و بدون ثبت‌نام ✨ "
+    + "با لینک دعوت من بیا و اولین بار با تلگرام لاگین کن؛ با هر معرفی موفق، " + days
+    + " روز اشتراک رایگان می‌گیرم و تو هم بعد از ورود می‌تونی دوستات رو دعوت کنی و اشتراک رایگان بگیری.";
+}
+/* محتوای اشتراک‌گذاری عمومی: کاربر لاگین‌کرده لینک دعوت خودش را می‌فرستد،
+   کاربر لاگین‌نکرده (یا سرور قدیمی بدون referral) لینک عمومی سایت را */
+function sharePayload(){
+  var r = myReferral();
+  if(r) return { url: r.link, text: referralShareText(), referral: true };
+  return { url: SHARE_URL, text: SHARE_TEXT, referral: false };
+}
+function updateSharePop(){
+  var p = sharePayload();
+  var sub = $("shareSub");
+  if(sub) sub.textContent = p.text;
+  var tg = $("shareTelegram");
+  if(tg) tg.href = "https://t.me/share/url?url=" + encodeURIComponent(p.url)
+    + "&text=" + encodeURIComponent(p.text);
+  var wa = $("shareWhatsapp");
+  if(wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(p.text + " " + p.url);
+  var cs = $("shareCopySub");
+  if(cs) cs.textContent = p.url.replace(/^https:\/\//, "");
+}
+function renderReferral(){
+  var box = $("refBox"), soon = $("refSoon");
+  if(!box || !soon) return;
+  var r = myReferral();
+  var days = FA_NUM(r ? r.rewardDays : REF_REWARD_DAYS);
+  var desc = $("refDesc");
+  if(desc) desc.textContent = "با هر معرفی موفق، " + days + " روز اشتراک رایگان می‌گیری؛ "
+    + "کافی است دوستت با لینک دعوت تو وارد سایت شود و اولین بار با تلگرام لاگین کند. "
+    + "اگر اشتراکت فعال باشد، " + days + " روز به پایانش اضافه می‌شود؛ اگر اشتراک نداشته باشی، "
+    + "برایت ذخیره می‌شود و از اولین ورود بعدی‌ات شروع می‌شود.";
+  if(!r){ box.hidden = true; soon.hidden = false; return; }
+  box.hidden = false;
+  soon.hidden = true;
+  $("refLink").value = r.link;
+  $("refCount").textContent = FA_NUM(r.count);
+  var text = referralShareText();
+  $("refTelegram").href = "https://t.me/share/url?url=" + encodeURIComponent(r.link)
+    + "&text=" + encodeURIComponent(text);
+  $("refWhatsapp").href = "https://wa.me/?text=" + encodeURIComponent(text + " " + r.link);
+}
+$("refLink").addEventListener("click", function(){ this.select(); });
+$("refCopyBtn").addEventListener("click", function(){
+  var r = myReferral();
+  if(r) copyText(r.link, "لینک دعوت کپی شد");
+});
+$("refShareBtn").addEventListener("click", function(){
+  var r = myReferral();
+  if(!r) return;
+  var text = referralShareText();
+  if(navigator.share){
+    navigator.share({title:"پرامپتینو | پرامپت‌ساز هوش مصنوعی", text:text, url:r.link})
+      .catch(function(){ /* کاربر اشتراک‌گذاری را لغو کرد */ });
+  } else {
+    copyText(text + "\n" + r.link, "متن و لینک دعوت کپی شد؛ هرجا خواستی بچسبونش");
+  }
+});
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -1899,6 +2117,64 @@ $("downloadBtn").addEventListener("click", function(){
   downloadText("prompt-" + state.cat + ".txt", currentText());
   toast("فایل پرامپت دانلود شد");
 });
+
+/* ---------- share («برای دوستت بفرست») ---------- */
+var SHARE_URL = "https://hesmes23452.github.io/promptino/";
+var SHARE_TEXT = "پرامپتینو رو دیدی؟ پرامپت حرفه‌ای فارسی برای ChatGPT می‌سازه، رایگان و بدون ثبت‌نام ✨";
+var sharePop = $("sharePop");
+var shareAnchor = null;
+function closeShare(refocus){
+  if(sharePop.hidden) return;
+  sharePop.hidden = true;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-share-btn]"), function(b){
+    b.setAttribute("aria-expanded", "false");
+  });
+  if(refocus && shareAnchor) shareAnchor.focus();
+  shareAnchor = null;
+}
+function openShare(btn){
+  updateSharePop();
+  shareAnchor = btn;
+  sharePop.hidden = false;
+  btn.setAttribute("aria-expanded", "true");
+  var r = btn.getBoundingClientRect();
+  var w = sharePop.offsetWidth, h = sharePop.offsetHeight;
+  var left = Math.min(Math.max(12, r.right - w), window.innerWidth - w - 12);
+  var top = r.bottom + 8;
+  if(top + h > window.innerHeight - 12) top = Math.max(12, r.top - h - 8);
+  sharePop.style.left = left + "px";
+  sharePop.style.top = top + "px";
+  var first = sharePop.querySelector(".share-row:not([hidden])");
+  if(first) first.focus({preventScroll:true});
+}
+Array.prototype.forEach.call(document.querySelectorAll("[data-share-btn]"), function(btn){
+  btn.addEventListener("click", function(e){
+    e.stopPropagation();
+    if(!sharePop.hidden && shareAnchor === btn) closeShare(false);
+    else openShare(btn);
+  });
+});
+sharePop.addEventListener("click", function(e){ e.stopPropagation(); });
+document.addEventListener("click", function(){ closeShare(false); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeShare(true); });
+window.addEventListener("resize", function(){ closeShare(false); });
+window.addEventListener("scroll", function(){ closeShare(false); }, {passive:true});
+if(navigator.share){
+  $("shareNative").hidden = false;
+  $("shareNative").addEventListener("click", function(){
+    closeShare(false);
+    var p = sharePayload();
+    navigator.share({title:"پرامپتینو | پرامپت‌ساز هوش مصنوعی", text:p.text, url:p.url})
+      .catch(function(){ /* کاربر اشتراک‌گذاری را لغو کرد */ });
+  });
+}
+$("shareCopy").addEventListener("click", function(){
+  closeShare(false);
+  var p = sharePayload();
+  copyText(p.url, p.referral ? "لینک دعوت کپی شد" : "لینک کپی شد");
+});
+$("shareTelegram").addEventListener("click", function(){ closeShare(false); });
+$("shareWhatsapp").addEventListener("click", function(){ closeShare(false); });
 
 /* ---------- tabs / actions ---------- */
 Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(tab){
@@ -2405,10 +2681,13 @@ function setPeriod(){
    بعد از تأیید رسید شروع می‌شود، نه از زمان خرید.
 
    قرارداد سرور (Apps Script با JSONP):
-   - action=login&code=123456&device=... ->
+   - action=login&code=123456&device=...&ref=<code یا خالی> ->
      {ok:true, sessionToken, name, username,
       subscription:{status:"active"|"pending"|"expired"|"none", plan, expiresAt, daysRemaining},
-      aiUsedToday, aiLimit, aiRemaining, devices, deviceLimit}
+      aiUsedToday, aiLimit, aiRemaining, devices, deviceLimit,
+      referral:{code, link, count, rewardDays:4}}
+     (ref کد دعوت ذخیره‌شده از ?ref= است و بعد از ورود موفق پاک می‌شود؛
+      سرور قدیمی فیلد referral ندارد و سایت با پیام «به‌زودی» ادامه می‌دهد)
      خطاها: invalid_code | expired_code | device_limit (کد مصرف نمی‌شود) |
             rate_limited | server_error
    - action=status&token=... -> همان پاسخ (بدون sessionToken)
@@ -2441,7 +2720,7 @@ function saveAccount(){
     if(!isLoggedIn()){ localStorage.removeItem(ACCOUNT_KEY); return; }
     localStorage.setItem(ACCOUNT_KEY, JSON.stringify({
       token: state.account.token, name: state.account.name, username: state.account.username,
-      sub: state.sub, devices: deviceCount, deviceLimit: deviceLimit
+      sub: state.sub, referral: state.referral, devices: deviceCount, deviceLimit: deviceLimit
     }));
   } catch(e){}
 }
@@ -2457,6 +2736,7 @@ function restoreAccount(){
                       name: typeof a.name === "string" ? a.name : "",
                       username: typeof a.username === "string" ? a.username : "" };
     state.sub = (a.sub && typeof a.sub === "object") ? a.sub : null;
+    state.referral = validReferral(a.referral);
     if(typeof a.devices === "number") deviceCount = a.devices;
     if(typeof a.deviceLimit === "number" && a.deviceLimit > 0) deviceLimit = a.deviceLimit;
     state.pro = computePro();
@@ -2486,6 +2766,9 @@ function applyAccountData(data, token){
         : (typeof prev.aiRemaining === "number" ? prev.aiRemaining : null)
     };
   }
+  /* سرور قدیمی فیلد referral ندارد؛ در آن حالت بخش دعوت «به‌زودی» می‌شود */
+  state.referral = Object.prototype.hasOwnProperty.call(data, "referral")
+    ? validReferral(data.referral) : null;
   if(typeof data.devices === "number") deviceCount = data.devices;
   if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
   state.pro = computePro();
@@ -2619,7 +2902,7 @@ $("loginForm").addEventListener("submit", function(e){
   var btn = $("loginBtn");
   btn.disabled = true;
   btn.textContent = "در حال ورود…";
-  apiRequest({action:"login", code:code, device:deviceLabel()}, 20000, function(data, err){
+  apiRequest({action:"login", code:code, device:deviceLabel(), ref:storedRef()}, 20000, function(data, err){
     loginBusy = false;
     btn.disabled = false;
     btn.textContent = "ورود به حساب";
@@ -2637,6 +2920,7 @@ $("loginForm").addEventListener("submit", function(e){
       return;
     }
     loginFails = 0;
+    clearStoredRef();
     $("loginCode").value = "";
     applyAccountData(data, data.sessionToken);
     var name = state.account.name;
@@ -2678,6 +2962,7 @@ function clearSessionLocal(){
   setSyncStatus("", "");
   state.account = null;
   state.sub = null;
+  state.referral = null;
   state.pro = false;
   deviceCount = null;
   saveAccount();
@@ -2740,12 +3025,12 @@ $("logoutConfirmNo").addEventListener("click", function(){
 function buyFlowHtml(renew){
   return '<div class="order-row"><span>اشتراک حرفه‌ای پرامپتینو</span><b>ماهانه</b></div>'
     + '<div class="order-row"><span>روش پرداخت</span><span>کارت‌به‌کارت در بات تلگرام</span></div>'
-    + '<div class="order-row total"><span>مبلغ قابل پرداخت</span><span>۴۰٬۰۰۰ تومان</span></div>'
+    + '<div class="order-row total"><span>مبلغ قابل پرداخت</span><span>۴۹٬۰۰۰ تومان</span></div>'
     + '<a class="btn btn-tg" href="https://t.me/' + BOT_USERNAME + '?start=plan_monthly" target="_blank" rel="noopener" style="margin-top:18px">'
     + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>'
     + (renew ? "تمدید اشتراک در بات تلگرام" : "خرید اشتراک در بات تلگرام") + '</a>'
     + '<ol class="flow">'
-    + '<li><b>در بات، شماره کارت را می‌بینی</b> و ۴۰ هزار تومان را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>'
+    + '<li><b>در بات، شماره کارت را می‌بینی</b> و ۴۹٬۰۰۰ تومان را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>'
     + '<li><b>عکس رسید را برای بات می‌فرستی</b> تا سفارشت ثبت شود.</li>'
     + '<li><b>بعد از تأیید مدیر،</b> اشتراک روی حساب تلگرامت آماده می‌شود؛ با کد ورود بات وارد سایت می‌شوی و اشتراک فعال می‌شود. <b>مدت اشتراک از همان اولین ورود شروع می‌شود، نه از زمان خرید.</b></li>'
     + '</ol>';
@@ -2784,7 +3069,7 @@ function renderBuy(){
       + '<p style="color:var(--muted);margin:0 0 18px">اشتراک قبلی‌ات تا ' + faDate(state.sub.expiresAt)
       + ' بود. با تمدید، یک ماه دیگر همه امکانات حرفه‌ای روی همین حساب تلگرامت فعال می‌شود.</p>'
     : '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">اشتراک ماهانه حرفه‌ای</h3>'
-      + '<p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ۴۰ هزار تومان. خرید در بات '
+      + '<p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ۴۹٬۰۰۰ تومان. خرید در بات '
       + 'تلگرام انجام می‌شود و اشتراک به حساب تلگرامت وصل می‌شود؛ هر حساب در هر لحظه فقط یک اشتراک دارد.</p>';
   var note = isLoggedIn()
     ? '<p class="auth-note">وارد حساب '
@@ -2858,6 +3143,8 @@ function aiUsage(){
   return { limit: limit, used: used, remaining: remaining };
 }
 function renderAccount(){
+  renderReferral();
+  updateSharePop();
   var usage = aiUsage();
   $("aiQuota").textContent = state.pro
     ? (usage.used !== null
@@ -2923,7 +3210,7 @@ function renderAccount(){
   $("acctPlan").textContent = st === "none" ? "رایگان" : planLabel(state.sub.plan);
   $("acctPlanSub").textContent = st === "active"
     ? "تمدید بعد از پایان اشتراک، از بات تلگرام"
-    : "اشتراک فقط ماهانه و ۴۰ هزار تومان است";
+    : "اشتراک فقط ماهانه و ۴۹٬۰۰۰ تومان است";
   var buyBtn = $("acctBuyBtn");
   if(st === "active" || st === "pending"){
     buyBtn.hidden = true;

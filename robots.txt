@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hesmes23452.github.io/promptino/sitemap.xml
