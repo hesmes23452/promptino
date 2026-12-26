@@ -660,6 +660,51 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
     .pro-card,.pro-side{padding:21px}
     .bd-row{grid-template-columns:96px minmax(0,1fr) 40px}
   }
+
+  /* ---------- منوی سه‌خط موبایل ---------- */
+  .menu-toggle{display:none;align-items:center;justify-content:center;width:44px;height:44px;flex:none;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--muted);padding:0}
+  .menu-toggle:hover{border-color:var(--accent);color:var(--accent)}
+  .menu-toggle svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .menu-toggle .ic-close{display:none}
+  .menu-toggle[aria-expanded="true"] .ic-close{display:block}
+  .menu-toggle[aria-expanded="true"] .ic-menu{display:none}
+  .mobile-menu{display:none}
+  .eyebrow .eb-short{display:none}
+  @media (max-width:768px){
+    .nav-in{flex-wrap:nowrap;min-height:56px;gap:8px;padding-block:4px}
+    .nav-in .nav-link,.nav-in .share-btn-nav,.nav-in #syncStatus,.nav-in #navAuth{display:none}
+    .brand .b-tag{display:none}
+    .theme-toggle,.menu-toggle{width:42px;height:42px}
+    .menu-toggle{display:inline-flex}
+    .mobile-menu:not([hidden]){display:block;background:var(--surface);border-top:1px solid var(--line);
+      box-shadow:var(--shadow);max-height:calc(100dvh - 60px);overflow-y:auto;
+      animation:mmIn .22s ease}
+    @keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .mobile-menu-in{display:flex;flex-direction:column;gap:4px;padding-top:10px;padding-bottom:18px}
+    .mm-head{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 8px}
+    .mm-head span{font-weight:900;color:var(--muted);font-size:.9rem}
+    .mm-close{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--line);
+      color:var(--ink);font-weight:800;font-size:.9rem;border-radius:999px;padding:7px 14px;min-height:40px}
+    .mm-close:hover{border-color:var(--accent);color:var(--accent)}
+    .mm-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+    .mm-link{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--ink);
+      text-decoration:none;font-weight:700;font-size:1.02rem;padding:12px 14px;border-radius:12px;min-height:50px}
+    .mm-link:hover,.mm-link:focus-visible{background:var(--surface2)}
+    .mm-link svg{width:18px;height:18px;flex:none;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .mm-sep{height:1px;background:var(--line);margin:12px 4px}
+    .mm-share{width:100%;min-height:50px;font-size:1rem}
+    .mm-auth{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+    .mm-auth .btn{width:100%;min-height:50px}
+    .mm-auth .mm-user{justify-content:center;padding:2px 0}
+    .mm-sync{align-self:flex-start;margin-top:12px}
+    .eyebrow{font-size:.8rem;padding:4px 12px}
+    .eyebrow .eb-full{display:none}
+    .eyebrow .eb-short{display:inline}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .mobile-menu:not([hidden]){animation:none}
+  }
 </style>
 </head>
 <body>
@@ -677,6 +722,10 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
       <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
     </button>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+      <svg class="ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
     <button class="btn btn-sm share-btn share-btn-nav" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
       برای دوستت بفرست
@@ -687,13 +736,36 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>
     </span>
   </div>
+  <div class="mobile-menu" id="mobileMenu" aria-label="منوی موبایل" hidden>
+    <div class="wrap mobile-menu-in">
+      <div class="mm-head">
+        <span>منو</span>
+        <button class="mm-close" id="menuClose" type="button" aria-label="بستن منو">بستن<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <a class="mm-link" href="#builder">پرامپت‌ساز<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+      <a class="mm-link" href="#library">کتابخانه آماده<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+      <a class="mm-link" href="#pro-tools">امکانات حرفه‌ای<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+      <a class="mm-link" href="#pro">اشتراک<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+      <a class="mm-link" href="#faq">پرسش‌ها<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></a>
+      <div class="mm-sep"></div>
+      <button class="btn btn-sm share-btn share-btn-nav mm-share" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        برای دوستت بفرست
+      </button>
+      <div class="mm-auth" id="navAuthMobile">
+        <a class="btn btn-ghost" href="#login">ورود با تلگرام</a>
+        <a class="btn btn-primary" href="#buy">خرید اشتراک</a>
+      </div>
+      <span class="sync-status mm-sync" id="syncStatusMobile" role="status" aria-live="polite" hidden><span class="dot"></span><span id="syncStatusTextMobile"></span></span>
+    </div>
+  </div>
 </nav>
 
 <div id="homeView">
 <header class="hero">
   <div class="wrap hero-in">
     <div>
-      <span class="eyebrow"><span class="dot"></span>پرامپتینو · رایگان و بدون ثبت‌نام · حرفه‌ای با اشتراک تلگرامی</span>
+      <span class="eyebrow"><span class="dot"></span><span class="eb-full">پرامپتینو · رایگان و بدون ثبت‌نام · حرفه‌ای با اشتراک تلگرامی</span><span class="eb-short">رایگان و بدون ثبت‌نام</span></span>
       <h1>پرامپت خوب،<br /><span class="hl">جواب خوب</span> می‌سازه</h1>
       <p class="lead">به‌جای اینکه ساعت‌ها با هوش مصنوعی کلنجار بری تا یه جواب درست‌وحسابی بگیری، چند تا سؤال ساده جواب بده؛ ما پرامپت حرفه‌ای و ساخت‌یافته تحویلت می‌دیم: نقش متخصص، مخاطب و هدف روشن، قوانین و محدودیت، قالب خروجی دقیق، معیار کیفیت و خودارزیابی قبل از تحویل. سه نسخه واقعاً متفاوت بگیر و با اشتراک حرفه‌ای، نسخه مخصوص هر مدل و بهبود واقعی با هوش مصنوعی هم باز می‌شه.</p>
       <div class="hero-cta">
@@ -3943,9 +4015,12 @@ function applyProUI(){
   $("breakdown").classList.toggle("locked", !state.pro);
   if(lastBreakdown) renderBreakdown(lastBreakdown);
   var nav = $("navAuth");
+  var navM = $("navAuthMobile"); /* آینه همان گزینه‌های حساب داخل منوی سه‌خط موبایل */
   if(!isLoggedIn()){
     nav.innerHTML = '<a class="btn btn-ghost btn-sm hide-m" href="#login">ورود با تلگرام</a> '
       + '<a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>';
+    navM.innerHTML = '<a class="btn btn-ghost" href="#login">ورود با تلگرام</a>'
+      + '<a class="btn btn-primary" href="#buy">خرید اشتراک</a>';
     $("proCta").textContent = "خرید اشتراک در تلگرام";
     $("proCta").setAttribute("href", "#buy");
   } else if(state.pro){
@@ -3954,6 +4029,11 @@ function applyProUI(){
       + '<a class="btn btn-primary btn-sm" href="#account">حساب من</a> '
       + '<button class="btn btn-ghost btn-sm hide-m" type="button" id="logoutBtn">خروج</button>';
     $("logoutBtn").addEventListener("click", logout);
+    navM.innerHTML = '<span class="nav-user mm-user"><span class="pro-badge">حرفه‌ای فعال</span>'
+      + '<span style="color:var(--muted);font-size:.88rem">' + FA_NUM(daysLeft()) + ' روز مانده</span></span>'
+      + '<a class="btn btn-primary" href="#account">حساب من</a>'
+      + '<button class="btn btn-ghost" type="button" id="logoutBtnMobile">خروج</button>';
+    $("logoutBtnMobile").addEventListener("click", logout);
     $("proCta").textContent = "اشتراک حرفه‌ای تو فعال است";
     $("proCta").setAttribute("href", "#pro-tools");
   } else {
@@ -3962,6 +4042,10 @@ function applyProUI(){
     nav.innerHTML = '<span class="nav-user hide-m"><span class="u-name">' + esc(nm) + '</span></span> '
       + '<a class="btn btn-ghost btn-sm" href="#account">حساب من</a> '
       + '<a class="btn btn-primary btn-sm" href="#buy">'
+      + (subStatus() === "expired" ? "تمدید اشتراک" : "خرید اشتراک") + '</a>';
+    navM.innerHTML = '<span class="nav-user mm-user"><span class="u-name">' + esc(nm) + '</span></span>'
+      + '<a class="btn btn-ghost" href="#account">حساب من</a>'
+      + '<a class="btn btn-primary" href="#buy">'
       + (subStatus() === "expired" ? "تمدید اشتراک" : "خرید اشتراک") + '</a>';
     $("proCta").textContent = subStatus() === "expired" ? "تمدید اشتراک در تلگرام" : "خرید اشتراک در تلگرام";
     $("proCta").setAttribute("href", "#buy");
@@ -4543,10 +4627,16 @@ function restoreLocalData(){
 function setSyncStatus(kind, text){
   var el = $("syncStatus");
   if(!el) return;
-  if(!kind){ el.hidden = true; return; }
+  var elM = $("syncStatusMobile"); /* همان وضعیت داخل منوی موبایل؛ در هدر موبایل نمایش داده نمی‌شود */
+  if(!kind){ el.hidden = true; if(elM) elM.hidden = true; return; }
   el.hidden = false;
   el.className = "sync-status" + (kind === "ok" ? " ok" : kind === "busy" ? " busy" : " err");
   $("syncStatusText").textContent = text;
+  if(elM){
+    elM.hidden = false;
+    elM.className = "sync-status mm-sync" + (kind === "ok" ? " ok" : kind === "busy" ? " busy" : " err");
+    $("syncStatusTextMobile").textContent = text;
+  }
 }
 function jsonpRequest(action, params, timeoutMs, done){
   var cbName = "__promptinoSyncCb" + Math.random().toString(36).slice(2, 10);
@@ -4696,6 +4786,43 @@ document.getElementById("themeToggle").addEventListener("click", function(){
 });
 if(themeMq.addEventListener) themeMq.addEventListener("change", syncThemeToggle);
 syncThemeToggle();
+
+/* ---------- منوی سه‌خط موبایل ---------- */
+var menuToggle = $("menuToggle");
+var mobileMenu = $("mobileMenu");
+function setMenu(open, refocus){
+  if(!menuToggle || !mobileMenu) return;
+  mobileMenu.hidden = !open;
+  menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  menuToggle.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
+  if(open){
+    var first = mobileMenu.querySelector(".mm-link");
+    if(first) first.focus({preventScroll:true});
+  } else if(refocus){
+    menuToggle.focus({preventScroll:true});
+  }
+}
+function menuIsOpen(){ return mobileMenu && !mobileMenu.hidden; }
+if(menuToggle && mobileMenu){
+  menuToggle.addEventListener("click", function(){ setMenu(!menuIsOpen(), false); });
+  $("menuClose").addEventListener("click", function(){ setMenu(false, true); });
+  /* انتخاب هر گزینه منو را می‌بندد؛ دکمه اشتراک‌گذاری رویدادش را متوقف می‌کند،
+     پس برای آن شنونده جدا داریم تا بعد از باز شدن پنجره اشتراک، منو بسته شود */
+  mobileMenu.addEventListener("click", function(e){
+    if(e.target.closest("a, button") && !e.target.closest("#menuClose")) setMenu(false, false);
+  });
+  var mmShare = mobileMenu.querySelector("[data-share-btn]");
+  if(mmShare) mmShare.addEventListener("click", function(){ setMenu(false, false); });
+  document.addEventListener("click", function(e){
+    if(menuIsOpen() && !e.target.closest("nav")) setMenu(false, false);
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && menuIsOpen()) setMenu(false, true);
+  });
+  var desktopMq = window.matchMedia("(min-width: 769px)");
+  var onDesktop = function(e){ if(e.matches) setMenu(false, false); };
+  if(desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktop);
+}
 
 /* ---------- init ---------- */
 restoreAccount();
