@@ -249,17 +249,29 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   details[open] summary::after{content:"−"}
   details .a{padding:0 20px 18px;color:var(--muted)}
 
-  footer{border-top:1px solid var(--line);padding:24px 0 32px;color:var(--muted);font-size:.93rem}
-  .foot-in{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-  .foot-in .spacer{flex:1}
-  .foot-copy{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
-    display:flex;gap:4px 24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  /* فوتر یکپارچه: برند و شعار، یک ردیف لینک + اشتراک‌گذاری، موضوع‌ها، کپی‌رایت — همه وسط‌چین */
+  footer{border-top:1px solid var(--line);padding:36px 0 30px;color:var(--muted);font-size:.93rem;text-align:center}
+  .foot-wrap{display:flex;flex-direction:column;align-items:center}
+  .foot-brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;
+    font-weight:900;font-size:1.18rem;line-height:1.3;padding:4px 6px;border-radius:12px}
+  .foot-brand svg{width:34px;height:34px;flex:none}
+  .foot-slogan{margin:2px 0 0;color:var(--muted)}
+  .foot-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:18px;max-width:100%}
+  .foot-links a{color:var(--muted);text-decoration:none;font-weight:700;padding:9px 12px;border-radius:10px;
+    min-height:44px;display:inline-flex;align-items:center;gap:6px}
+  .foot-links a:hover{color:var(--accent);background:var(--surface2)}
+  .foot-links a .mono{font-size:.86em;font-weight:500}
+  .foot-topics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;
+    margin-top:12px;font-size:.88rem;max-width:720px}
+  .foot-topics .t-label{font-weight:800;color:var(--ink);padding:6px 4px}
+  .foot-topics a{color:var(--muted);text-decoration:none;padding:8px 9px;border-radius:8px;
+    min-height:40px;display:inline-flex;align-items:center}
+  .foot-topics a:hover{color:var(--accent);background:var(--surface2)}
+  .foot-copy{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);width:100%;
+    display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
   .foot-copy p{margin:0}
   .copy-line b{color:var(--ink)}
-  .copy-tag{color:var(--accent);font-weight:700;font-size:.9rem;white-space:nowrap}
-  @media (max-width:640px){
-    .foot-copy{justify-content:center;text-align:center}
-  }
+  .copy-tag{color:var(--accent);font-weight:700;font-size:.9rem}
 
   /* share */
   .share-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -282,16 +294,6 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .share-row .ic.wa{background:#1faa55}
   .share-row .ic.copy{background:var(--surface2);color:var(--muted)}
   .share-row small{display:block;font-weight:500;color:var(--muted);font-size:.82rem;line-height:1.55}
-
-  /* popular topics */
-  .topics{padding:6px 0 22px;margin-bottom:20px;border-bottom:1px dashed var(--line)}
-  .topics h2{margin:0 0 6px;font-size:1.12rem;font-weight:900;color:var(--ink)}
-  .topics p{margin:0 0 14px;font-size:.93rem}
-  .topic-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-  .topic-links a{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
-    border-radius:999px;padding:10px 18px;min-height:46px;color:var(--ink);font-weight:800;font-size:.95rem;text-decoration:none}
-  .topic-links a:hover{border-color:var(--accent);color:var(--accent)}
-  .topic-links a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.65}
 
   .toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);
@@ -774,10 +776,6 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
         <div class="out-actions">
           <button class="btn btn-copy" id="copyBtn" type="button" disabled>کپی پرامپت</button>
           <button class="btn btn-panel" id="downloadBtn" type="button" disabled>دانلود فایل متنی</button>
-          <button class="btn btn-panel share-btn" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
-            برای دوستت بفرست
-          </button>
         </div>
         <div class="ai-panel" id="aiPanel">
           <div class="ai-head"><b>بهبود با هوش مصنوعی واقعی</b><span class="pro-badge" data-pro-badge>حرفه‌ای</span><span class="ai-quota" id="aiQuota"></span></div>
@@ -1082,26 +1080,24 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
 </div>
 
 <footer>
-  <div class="wrap">
-    <div class="topics">
-      <h2>موضوع‌های محبوب</h2>
-      <p>برای هر موضوع یک صفحه‌ی آماده داریم؛ با مثال و راهنمای قدم‌به‌قدم:</p>
-      <ul class="topic-links">
-        <li><a href="instagram-caption.html">پرامپت کپشن اینستاگرام<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
-        <li><a href="reels.html">پرامپت سناریوی ریلز<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
-        <li><a href="product-ad.html">پرامپت تبلیغ محصول<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
-        <li><a href="resume.html">پرامپت رزومه و مصاحبه<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-7-7 7 7 7"/></svg></a></li>
-      </ul>
-    </div>
-    <div class="foot-in">
-      <span><b>پرامپتینو</b> — پرامپت حرفه‌ای فارسی، در یک دقیقه.</span>
-      <span class="spacer"></span>
+  <div class="wrap foot-wrap">
+    <a class="foot-brand" href="#builder" aria-label="پرامپتینو — صفحه اصلی"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="footLogoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs><path fill="url(#footLogoG)" d="M96 64h320a64 64 0 0 1 64 64v192a64 64 0 0 1-64 64H224l-96 80v-80H96a64 64 0 0 1-64-64V128a64 64 0 0 1 64-64z"/><text x="216" y="330" font-family="Arial,Helvetica,sans-serif" font-size="230" font-weight="800" fill="#fff" text-anchor="middle">P</text><path fill="#fff" d="M356 108l14.5 42.5L413 165l-42.5 14.5L356 222l-14.5-42.5L299 165l42.5-14.5z"/><circle cx="416" cy="248" r="14" fill="#fff" opacity=".85"/></svg><span>پرامپتینو</span></a>
+    <p class="foot-slogan">پرامپت حرفه‌ای فارسی، در یک دقیقه.</p>
+    <nav class="foot-links" aria-label="لینک‌های فوتر">
+      <a href="#faq">پرسش‌ها</a>
+      <a href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
+      <a href="https://t.me/Promptino_Channel" target="_blank" rel="noopener">کانال تلگرام <span class="mono" dir="ltr">@Promptino_Channel</span></a>
       <button class="btn btn-sm share-btn share-btn-foot" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
         برای دوستت بفرست
       </button>
-      <a class="nav-link" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
-      <a class="nav-link" href="#faq">پرسش‌ها</a>
+    </nav>
+    <div class="foot-topics">
+      <span class="t-label">موضوع‌های محبوب:</span>
+      <a href="instagram-caption.html">پرامپت کپشن اینستاگرام</a>
+      <a href="reels.html">پرامپت سناریوی ریلز</a>
+      <a href="product-ad.html">پرامپت تبلیغ محصول</a>
+      <a href="resume.html">پرامپت رزومه و مصاحبه</a>
     </div>
     <div class="foot-copy">
       <p class="copy-line">© <span id="copyrightYear">۲۰۲۵–۲۰۲۶</span> <b>پرامپتینو</b> — تمامی حقوق محفوظ است</p>
