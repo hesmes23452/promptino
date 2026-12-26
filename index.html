@@ -537,6 +537,41 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   @media (max-width:560px){
     .ref-link-row .btn,.ref-actions .btn{flex:1 1 auto}
   }
+
+  /* مدیریت (فقط مدیر): قیمت اشتراک و پرامپت‌های کتابخانه */
+  .acct-admin{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+  .acct-admin h3{margin:0 0 6px;font-size:1.18rem;font-weight:900}
+  .acct-admin .admin-desc{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+  .admin-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .admin-box h4{margin:0 0 14px;font-size:1.02rem;font-weight:900}
+  .acct-admin .field input,.acct-admin .field textarea,.acct-admin .field select{background:var(--surface)}
+  .admin-current{margin:0 0 14px;color:var(--muted)}
+  .admin-current b{color:var(--accent);font-size:1.18rem}
+  .admin-hint{color:var(--muted);font-size:.86rem;margin:6px 0 0}
+  .admin-msg{display:none;margin:14px 0 0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:.93rem}
+  .admin-msg.ok{display:block;background:var(--accent-soft);color:var(--accent)}
+  .admin-msg.err{display:block;background:#fbe9e5;color:var(--danger)}
+  :root[data-theme="dark"] .admin-msg.err{background:#3a1d16}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .admin-msg.err{background:#3a1d16}}
+  .admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .admin-list-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0 12px}
+  .admin-list-head h4{margin:0;font-size:1.02rem;font-weight:900}
+  .admin-list-head .btn{margin-inline-start:auto}
+  .admin-item{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;border:1px solid var(--line);
+    border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--surface)}
+  .admin-item-main{flex:1;min-width:min(220px,100%);display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+  .admin-item-meta{color:var(--muted);font-size:.86rem;font-weight:700}
+  .admin-item-desc{color:var(--muted);font-size:.9rem}
+  .admin-item-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .admin-empty{color:var(--muted);border:1.5px dashed var(--line);border-radius:14px;
+    padding:18px;text-align:center;margin:0}
+  .lib-card .tag.new-tag{background:var(--accent);color:var(--accent-ink)}
+  @media (max-width:560px){
+    .admin-box{padding:15px}
+    .admin-actions .btn{flex:1 1 auto}
+    .admin-item-actions{width:100%}
+    .admin-item-actions .btn{flex:1 1 auto}
+  }
   .login-code{font-size:1.55rem;letter-spacing:.42em;text-indent:.42em;padding-top:14px;padding-bottom:14px}
   .status-box{border-radius:16px;padding:18px;margin-bottom:18px;background:var(--accent-soft)}
   .status-box.warn{background:var(--amber-soft)}
@@ -1055,7 +1090,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   <div class="wrap">
     <div class="sec-head">
       <h2>کتابخانه پرامپت‌های آماده</h2>
-      <p>۴۰ پرامپت حرفه‌ای با نقش، زمینه، دستور دقیق، قالب خروجی، معیار کیفیت و خودارزیابی، سؤال‌های تکمیلی و جای خالی‌های [متغیر] روشن؛ برای هرکدام سطح، کاربرد و مثال ورودی و خروجی گذاشتیم. کپی کن یا مستقیم بفرستش توی پرامپت‌ساز و جای خالی‌ها رو با اطلاعات خودت پر کن. پرامپت‌های طلایی با برچسب «حرفه‌ای» فقط برای مشترک‌ها بازن.</p>
+      <p><span id="libTotalCount">۴۰</span> پرامپت حرفه‌ای با نقش، زمینه، دستور دقیق، قالب خروجی، معیار کیفیت و خودارزیابی، سؤال‌های تکمیلی و جای خالی‌های [متغیر] روشن؛ برای هرکدام سطح، کاربرد و مثال ورودی و خروجی گذاشتیم. کپی کن یا مستقیم بفرستش توی پرامپت‌ساز و جای خالی‌ها رو با اطلاعات خودت پر کن. پرامپت‌های طلایی با برچسب «حرفه‌ای» فقط برای مشترک‌ها بازن.</p>
     </div>
     <div class="lib-tools">
       <div class="search">
@@ -1160,7 +1195,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <details><summary>نسخه مخصوص هر مدل یعنی چه؟ واقعاً فرق دارد؟</summary>
         <div class="a">بله؛ تفاوت نسخه‌ها در ساختار و دستورهاست، نه فقط اسم مدل. نسخه Claude با برچسب‌های معنادار XML نوشته می‌شود، ChatGPT با تیترهای مارک‌داون و چک‌لیست تحویل، Gemini با زمینه غنی و جدول خلاصه، Grok مستقیم و صریح درباره عدم قطعیت و اطلاعات روز، DeepSeek با تجزیه مسئله و استدلال مرحله‌ای و خودبازبینی، و Copilot با ساختار گزارش و ارجاع به منابع. برای تصویر هم Midjourney پرامپت انگلیسی با پارامترهای خودش می‌گیرد، DALL·E توصیف طبیعی صحنه و Stable Diffusion / Flux پرامپت ساخت‌یافته همراه Negative prompt. ساخت پرامپت رایگان قالب‌محور و در مرورگر تو انجام می‌شود؛ بهبود واقعی با هوش مصنوعی مخصوص مشترک‌هاست و تا ۲۵ بار در هر ۲۴ ساعت انجام می‌شود؛ سهمیه هر ۲۴ ساعت ریست می‌شود.</div></details>
       <details><summary>خرید اشتراک چطور انجام می‌شود؟</summary>
-        <div class="a">اشتراک فقط ماهانه و <b>۴۹٬۰۰۰ تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، اشتراک روی حساب تلگرامت آماده می‌شود؛ در بخش «ورود با تلگرام» همین سایت با کد یک‌بارمصرف بات وارد می‌شوی و اشتراکت فعال می‌شود. هر حساب در هر لحظه فقط یک اشتراک دارد. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
+        <div class="a">اشتراک فقط ماهانه و <b id="faqPrice">۴۹٬۰۰۰ تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، اشتراک روی حساب تلگرامت آماده می‌شود؛ در بخش «ورود با تلگرام» همین سایت با کد یک‌بارمصرف بات وارد می‌شوی و اشتراکت فعال می‌شود. هر حساب در هر لحظه فقط یک اشتراک دارد. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
       <details><summary>مدت اشتراک از کی شروع می‌شود؟</summary>
         <div class="a">از اولین ورودت به سایت بعد از تأیید رسید، نه از زمان خرید. پس اگر چند روز بعد از خرید وارد شوی، چیزی از اشتراک یک‌ماهه‌ات کم نمی‌شود.</div></details>
       <details><summary>دستگاهم عوض شد یا اشتراکم تمام شد؛ چه کار کنم؟</summary>
@@ -1351,6 +1386,73 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
               </div>
             </div>
             <p class="ref-soon" id="refSoon"><b>دعوت دوستان به‌زودی فعال می‌شود</b>لینک دعوت اختصاصی‌ات اینجا می‌آید تا با هر معرفی موفق، ۴ روز اشتراک رایگان بگیری.</p>
+          </div>
+
+          <div class="acct-admin" id="acctAdmin" hidden>
+            <h3>مدیریت</h3>
+            <p class="admin-desc">این بخش فقط برای مدیر سایت نمایش داده می‌شود. قیمت اشتراک و پرامپت‌های کتابخانه را از همینجا تغییر بده؛ بدون دست‌کاری کد و بدون نیاز به انتشار دوباره سایت.</p>
+
+            <div class="admin-box">
+              <h4>قیمت اشتراک ماهانه</h4>
+              <p class="admin-current">قیمت فعلی: <b id="adminCurrentPrice">۴۹٬۰۰۰ تومان</b></p>
+              <form id="adminPriceForm" novalidate autocomplete="off">
+                <div class="field">
+                  <label for="adminPriceInput">قیمت تازه (تومان)</label>
+                  <input id="adminPriceInput" type="text" inputmode="numeric" autocomplete="off"
+                         placeholder="مثلاً: ۴۹۰۰۰" aria-describedby="adminPriceHint" />
+                  <p class="admin-hint" id="adminPriceHint">فقط عدد تومان را وارد کن؛ قیمت تازه بلافاصله در همه جای سایت نمایش داده می‌شود.</p>
+                </div>
+                <div class="admin-actions">
+                  <button class="btn btn-primary btn-sm" type="submit" id="adminPriceSave">ذخیره قیمت</button>
+                </div>
+                <p class="admin-msg" id="adminPriceMsg" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="admin-box" id="adminPromptBox">
+              <h4 id="adminPromptFormTitle">افزودن پرامپت به کتابخانه</h4>
+              <form id="adminPromptForm" novalidate autocomplete="off">
+                <div class="field">
+                  <label for="adminTitle">عنوان پرامپت <span class="req">*</span></label>
+                  <input id="adminTitle" type="text" maxlength="200" placeholder="مثلاً: کپشن فروش برای محصول دست‌ساز" />
+                </div>
+                <div class="field">
+                  <label for="adminDesc">توضیح کوتاه <span class="opt">(روی کارت کتابخانه نمایش داده می‌شود)</span></label>
+                  <input id="adminDesc" type="text" maxlength="500" placeholder="مثلاً: کپشنی که مخاطب را نگه دارد و به خرید برساند" />
+                </div>
+                <div class="grid2">
+                  <div class="field">
+                    <label for="adminCategory">دسته‌بندی <span class="req">*</span></label>
+                    <input id="adminCategory" type="text" maxlength="80" list="adminCatList"
+                           placeholder="از دسته‌های موجود انتخاب کن یا دسته تازه بنویس" />
+                    <datalist id="adminCatList"></datalist>
+                  </div>
+                  <div class="field">
+                    <label for="adminPro">نوع پرامپت</label>
+                    <select id="adminPro">
+                      <option value="0">رایگان (برای همه باز است)</option>
+                      <option value="1">حرفه‌ای (فقط مشترک‌ها)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="adminText">متن کامل پرامپت <span class="req">*</span></label>
+                  <textarea id="adminText" rows="7" placeholder="متن آماده کپی پرامپت را اینجا بنویس؛ جای خالی‌ها را با [متغیر] مشخص کن."></textarea>
+                </div>
+                <div class="admin-actions">
+                  <button class="btn btn-primary btn-sm" type="submit" id="adminPromptSave">افزودن پرامپت به کتابخانه</button>
+                  <button class="btn btn-ghost btn-sm" type="button" id="adminPromptCancel" hidden>لغو ویرایش</button>
+                </div>
+                <p class="admin-msg" id="adminPromptMsg" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+
+            <div class="admin-list-head">
+              <h4>پرامپت‌های اضافه‌شده از مدیریت</h4>
+              <button class="btn btn-ghost btn-sm" type="button" id="adminRefreshBtn">تازه‌سازی فهرست</button>
+            </div>
+            <div id="adminLibList"></div>
+            <p class="admin-msg" id="adminListMsg" role="status" aria-live="polite"></p>
           </div>
 
           <div class="acct-hist">
@@ -1961,11 +2063,19 @@ var LIB = [
 /* ---------- state ---------- */
 var state = { cat:"caption", tone:TONES[0], length:LENGTHS[1], lang:LANGS[0], count:COUNTS[1],
               variant:"pro", prompts:null, libFilter:"همه",
-              pro:false, account:null, sub:null, referral:null, period:"monthly", brand:null, model:null, displayText:null };
+              pro:false, isAdmin:false, priceToman:49000, account:null, sub:null, referral:null, period:"monthly", brand:null, model:null, displayText:null };
 var promptHistory = [];
 var aiPromptText = "";
 var aiBusy = false;
 var favorites = {};
+/* پرامپت‌های کتابخانه که مدیر از پنل مدیریت اضافه کرده و از سرور می‌آیند؛
+   کنار ۴۰ پرامپت داخلی نمایش داده می‌شوند. adminLib نسخه کامل (با متن همه)
+   برای ویرایش در بخش مدیریت است. */
+var serverLib = [];
+var adminLib = null;
+var adminEditingId = null;
+var configSeq = 0;
+var adminBusy = false;
 /* نشانه‌های حذف تاریخچه (tombstone): تا پرامپت حذف‌شده از نسخه سرور یا
    دستگاه دیگر برنگردد. k: کلید آیتم -> زمان حذف، r: کلید -> زمان برگرداندن
    (undo)، c: زمان «پاک کردن همه»، cu: زمان برگرداندن پاک‌کردن همه.
@@ -2017,6 +2127,33 @@ var BOT_USERNAME = "Promptino_Bot";
 var PROMPTINO_API_URL = "https://script.google.com/macros/s/AKfycbx0Wjr8Q9lXIKbR0IfarbxtIYFLpdcw6pIjtQwUAb83ygfXNJuVCuO8VwrdgTMeDXNWjA/exec";
 var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 var PLANS = { monthly:{label:"ماهانه", price:"۴۹٬۰۰۰ تومان", per:"/ ماهانه"} };
+/* قیمت اشتراک از سرور می‌آید (action=config) و مدیر از پنل مدیریت عوضش
+   می‌کند؛ تا وقتی سرور جواب نداده یا خطا داده، پیش‌فرض ۴۹٬۰۰۰ تومان می‌ماند. */
+var DEFAULT_PRICE_TOMAN = 49000;
+function faGrouped(n){
+  return FA_NUM(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "٬"));
+}
+function priceText(){
+  return faGrouped(state.priceToman || DEFAULT_PRICE_TOMAN) + " تومان";
+}
+function setPrice(n){
+  n = Math.round(Number(n));
+  if(!isFinite(n) || n <= 0 || n > 999999999) return false;
+  state.priceToman = n;
+  PLANS.monthly.price = priceText();
+  applyPriceUI();
+  return true;
+}
+/* قیمت در همه جای سایت: کارت اشتراک، پرسش‌ها، پنل حساب و صفحه خرید */
+function applyPriceUI(){
+  var p = $("proPrice"); if(p) p.textContent = PLANS.monthly.price;
+  var f = $("faqPrice"); if(f) f.textContent = priceText();
+  var ps = $("acctPlanSub");
+  if(ps && subStatus() !== "active")
+    ps.textContent = "اشتراک فقط ماهانه و " + priceText() + " است";
+  renderAccount();
+  renderBuy();
+}
 /* برچسب پلن برای اشتراک‌های قدیمی؛ پلن سالانه دیگر فروخته نمی‌شود */
 function planLabel(plan){ return plan === "yearly" ? "سالانه" : "ماهانه"; }
 function validPlan(plan){ return plan === "monthly" || plan === "yearly"; }
@@ -2584,15 +2721,20 @@ function deleteHistoryItem(index){
    زمان پاک‌کردن و کلید همه آیتم‌های فعلی نشانه حذف می‌شوند تا نسخه سرور
    برنگردد؛ پرامپت‌هایی که بعد از پاک‌کردن ساخته شوند سر جایشان می‌مانند. */
 var confirmReturnFocus = null;
+var confirmAction = null;
 function askClearAllHistory(fromBtn){
   if(!promptHistory.length){ toast("تاریخچه‌ای برای پاک کردن نیست"); return; }
   confirmReturnFocus = fromBtn || null;
+  confirmAction = clearAllHistory;
+  $("confirmTitle").textContent = "پاک کردن همه پرامپت‌ها؟";
+  $("confirmYes").textContent = "پاک کردن همه";
   $("confirmText").textContent = FA_NUM(promptHistory.length)
     + " پرامپت ساخته‌شده از تاریخچه پاک می‌شود و از حساب و دستگاه‌های دیگر هم حذف می‌شود. علاقه‌مندی‌ها دست نمی‌خورند.";
   $("confirmPop").hidden = false;
   $("confirmNo").focus();
 }
 function closeConfirm(){
+  confirmAction = null;
   $("confirmPop").hidden = true;
   if(confirmReturnFocus && confirmReturnFocus.focus) confirmReturnFocus.focus();
   confirmReturnFocus = null;
@@ -2623,8 +2765,9 @@ function clearAllHistory(){
   });
 }
 $("confirmYes").addEventListener("click", function(){
+  var fn = confirmAction;
   closeConfirm();
-  clearAllHistory();
+  if(fn) fn();
 });
 $("confirmNo").addEventListener("click", closeConfirm);
 $("confirmPop").addEventListener("click", function(e){
@@ -2809,14 +2952,31 @@ document.addEventListener("keydown", function(e){
 });
 
 /* ---------- library ---------- */
+/* همه پرامپت‌های کتابخانه: داخلی‌ها با کلید عددی (علاقه‌مندی‌های قدیمی)
+   و پرامپت‌های سرور با کلید srv:<id> تا علاقه‌مندی‌شان پایدار بماند */
+function allLibItems(){
+  var out = LIB.map(function(item, i){ return {item:item, key:String(i)}; });
+  serverLib.forEach(function(item){ out.push({item:item, key:"srv:" + item.srvId}); });
+  return out;
+}
+/* پرامپت حرفه‌ای سرور بدون متن (غیرمشترک) قفل است؛ مدیر و مشترک متن را دارند */
+function isLibLocked(item){
+  if(item.srvId) return !item.text || (item.pro && !state.pro && !state.isAdmin);
+  return item.pro && !state.pro;
+}
 function renderLibFilters(){
-  var cats = ["همه"];
-  LIB.forEach(function(item){ if(cats.indexOf(item.cat) === -1) cats.push(item.cat); });
+  var cats = ["همه", "رایگان"];
+  allLibItems().forEach(function(e){
+    if(cats.indexOf(e.item.cat) === -1) cats.push(e.item.cat);
+  });
   cats.push("ویژه حرفه‌ای");
+  if(cats.indexOf(state.libFilter) === -1) state.libFilter = "همه";
+  var countEl = $("libTotalCount");
+  if(countEl) countEl.textContent = FA_NUM(LIB.length + serverLib.length);
   $("libFilters").innerHTML = cats.map(function(c){
-    var locked = c === "ویژه حرفه‌ای" && !state.pro;
+    var locked = c === "ویژه حرفه‌ای" && !state.pro && !state.isAdmin;
     return '<button type="button" class="chip'+(locked?' locked':'')+'" data-v="'+esc(c)+'" aria-pressed="'+(state.libFilter===c)+'">'
-      + (locked ? LOCK_SVG : '') + c + '</button>';
+      + (locked ? LOCK_SVG : '') + esc(c) + '</button>';
   }).join("");
   Array.prototype.forEach.call($("libFilters").children, function(btn){
     btn.addEventListener("click", function(){ state.libFilter = btn.dataset.v; renderLibFilters(); renderLib(); });
@@ -2849,31 +3009,48 @@ function useLibInBuilder(item){
 
 function renderLib(){
   var q = normFa($("libSearch").value);
-  var items = LIB.filter(function(item){
+  var entries = allLibItems().filter(function(e){
+    var item = e.item;
     var okCat = state.libFilter === "همه"
-      || (state.libFilter === "ویژه حرفه‌ای" ? !!item.pro : item.cat === state.libFilter);
-    var haystack = (item.pro && !state.pro)
+      || (state.libFilter === "ویژه حرفه‌ای" ? !!item.pro
+        : state.libFilter === "رایگان" ? !item.pro
+        : item.cat === state.libFilter);
+    var haystack = isLibLocked(item)
       ? normFa(item.title + " " + item.cat + " " + (item.use || "") + " " + (item.level || ""))
-      : normFa(item.title + " " + item.text + " " + item.cat + " " + (item.use || "")
+      : normFa(item.title + " " + (item.text || "") + " " + item.cat + " " + (item.use || "")
                + " " + (item.level || "") + " " + (item.exIn || "") + " " + (item.exOut || ""));
-    var okQ = !q || haystack.indexOf(q) !== -1;
-    return okCat && okQ;
+    return okCat && (!q || haystack.indexOf(q) !== -1);
   });
-  if(!items.length){
+  if(!entries.length){
     $("libGrid").innerHTML = '<p class="lib-empty">پرامپتی با این جست‌وجو پیدا نشد؛ یک کلمه دیگر امتحان کن یا فیلتر دسته را روی «همه» بگذار.</p>';
     return;
   }
-  $("libGrid").innerHTML = items.map(function(item){
-    var idx = LIB.indexOf(item);
-    var locked = item.pro && !state.pro;
-    var fav = !!favorites[idx];
+  $("libGrid").innerHTML = entries.map(function(e){
+    var item = e.item;
+    var locked = isLibLocked(item);
+    var fav = !!favorites[e.key];
+    var lockCta;
+    if(!item.srvId){
+      lockCta = '<a class="btn btn-primary btn-sm" href="#buy">' + LOCK_SVG + ' خرید اشتراک حرفه‌ای</a>';
+    } else if(item.pro && !isLoggedIn()){
+      lockCta = '<a class="btn btn-primary btn-sm" href="#login">' + LOCK_SVG + ' ورود و خرید اشتراک</a>';
+    } else if(item.pro){
+      lockCta = '<a class="btn btn-primary btn-sm" href="#buy">' + LOCK_SVG + ' خرید اشتراک حرفه‌ای</a>';
+    } else {
+      lockCta = '<a class="btn btn-primary btn-sm" href="#login">' + LOCK_SVG + ' ورود با تلگرام</a>';
+    }
     return '<article class="lib-card'+(item.pro?' pro-card':'')+(locked?' locked':'')+'">'
       + '<div class="tag-row"><span class="tag'+(item.pro?' pro-tag':'')+'">'+(item.pro ? 'حرفه‌ای · ' : '')+esc(item.cat)+'</span>'
+      + (item.isNew ? '<span class="tag new-tag">جدید</span>' : '')
       + (item.level ? '<span class="tag level-tag">سطح: '+esc(item.level)+'</span>' : '') + '</div>'
       + '<h3>'+esc(item.title)+'</h3>'
       + (item.use ? '<p class="lib-use">'+esc(item.use)+'</p>' : '')
       + (locked
-          ? '<p class="lib-text" aria-hidden="true">این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش، همراه مثال ورودی و خروجی، بعد از فعال‌سازی اشتراک نمایش داده می‌شود.</p>'
+          ? '<p class="lib-text" aria-hidden="true">'
+            + (item.pro
+                ? 'این پرامپت ویژه مشترک‌های حرفه‌ای است و متن کاملش، همراه مثال ورودی و خروجی، بعد از فعال‌سازی اشتراک نمایش داده می‌شود.'
+                : 'متن این پرامپت بعد از ورود با حساب تلگرام نمایش داده می‌شود.')
+            + '</p>'
           : '<p class="lib-text">'+esc(item.text)+'</p>'
             + ((item.exIn || item.exOut)
               ? '<details class="lib-ex"><summary>مثال ورودی و خروجی</summary><div class="ex-body">'
@@ -2883,29 +3060,34 @@ function renderLib(){
               : ''))
       + '<div class="row">'
       + (locked
-          ? '<a class="btn btn-primary btn-sm" href="#buy">'+LOCK_SVG+' خرید اشتراک حرفه‌ای</a>'
-          : '<button type="button" class="btn btn-primary btn-sm" data-copy="'+idx+'">کپی پرامپت</button>'
-            + '<button type="button" class="btn btn-ghost btn-sm" data-use="'+idx+'">استفاده در پرامپت‌ساز</button>')
-      + '<button type="button" class="fav-btn" data-fav="'+idx+'" aria-pressed="'+fav+'" aria-label="افزودن به علاقه‌مندی‌ها">'
+          ? lockCta
+          : '<button type="button" class="btn btn-primary btn-sm" data-copy="'+esc(e.key)+'">کپی پرامپت</button>'
+            + '<button type="button" class="btn btn-ghost btn-sm" data-use="'+esc(e.key)+'">استفاده در پرامپت‌ساز</button>')
+      + '<button type="button" class="fav-btn" data-fav="'+esc(e.key)+'" aria-pressed="'+fav+'" aria-label="افزودن «'+esc(item.title)+'» به علاقه‌مندی‌ها">'
       + '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>'
       + '</div></article>';
   }).join("");
+  var byKey = {};
+  entries.forEach(function(e){ byKey[e.key] = e.item; });
   Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-copy]"), function(btn){
     btn.addEventListener("click", function(){
-      copyText(LIB[Number(btn.dataset.copy)].text, "پرامپت آماده کپی شد؛ جای خالی‌های [متغیر] را پر کن");
+      var item = byKey[btn.dataset.copy];
+      if(item && item.text)
+        copyText(item.text, "پرامپت آماده کپی شد؛ جای خالی‌های [متغیر] را پر کن");
     });
   });
   Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-use]"), function(btn){
     btn.addEventListener("click", function(){
-      useLibInBuilder(LIB[Number(btn.dataset.use)]);
+      var item = byKey[btn.dataset.use];
+      if(item && item.text) useLibInBuilder(item);
     });
   });
   Array.prototype.forEach.call($("libGrid").querySelectorAll("[data-fav]"), function(btn){
     btn.addEventListener("click", function(){
       if(!requirePro("علاقه‌مندی‌ها")) return;
-      var i = Number(btn.dataset.fav);
-      if(favorites[i]){ delete favorites[i]; toast("از علاقه‌مندی‌ها حذف شد"); }
-      else { favorites[i] = true; toast("به علاقه‌مندی‌ها اضافه شد"); }
+      var key = btn.dataset.fav;
+      if(favorites[key]){ delete favorites[key]; toast("از علاقه‌مندی‌ها حذف شد"); }
+      else { favorites[key] = true; toast("به علاقه‌مندی‌ها اضافه شد"); }
       renderLib();
       persistAndSync();
     });
@@ -3574,14 +3756,20 @@ $("calCopy").addEventListener("click", function(){
 /* ---------- exports (pro) ---------- */
 $("exportFavs").addEventListener("click", function(){
   if(!requirePro("خروجی علاقه‌مندی‌ها")) return;
-  var idxs = Object.keys(favorites);
-  if(!idxs.length){ toast("هنوز پرامپتی را به علاقه‌مندی‌ها اضافه نکرده‌ای"); return; }
-  var text = idxs.map(function(i){
-    return "### " + LIB[i].title + " (" + LIB[i].cat + ")\n\n" + LIB[i].text;
+  var keys = Object.keys(favorites);
+  if(!keys.length){ toast("هنوز پرامپتی را به علاقه‌مندی‌ها اضافه نکرده‌ای"); return; }
+  var byKey = {};
+  allLibItems().forEach(function(e){ byKey[e.key] = e.item; });
+  var items = keys.map(function(k){ return byKey[k]; })
+    .filter(function(item){ return item && item.text; });
+  if(!items.length){ toast("متن پرامپت‌های علاقه‌مندی هنوز بارگذاری نشده است؛ کمی بعد دوباره تلاش کن"); return; }
+  var text = items.map(function(item){
+    return "### " + item.title + " (" + item.cat + ")\n\n" + item.text;
   }).join("\n\n——————————\n\n");
   downloadText("favorite-prompts.txt", text);
   toast("فایل علاقه‌مندی‌ها دانلود شد");
 });
+
 $("exportHistory").addEventListener("click", function(){
   if(!requirePro("خروجی تاریخچه")) return;
   if(!promptHistory.length){ toast("تاریخچه‌ای برای خروجی گرفتن نیست"); return; }
@@ -3649,7 +3837,7 @@ function saveAccount(){
     if(!isLoggedIn()){ localStorage.removeItem(ACCOUNT_KEY); return; }
     localStorage.setItem(ACCOUNT_KEY, JSON.stringify({
       token: state.account.token, name: state.account.name, username: state.account.username,
-      sub: state.sub, referral: state.referral, devices: deviceCount, deviceLimit: deviceLimit
+      isAdmin: !!state.isAdmin, sub: state.sub, referral: state.referral, devices: deviceCount, deviceLimit: deviceLimit
     }));
   } catch(e){}
 }
@@ -3666,6 +3854,7 @@ function restoreAccount(){
                       username: typeof a.username === "string" ? a.username : "" };
     state.sub = (a.sub && typeof a.sub === "object") ? a.sub : null;
     state.referral = validReferral(a.referral);
+    state.isAdmin = a.isAdmin === true;
     if(typeof a.devices === "number") deviceCount = a.devices;
     if(typeof a.deviceLimit === "number" && a.deviceLimit > 0) deviceLimit = a.deviceLimit;
     state.pro = computePro();
@@ -3709,6 +3898,9 @@ function applyAccountData(data, token){
   /* سرور قدیمی فیلد referral ندارد؛ در آن حالت بخش دعوت «به‌زودی» می‌شود */
   state.referral = Object.prototype.hasOwnProperty.call(data, "referral")
     ? validReferral(data.referral) : null;
+  /* مدیر بودن را سرور در پاسخ login/status می‌گوید؛ بخش مدیریت فقط با آن دیده می‌شود */
+  if(Object.prototype.hasOwnProperty.call(data, "isAdmin"))
+    state.isAdmin = data.isAdmin === true;
   if(typeof data.devices === "number") deviceCount = data.devices;
   if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
   state.pro = computePro();
@@ -3739,6 +3931,7 @@ function showPro(pane){
   if(pane === "account"){
     renderAccount();
     renderAccountHistory();
+    if(state.isAdmin) fetchAdminList();
     checkStatus(function(){ renderAccount(); renderAccountHistory(); });
   }
   window.scrollTo({top:0, behavior:"smooth"});
@@ -3863,6 +4056,7 @@ $("loginForm").addEventListener("submit", function(e){
     clearStoredRef();
     $("loginCode").value = "";
     applyAccountData(data, data.sessionToken);
+    fetchConfig(); /* متن پرامپت‌های حرفه‌ای کتابخانه برای مشترک/مدیر باز شود */
     var name = state.account.name;
     toast(state.pro
       ? "خوش آمدی" + (name ? "، " + name : "") + "؛ اشتراک حرفه‌ای‌ات فعال است"
@@ -3886,7 +4080,9 @@ function checkStatus(done){
       return;
     }
     var wasPro = state.pro;
+    var wasAdmin = state.isAdmin;
     applyAccountData(data);
+    if(state.pro !== wasPro || state.isAdmin !== wasAdmin) fetchConfig();
     if(!wasPro && state.pro)
       toast("اشتراک حرفه‌ای‌ات فعال شد؛ همه ابزارها باز شدند و تبلیغ‌ها حذف شدند");
     else if(wasPro && !state.pro && subStatus() === "expired")
@@ -3903,6 +4099,9 @@ function clearSessionLocal(){
   state.account = null;
   state.sub = null;
   state.referral = null;
+  state.isAdmin = false;
+  adminLib = null;
+  resetAdminPromptForm();
   state.pro = false;
   deviceCount = null;
   saveAccount();
@@ -3916,6 +4115,7 @@ function clearSessionLocal(){
   if(PRO_COUNTS.indexOf(state.count) !== -1) state.count = COUNTS[1];
   applyProUI();
   regenerateSilent();
+  fetchConfig(); /* بدون token: متن پرامپت‌های حرفه‌ای از صفحه جمع شود */
 }
 function sessionExpired(){
   if(!isLoggedIn()) return;
@@ -3965,12 +4165,12 @@ $("logoutConfirmNo").addEventListener("click", function(){
 function buyFlowHtml(renew){
   return '<div class="order-row"><span>اشتراک حرفه‌ای پرامپتینو</span><b>ماهانه</b></div>'
     + '<div class="order-row"><span>روش پرداخت</span><span>کارت‌به‌کارت در بات تلگرام</span></div>'
-    + '<div class="order-row total"><span>مبلغ قابل پرداخت</span><span>۴۹٬۰۰۰ تومان</span></div>'
+    + '<div class="order-row total"><span>مبلغ قابل پرداخت</span><span>' + priceText() + '</span></div>'
     + '<a class="btn btn-tg" href="https://t.me/' + BOT_USERNAME + '?start=plan_monthly" target="_blank" rel="noopener" style="margin-top:18px">'
     + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>'
     + (renew ? "تمدید اشتراک در بات تلگرام" : "خرید اشتراک در بات تلگرام") + '</a>'
     + '<ol class="flow">'
-    + '<li><b>در بات، شماره کارت را می‌بینی</b> و ۴۹٬۰۰۰ تومان را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>'
+    + '<li><b>در بات، شماره کارت را می‌بینی</b> و ' + priceText() + ' را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>'
     + '<li><b>عکس رسید را برای بات می‌فرستی</b> تا سفارشت ثبت شود.</li>'
     + '<li><b>بعد از تأیید مدیر،</b> اشتراک روی حساب تلگرامت آماده می‌شود؛ با کد ورود بات وارد سایت می‌شوی و اشتراک فعال می‌شود. <b>مدت اشتراک از همان اولین ورود شروع می‌شود، نه از زمان خرید.</b></li>'
     + '</ol>';
@@ -4009,7 +4209,7 @@ function renderBuy(){
       + '<p style="color:var(--muted);margin:0 0 18px">اشتراک قبلی‌ات تا ' + faDate(state.sub.expiresAt)
       + ' بود. با تمدید، یک ماه دیگر همه امکانات حرفه‌ای روی همین حساب تلگرامت فعال می‌شود.</p>'
     : '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">اشتراک ماهانه حرفه‌ای</h3>'
-      + '<p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ۴۹٬۰۰۰ تومان. خرید در بات '
+      + '<p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ' + priceText() + '. خرید در بات '
       + 'تلگرام انجام می‌شود و اشتراک به حساب تلگرامت وصل می‌شود؛ هر حساب در هر لحظه فقط یک اشتراک دارد.</p>';
   var note = isLoggedIn()
     ? '<p class="auth-note">وارد حساب '
@@ -4106,6 +4306,7 @@ function aiResetLabel(iso){
   } catch(e){ return ""; }
 }
 function renderAccount(){
+  renderAdminSection();
   renderReferral();
   updateSharePop();
   var usage = aiUsage();
@@ -4179,7 +4380,7 @@ function renderAccount(){
   $("acctPlan").textContent = st === "none" ? "رایگان" : planLabel(state.sub.plan);
   $("acctPlanSub").textContent = st === "active"
     ? "تمدید بعد از پایان اشتراک، از بات تلگرام"
-    : "اشتراک فقط ماهانه و ۴۹٬۰۰۰ تومان است";
+    : "اشتراک فقط ماهانه و " + priceText() + " است";
   var buyBtn = $("acctBuyBtn");
   if(st === "active" || st === "pending"){
     buyBtn.hidden = true;
@@ -4321,6 +4522,7 @@ $("histSearch").addEventListener("input", renderAccountHistory);
 $("histFilter").addEventListener("change", renderAccountHistory);
 $("acctRefresh").addEventListener("click", function(){
   $("acctStatusNote").textContent = "در حال به‌روزرسانی اطلاعات حساب…";
+  fetchConfig();
   checkStatus(function(ok){
     if(!isLoggedIn()) return;
     $("acctStatusNote").textContent = ok
@@ -4329,6 +4531,347 @@ $("acctRefresh").addEventListener("click", function(){
     renderAccount();
     renderAccountHistory();
   });
+});
+
+
+/* ---------- مدیریت: قیمت اشتراک و کتابخانه (فقط مدیر) ----------
+   قرارداد سرور (Apps Script با JSONP و همان PROMPTINO_API_URL):
+   - action=config[&token] -> {ok, priceToman, isAdmin,
+       library:[{id,title,desc,category,pro,isNew,text?}]}
+     متن کامل پرامپت حرفه‌ای فقط برای مشترک فعال یا مدیر می‌آید.
+   - action=admin_list&token -> {ok, priceToman, library:[همه با text کامل]} (فقط مدیر)
+   - action=admin_set_price&token&price -> {ok, priceToman}
+   - action=admin_add_prompt&token&title&desc&category&pro(0/1)&text -> {ok, prompt}
+   - action=admin_update_prompt&token&id&title&desc&category&pro&text -> {ok, prompt}
+   - action=admin_delete_prompt&token&id -> {ok}
+   خطاها: unauthorized | forbidden | invalid | not_found
+   پاسخ login و status هم isAdmin دارد. هیچ کلیدی در سایت نیست؛ مدیر بودن
+   را سرور از روی token نشست تشخیص می‌دهد و بخش مدیریت فقط با isAdmin
+   درست نمایش داده می‌شود. همه متن‌های سرور قبل از نمایش escape می‌شوند. */
+var ADMIN_ERRORS = {
+  unauthorized: "نشستت پایان یافته است؛ دوباره با کد بات تلگرام وارد شو.",
+  forbidden: "این حساب دسترسی مدیریت ندارد.",
+  invalid: "اطلاعات واردشده درست نیست؛ فیلدها را چک کن و دوباره تلاش کن.",
+  not_found: "این پرامپت پیدا نشد؛ شاید قبلاً حذف شده باشد. فهرست را تازه کن.",
+  network: "اتصال به سرور برقرار نشد؛ اینترنتت را چک کن و دوباره تلاش کن.",
+  server_error: "سرور پاسخ درستی نداد؛ کمی بعد دوباره تلاش کن."
+};
+function adminErrText(err, data){
+  var code = err || (data && data.error);
+  return ADMIN_ERRORS[code] || ADMIN_ERRORS.server_error;
+}
+function setAdminMsg(id, msg, ok){
+  var el = $(id);
+  if(!el) return;
+  el.textContent = msg || "";
+  el.className = "admin-msg" + (msg ? (ok ? " ok" : " err") : "");
+}
+function normalizeServerPrompt(p){
+  if(!p || typeof p !== "object") return null;
+  var id = (typeof p.id === "string" || typeof p.id === "number")
+    ? String(p.id).slice(0, 80) : "";
+  var title = clean(p.title).slice(0, 200);
+  if(!id || !title) return null;
+  return {
+    srvId: id,
+    title: title,
+    use: clean(p.desc).slice(0, 500),
+    cat: clean(p.category).slice(0, 80) || "عمومی",
+    pro: p.pro === true || p.pro === 1 || p.pro === "1",
+    isNew: p.isNew === true || p.isNew === 1 || p.isNew === "1",
+    level: "",
+    text: typeof p.text === "string"
+      ? p.text.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").slice(0, 30000)
+      : ""
+  };
+}
+function normalizeServerLib(list){
+  if(!Array.isArray(list)) return [];
+  var out = [], seen = {};
+  list.slice(0, 500).forEach(function(p){
+    var item = normalizeServerPrompt(p);
+    if(item && !seen[item.srvId]){ seen[item.srvId] = true; out.push(item); }
+  });
+  return out;
+}
+/* تنظیمات سایت از سرور: قیمت، مدیر بودن و پرامپت‌های اضافه‌شده کتابخانه.
+   خطا یا سرور قدیمی: پیش‌فرض‌ها (قیمت ۴۹٬۰۰۰ و کتابخانه داخلی) سالم می‌مانند. */
+function fetchConfig(done, skipAdminList){
+  var seq = ++configSeq;
+  var params = {action:"config"};
+  if(isLoggedIn()) params.token = state.account.token;
+  apiRequest(params, 20000, function(data, err){
+    if(seq !== configSeq){ if(done) done(false); return; }
+    if(err || !data || !data.ok){ if(done) done(false); return; }
+    if(typeof data.priceToman === "number") setPrice(data.priceToman);
+    if(Object.prototype.hasOwnProperty.call(data, "isAdmin"))
+      state.isAdmin = data.isAdmin === true && isLoggedIn();
+    if(Array.isArray(data.library)) serverLib = normalizeServerLib(data.library);
+    renderLibFilters();
+    renderLib();
+    renderAdminSection();
+    if(state.isAdmin && !skipAdminList) fetchAdminList();
+    if(done) done(true);
+  });
+}
+function fetchAdminList(){
+  if(!isLoggedIn() || !state.isAdmin) return;
+  apiRequest({action:"admin_list", token:state.account.token}, 20000, function(data, err){
+    if(!isLoggedIn() || !state.isAdmin) return;
+    if(err || !data || !data.ok){
+      if(data && data.error === "forbidden"){
+        state.isAdmin = false;
+        adminLib = null;
+        renderAdminSection();
+        return;
+      }
+      setAdminMsg("adminListMsg", adminErrText(err, data), false);
+      return;
+    }
+    /* فقط پیام خطای قبلی پاک شود؛ پیام موفقیت حذف با تازه‌سازی از بین نرود */
+    var listMsg = $("adminListMsg");
+    if(listMsg && listMsg.classList.contains("err")) setAdminMsg("adminListMsg", "");
+    if(typeof data.priceToman === "number") setPrice(data.priceToman);
+    if(Array.isArray(data.library)) adminLib = normalizeServerLib(data.library);
+    renderAdminSection();
+  });
+}
+function refreshAdminData(){
+  fetchAdminList();
+  fetchConfig(null, true);
+}
+function renderAdminSection(){
+  var sec = $("acctAdmin");
+  if(!sec) return;
+  var show = isLoggedIn() && state.isAdmin;
+  sec.hidden = !show;
+  if(!show) return;
+  $("adminCurrentPrice").textContent = priceText();
+  var priceInput = $("adminPriceInput");
+  if(document.activeElement !== priceInput) priceInput.value = state.priceToman;
+  var cats = [];
+  LIB.concat(serverLib).forEach(function(item){
+    if(cats.indexOf(item.cat) === -1) cats.push(item.cat);
+  });
+  $("adminCatList").innerHTML = cats.map(function(c){
+    return '<option value="' + esc(c) + '"></option>';
+  }).join("");
+  renderAdminList();
+}
+function adminItems(){ return adminLib || serverLib; }
+function renderAdminList(){
+  var box = $("adminLibList");
+  if(!box) return;
+  var items = adminItems();
+  if(!items.length){
+    box.innerHTML = '<p class="admin-empty">هنوز پرامپتی از پنل مدیریت اضافه نشده است؛ اولین پرامپت را با فرم بالا اضافه کن.</p>';
+    return;
+  }
+  box.innerHTML = items.map(function(item){
+    return '<div class="admin-item"><div class="admin-item-main">'
+      + '<b>' + esc(item.title) + '</b>'
+      + '<span class="admin-item-meta">' + esc(item.cat) + ' · ' + (item.pro ? 'حرفه‌ای' : 'رایگان') + '</span>'
+      + (item.use ? '<span class="admin-item-desc">' + esc(item.use) + '</span>' : '')
+      + '</div><div class="admin-item-actions">'
+      + '<button type="button" class="btn btn-ghost btn-sm" data-admin-edit="' + esc(item.srvId) + '">ویرایش</button>'
+      + '<button type="button" class="btn btn-danger-ghost btn-sm" data-admin-del="' + esc(item.srvId) + '">حذف</button>'
+      + '</div></div>';
+  }).join("");
+  Array.prototype.forEach.call(box.querySelectorAll("[data-admin-edit]"), function(btn){
+    btn.addEventListener("click", function(){ startEditAdminPrompt(btn.dataset.adminEdit); });
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-admin-del]"), function(btn){
+    btn.addEventListener("click", function(){ askDeleteAdminPrompt(btn.dataset.adminDel, btn); });
+  });
+}
+function findAdminItem(id){
+  var items = adminItems();
+  for(var i = 0; i < items.length; i++) if(items[i].srvId === id) return items[i];
+  return null;
+}
+function resetAdminPromptForm(){
+  adminEditingId = null;
+  if(!$("adminPromptForm")) return;
+  $("adminTitle").value = "";
+  $("adminDesc").value = "";
+  $("adminCategory").value = "";
+  $("adminPro").value = "0";
+  $("adminText").value = "";
+  $("adminPromptFormTitle").textContent = "افزودن پرامپت به کتابخانه";
+  $("adminPromptSave").textContent = "افزودن پرامپت به کتابخانه";
+  $("adminPromptCancel").hidden = true;
+}
+function startEditAdminPrompt(id){
+  var item = findAdminItem(id);
+  if(!item) return;
+  if(!item.text){
+    setAdminMsg("adminPromptMsg",
+      "متن کامل این پرامپت هنوز بارگذاری نشده است؛ چند لحظه صبر کن و دوباره روی ویرایش بزن.", false);
+    fetchAdminList();
+    return;
+  }
+  adminEditingId = item.srvId;
+  $("adminTitle").value = item.title;
+  $("adminDesc").value = item.use || "";
+  $("adminCategory").value = item.cat;
+  $("adminPro").value = item.pro ? "1" : "0";
+  $("adminText").value = item.text;
+  $("adminPromptFormTitle").textContent = "ویرایش پرامپت «" + item.title + "»";
+  $("adminPromptSave").textContent = "ذخیره ویرایش";
+  $("adminPromptCancel").hidden = false;
+  setAdminMsg("adminPromptMsg", "");
+  $("adminPromptBox").scrollIntoView({behavior:"smooth", block:"center"});
+  setTimeout(function(){ $("adminTitle").focus(); }, 350);
+}
+function askDeleteAdminPrompt(id, fromBtn){
+  var item = findAdminItem(id);
+  if(!item) return;
+  confirmReturnFocus = fromBtn || null;
+  confirmAction = function(){ deleteAdminPrompt(item); };
+  $("confirmTitle").textContent = "حذف این پرامپت؟";
+  $("confirmText").textContent = "پرامپت «" + item.title
+    + "» از کتابخانه حذف می‌شود و دیگر برای کاربران نمایش داده نمی‌شود.";
+  $("confirmYes").textContent = "حذف پرامپت";
+  $("confirmPop").hidden = false;
+  $("confirmNo").focus();
+}
+function setAdminBusy(busy){
+  adminBusy = busy;
+  ["adminPriceSave", "adminPromptSave", "adminPromptCancel", "adminRefreshBtn"]
+    .forEach(function(id){ var el = $(id); if(el) el.disabled = busy; });
+}
+/* خطای دسترسی در عملیات مدیریت: نشست مرده یعنی ورود دوباره،
+   forbidden یعنی این حساب دیگر مدیر نیست و بخش مدیریت پنهان می‌شود */
+function handleAdminAuthError(data){
+  if(data && data.error === "unauthorized"){ sessionExpired(); return true; }
+  if(data && data.error === "forbidden"){
+    state.isAdmin = false;
+    adminLib = null;
+    renderAdminSection();
+    toast(ADMIN_ERRORS.forbidden);
+    return true;
+  }
+  return false;
+}
+function upsertServerPrompt(item){
+  if(!item) return;
+  [serverLib, adminLib].forEach(function(list){
+    if(!list) return;
+    for(var i = 0; i < list.length; i++){
+      if(list[i].srvId === item.srvId){ list[i] = item; return; }
+    }
+    list.push(item);
+  });
+}
+function parseFaNumber(raw){
+  var s = String(raw || "")
+    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/[^0-9]/g, "");
+  return s ? parseInt(s, 10) : NaN;
+}
+function deleteAdminPrompt(item){
+  if(adminBusy || !isLoggedIn()) return;
+  setAdminBusy(true);
+  setAdminMsg("adminListMsg", "");
+  apiRequest({action:"admin_delete_prompt", token:state.account.token, id:item.srvId},
+    20000, function(data, err){
+      setAdminBusy(false);
+      if(err || !data || !data.ok){
+        if(!handleAdminAuthError(data))
+          setAdminMsg("adminListMsg", adminErrText(err, data), false);
+        if(data && data.error === "not_found") refreshAdminData();
+        return;
+      }
+      serverLib = serverLib.filter(function(x){ return x.srvId !== item.srvId; });
+      if(adminLib) adminLib = adminLib.filter(function(x){ return x.srvId !== item.srvId; });
+      if(adminEditingId === item.srvId) resetAdminPromptForm();
+      renderLibFilters();
+      renderLib();
+      renderAdminSection();
+      setAdminMsg("adminListMsg", "پرامپت «" + item.title + "» از کتابخانه حذف شد.", true);
+      refreshAdminData();
+    });
+}
+$("adminPriceForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(adminBusy || !isLoggedIn() || !state.isAdmin) return;
+  var price = parseFaNumber($("adminPriceInput").value);
+  if(!isFinite(price) || price <= 0 || price > 999999999){
+    setAdminMsg("adminPriceMsg",
+      "قیمت را به تومان و به‌صورت عدد وارد کن؛ مثلاً ۴۹۰۰۰.", false);
+    $("adminPriceInput").focus();
+    return;
+  }
+  setAdminBusy(true);
+  setAdminMsg("adminPriceMsg", "");
+  apiRequest({action:"admin_set_price", token:state.account.token, price:price},
+    20000, function(data, err){
+      setAdminBusy(false);
+      if(err || !data || !data.ok){
+        if(!handleAdminAuthError(data))
+          setAdminMsg("adminPriceMsg", adminErrText(err, data), false);
+        return;
+      }
+      setPrice(typeof data.priceToman === "number" ? data.priceToman : price);
+      $("adminPriceInput").value = state.priceToman;
+      setAdminMsg("adminPriceMsg",
+        "قیمت اشتراک به " + priceText() + " به‌روز شد و در همه جای سایت اعمال شد.", true);
+      toast("قیمت اشتراک شد " + priceText());
+    });
+});
+$("adminPromptForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  if(adminBusy || !isLoggedIn() || !state.isAdmin) return;
+  var title = clean($("adminTitle").value).slice(0, 200);
+  var desc = clean($("adminDesc").value).slice(0, 500);
+  var category = clean($("adminCategory").value).slice(0, 80);
+  var pro = $("adminPro").value === "1" ? 1 : 0;
+  var text = $("adminText").value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim();
+  if(!title || !category || !text){
+    setAdminMsg("adminPromptMsg",
+      "عنوان، دسته‌بندی و متن کامل پرامپت لازم است؛ فیلدهای ستاره‌دار را پر کن.", false);
+    return;
+  }
+  var editing = adminEditingId;
+  var params = {
+    action: editing ? "admin_update_prompt" : "admin_add_prompt",
+    token: state.account.token,
+    title: title, desc: desc, category: category, pro: pro, text: text
+  };
+  if(editing) params.id = editing;
+  setAdminBusy(true);
+  setAdminMsg("adminPromptMsg", "");
+  apiRequest(params, 30000, function(data, err){
+    setAdminBusy(false);
+    if(err || !data || !data.ok){
+      if(!handleAdminAuthError(data))
+        setAdminMsg("adminPromptMsg", adminErrText(err, data), false);
+      return;
+    }
+    var saved = normalizeServerPrompt(data.prompt);
+    if(saved){
+      if(!saved.text) saved.text = text;
+      upsertServerPrompt(saved);
+    }
+    resetAdminPromptForm();
+    renderLibFilters();
+    renderLib();
+    renderAdminSection();
+    setAdminMsg("adminPromptMsg", editing
+      ? "ویرایش پرامپت ذخیره شد و کتابخانه به‌روز شد."
+      : "پرامپت تازه به کتابخانه اضافه شد و با برچسب «جدید» نمایش داده می‌شود.", true);
+    refreshAdminData();
+  });
+});
+$("adminPromptCancel").addEventListener("click", function(){
+  resetAdminPromptForm();
+  setAdminMsg("adminPromptMsg", "");
+});
+$("adminRefreshBtn").addEventListener("click", function(){
+  if(adminBusy) return;
+  setAdminMsg("adminListMsg", "");
+  refreshAdminData();
 });
 
 /* ---------- routing ---------- */
@@ -4507,8 +5050,16 @@ function buildUserData(forSync){
       avoid: clipStr(state.brand.avoid, 200),
       cta: clipStr(state.brand.cta, 160)
     } : null,
-    favorites: forSync ? favIdx.map(function(i){ return Number(i); })
-      : favIdx.map(function(i){ return { i: Number(i), t: clipStr(LIB[i] ? LIB[i].title : "", 70) }; }),
+    favorites: favIdx.map(function(k){
+      if(k.indexOf("srv:") === 0){
+        var srvId = k.slice(4), srvTitle = "";
+        for(var j = 0; j < serverLib.length; j++)
+          if(serverLib[j].srvId === srvId){ srvTitle = serverLib[j].title; break; }
+        return forSync ? { s: srvId } : { s: srvId, t: clipStr(srvTitle, 70) };
+      }
+      return forSync ? Number(k)
+        : { i: Number(k), t: clipStr(LIB[k] ? LIB[k].title : "", 70) };
+    }),
     history: hist,
     histDel: serializeHistDel(forSync),
     prefs: { cat: state.cat, tone: state.tone, length: state.length, lang: state.lang,
@@ -4592,6 +5143,10 @@ function applyUserData(data){
     data.favorites.slice(0, 60).forEach(function(f){
       if(f === null || f === undefined) return;
       if(typeof f === "number"){ if(LIB[f]) favorites[f] = true; return; }
+      if(typeof f === "string"){ if(f.indexOf("srv:") === 0) favorites[f] = true; return; }
+      if(f && typeof f.s === "string" && f.s){
+        favorites["srv:" + f.s.slice(0, 80)] = true; return;
+      }
       var idx = Number(f.i);
       if(LIB[idx] && (!f.t || LIB[idx].title === f.t)) favorites[idx] = true;
       else if(f.t){
@@ -4728,8 +5283,15 @@ function syncPull(){
       if(histDelHasLocalExtras(serverDel)) extras = true;
       mergeHistDel(serverDel);
       var serverFav = {};
-      (merged.favorites || []).forEach(function(f){ serverFav[typeof f === "number" ? f : f.i] = true; });
-      var localFav = Object.keys(favorites).map(Number).filter(function(i){ return !serverFav[i]; });
+      (merged.favorites || []).forEach(function(f){
+        if(typeof f === "number") serverFav[String(f)] = true;
+        else if(typeof f === "string") serverFav[f] = true;
+        else if(f && typeof f.s === "string") serverFav["srv:" + f.s] = true;
+        else if(f && typeof f.i === "number") serverFav[String(f.i)] = true;
+      });
+      var localFav = Object.keys(favorites)
+        .filter(function(k){ return !serverFav[k]; })
+        .map(function(k){ return k.indexOf("srv:") === 0 ? { s: k.slice(4) } : Number(k); });
       if(localFav.length){ merged.favorites = (merged.favorites || []).concat(localFav); extras = true; }
       var serverHistory = (merged.history || []).filter(function(h){
         return h && !histIsDeleted(histKeyOfSerialized(h), Number(h.ts) || 0);
@@ -4877,6 +5439,7 @@ renderAccountHistory();
 uiReady = true;
 syncPull();
 checkStatus();
+fetchConfig(); /* قیمت، مدیر بودن و پرامپت‌های کتابخانه از سرور */
 var initialPane = paneForHash(location.hash);
 if(initialPane) showPro(initialPane);
 </script>
