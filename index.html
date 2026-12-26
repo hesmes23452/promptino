@@ -362,15 +362,21 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .ai-status a{color:#2dd4bf;font-weight:800}
   .ai-result{background:rgba(124,58,237,.14);border:1px solid rgba(167,139,250,.45);border-radius:14px;
     padding:18px;white-space:pre-wrap;line-height:1.95;font-size:1rem;max-height:520px;overflow:auto;margin-top:14px}
-  .model-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  .model-row{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .model-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .model-row .model-label{color:var(--panel-muted);font-size:.85rem;font-weight:700}
+  .model-group{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start}
+  .model-group-label{color:var(--panel-muted);font-size:.75rem;font-weight:800;line-height:1.6;padding-top:6px;white-space:nowrap}
+  .model-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:430px}
   .btn-model{background:rgba(255,255,255,.08);color:var(--panel-ink);border:1px solid rgba(255,255,255,.16);
-    border-radius:999px;padding:8px 15px;font-weight:800;font-size:.88rem;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+    border-radius:999px;padding:5px 4px;font-weight:700;font-size:.78rem;line-height:1.5;min-height:32px;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;white-space:nowrap}
+  .btn-model .mono{overflow:hidden;text-overflow:ellipsis}
+  .btn-model:hover{border-color:rgba(255,255,255,.38)}
+  .btn-model:focus-visible{outline:2px solid #2dd4bf;outline-offset:2px}
   .btn-model.locked{color:var(--amber);border-color:rgba(237,169,63,.45)}
   .btn-model[aria-pressed="true"]{background:#2dd4bf;color:#052e2b;border-color:transparent}
-  .model-group{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .model-group-label{color:var(--panel-muted);font-size:.78rem;font-weight:700}
-  .model-note{flex-basis:100%;margin:2px 0 0;color:var(--panel-muted);font-size:.82rem;line-height:1.9}
+  .model-note{margin:2px 0 0;color:var(--panel-muted);font-size:.82rem;line-height:1.9}
   .model-row.is-image #modelGroupImage .btn-model{border-color:#2dd4bf;color:#2dd4bf}
   .model-row.is-image #modelGroupImage .model-group-label{color:#2dd4bf}
   .bd-tip{margin:-2px 0 9px;color:var(--panel-muted);font-size:.8rem;line-height:1.9}
@@ -778,21 +784,27 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
           </div>
         </div>
         <div class="model-row" id="modelRow" role="group" aria-label="نسخه مخصوص هر مدل هوش مصنوعی">
-          <span class="model-label">نسخه مخصوص مدل:</span>
-          <span class="model-group"><span class="model-group-label">متن</span>
-            <button class="btn-model" type="button" data-model="chatgpt" aria-pressed="false"><span class="mono">ChatGPT</span></button>
-            <button class="btn-model" type="button" data-model="claude" aria-pressed="false"><span class="mono">Claude</span></button>
-            <button class="btn-model" type="button" data-model="gemini" aria-pressed="false"><span class="mono">Gemini</span></button>
-            <button class="btn-model" type="button" data-model="grok" aria-pressed="false"><span class="mono">Grok</span></button>
-            <button class="btn-model" type="button" data-model="deepseek" aria-pressed="false"><span class="mono">DeepSeek</span></button>
-            <button class="btn-model" type="button" data-model="copilot" aria-pressed="false" title="Microsoft Copilot"><span class="mono">Copilot</span></button>
-          </span>
-          <span class="model-group" id="modelGroupImage"><span class="model-group-label">تصویر</span>
-            <button class="btn-model" type="button" data-model="midjourney" aria-pressed="false"><span class="mono">Midjourney</span></button>
-            <button class="btn-model" type="button" data-model="dalle" aria-pressed="false" title="DALL·E / ChatGPT Images"><span class="mono">DALL·E</span></button>
-            <button class="btn-model" type="button" data-model="sd" aria-pressed="false" title="Stable Diffusion / Flux"><span class="mono">Stable Diffusion / Flux</span></button>
-          </span>
-          <span class="pro-badge" data-pro-badge>حرفه‌ای</span>
+          <div class="model-head">
+            <span class="model-label">نسخه مخصوص مدل:</span>
+            <span class="pro-badge" data-pro-badge>حرفه‌ای</span>
+          </div>
+          <div class="model-group"><span class="model-group-label">متن</span>
+            <div class="model-chips">
+              <button class="btn-model" type="button" data-model="chatgpt" aria-pressed="false"><span class="mono">ChatGPT</span></button>
+              <button class="btn-model" type="button" data-model="claude" aria-pressed="false"><span class="mono">Claude</span></button>
+              <button class="btn-model" type="button" data-model="gemini" aria-pressed="false"><span class="mono">Gemini</span></button>
+              <button class="btn-model" type="button" data-model="grok" aria-pressed="false"><span class="mono">Grok</span></button>
+              <button class="btn-model" type="button" data-model="deepseek" aria-pressed="false"><span class="mono">DeepSeek</span></button>
+              <button class="btn-model" type="button" data-model="copilot" aria-pressed="false" title="Microsoft Copilot"><span class="mono">Copilot</span></button>
+            </div>
+          </div>
+          <div class="model-group" id="modelGroupImage"><span class="model-group-label">تصویر</span>
+            <div class="model-chips">
+              <button class="btn-model" type="button" data-model="midjourney" aria-pressed="false"><span class="mono">Midjourney</span></button>
+              <button class="btn-model" type="button" data-model="dalle" aria-pressed="false" title="DALL·E / ChatGPT Images"><span class="mono">DALL·E</span></button>
+              <button class="btn-model" type="button" data-model="sd" aria-pressed="false" title="Stable Diffusion / Flux"><span class="mono">SD / Flux</span></button>
+            </div>
+          </div>
           <p class="model-note" id="modelNote">هر نسخه با ساختار و دستورهای مخصوص همان مدل بازنویسی می‌شود؛ مثلاً Claude با برچسب‌های XML، DeepSeek با استدلال مرحله‌ای و Midjourney با پرامپت انگلیسی و پارامترهای خودش. تفاوت نسخه‌ها در ساختار و دستورهاست، نه فقط اسم مدل.</p>
         </div>
         <div class="promptHistory" id="promptHistory">
