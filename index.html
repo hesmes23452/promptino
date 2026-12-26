@@ -13,7 +13,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://script.googleusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M96 64h320a64 64 0 0 1 64 64v192a64 64 0 0 1-64 64H224l-96 80v-80H96a64 64 0 0 1-64-64V128a64 64 0 0 1 64-64z'/%3E%3Ctext x='216' y='330' font-family='Arial' font-size='230' font-weight='800' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3Cpath fill='%23fff' d='M356 108l14.5 42.5L413 165l-42.5 14.5L356 222l-14.5-42.5L299 165l42.5-14.5z'/%3E%3C/svg%3E" />
 <title>پرامپتینو | پرامپت‌ساز هوش مصنوعی</title>
-<meta name="description" content="پرامپتینو؛ ابزار فارسی ساخت پرامپت حرفه‌ای برای کپشن، ریلز، تبلیغ، مقاله، ایمیل و تصویرسازی. نسخه رایگان بدون ثبت‌نام؛ اشتراک حرفه‌ای با خرید از بات تلگرام و فعال‌سازی با کد." />
+<meta name="description" content="پرامپتینو؛ ابزار فارسی ساخت پرامپت حرفه‌ای برای کپشن، ریلز، تبلیغ، مقاله، ایمیل و تصویرسازی. نسخه رایگان بدون ثبت‌نام؛ اشتراک حرفه‌ای با خرید از بات تلگرام و ورود با همان حساب تلگرام." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -97,6 +97,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
   .btn-sm{padding:8px 14px;min-height:44px;font-size:.92rem;border-radius:10px}
   .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .btn[hidden]{display:none!important}
 
   /* hero */
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -435,6 +436,12 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
     background:linear-gradient(90deg,#7c3aed,#06b6d4);transition:width .5s ease}
   .acct-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
   .acct-note{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+  .login-code{font-size:1.55rem;letter-spacing:.42em;text-indent:.42em;padding-top:14px;padding-bottom:14px}
+  .status-box{border-radius:16px;padding:18px;margin-bottom:18px;background:var(--accent-soft)}
+  .status-box.warn{background:var(--amber-soft)}
+  .status-box h3{margin:0 0 6px;font-size:1.15rem;font-weight:900}
+  .status-box p{margin:0;color:var(--muted)}
+  .nav-user .u-name{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
   /* account history */
   .acct-hist{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
@@ -571,7 +578,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
     </button>
     <span class="sync-status" id="syncStatus" role="status" aria-live="polite" hidden><span class="dot"></span><span id="syncStatusText"></span></span>
     <span id="navAuth">
-      <a class="btn btn-ghost btn-sm hide-m" href="#activate">فعال‌سازی با کد</a>
+      <a class="btn btn-ghost btn-sm hide-m" href="#login">ورود با تلگرام</a>
       <a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>
     </span>
   </div>
@@ -905,7 +912,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   <div class="wrap">
     <div class="sec-head">
       <h2>رایگان شروع کن، حرفه‌ای ادامه بده</h2>
-      <p>ساخت پرامپت رایگان و بدون ثبت‌نام می‌مونه. اشتراک حرفه‌ای برای کساییه که هر روز محتوا و فروش دارن و ابزارهای قوی‌تر، کتابخانه ویژه و محیط بدون تبلیغ می‌خوان. خرید اشتراک از بات تلگرام پرامپتینو انجام می‌شه؛ بدون درگاه پرداخت. در اولین فعال‌سازی با کد، با شماره موبایل و ایمیلت حساب اشتراکت ساخته می‌شه و پنل «حساب من» رو داری.</p>
+      <p>ساخت پرامپت رایگان و بدون ثبت‌نام می‌مونه. اشتراک حرفه‌ای برای کساییه که هر روز محتوا و فروش دارن و ابزارهای قوی‌تر، کتابخانه ویژه و محیط بدون تبلیغ می‌خوان. خرید اشتراک از بات تلگرام پرامپتینو انجام می‌شه؛ بدون درگاه پرداخت. حساب سایتت همان حساب تلگرامته: با کد یک‌بارمصرف بات وارد می‌شی و پنل «حساب من» رو داری. هر حساب فقط یک اشتراک داره و وقتی تمام شد، از همان بات تمدیدش می‌کنی.</p>
     </div>
     <div class="plans">
       <div class="plan">
@@ -938,7 +945,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>همگام‌سازی پروفایل برند، علاقه‌مندی‌ها و تاریخچه بین همه دستگاه‌هایت</li>
         </ul>
         <a class="btn btn-primary" href="#buy" id="proCta">خرید اشتراک در تلگرام</a>
-        <p style="color:var(--muted);font-size:.9rem;margin:12px 0 0">کارت‌به‌کارت در بات <span class="mono" dir="ltr">@Promptino_Bot</span> · کد فعال‌سازی بعد از تأیید رسید. <b>مدت اشتراک از لحظه‌ای شروع می‌شود که کد را در سایت وارد می‌کنی، نه از زمان خرید</b> و کد تا ۳۰ روز بعد از خرید قابل استفاده است.</p>
+        <p style="color:var(--muted);font-size:.9rem;margin:12px 0 0">کارت‌به‌کارت در بات <span class="mono" dir="ltr">@Promptino_Bot</span> · بعد از تأیید رسید، با کد ورود بات وارد حسابت می‌شوی و اشتراک روی همان حساب تلگرامت فعال می‌شود. <b>مدت اشتراک از اولین ورودت بعد از تأیید شروع می‌شود، نه از زمان خرید.</b></p>
       </div>
     </div>
   </div>
@@ -950,15 +957,15 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
     <div class="sec-head"><h2>پرسش‌های پرتکرار</h2></div>
     <div class="faq">
       <details><summary>استفاده ازش رایگانه؟ ثبت‌نام لازم داره؟</summary>
-        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای خرید از بات تلگرام انجام می‌شود و در اولین فعال‌سازی با کد، شماره موبایل و ایمیل معتبرت را وارد می‌کنی تا حساب اشتراکت ساخته شود.</div></details>
+        <div class="a">ساخت پرامپت و کتابخانه پایه کاملاً رایگانه و هیچ ثبت‌نامی لازم نداره. برای اشتراک حرفه‌ای خرید از بات تلگرام انجام می‌شود و با کد یک‌بارمصرف همان بات وارد سایت می‌شوی؛ حساب سایتت همان حساب تلگرامت است و رمز عبور جدا ندارد.</div></details>
       <details><summary>اشتراک حرفه‌ای چه چیزهایی را باز می‌کند؟</summary>
         <div class="a">بهبود پرامپت با هوش مصنوعی واقعی (روزانه تا ۱۵ بار)، چهار دسته‌بندی ویژه، پروفایل برند خودکار، بهینه‌ساز پرامپت خام، زنجیره سه‌مرحله‌ای، تقویم محتوای ۳۰ روزه، نسخه بهینه برای هر مدل، کتابخانه ویژه، تحلیل دقیق کیفیت، تاریخچه نامحدود و حذف کامل تبلیغ‌ها.</div></details>
       <details><summary>خرید اشتراک چطور انجام می‌شود؟</summary>
-        <div class="a">اشتراک فقط ماهانه و <b>۴۰ هزار تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، کد فعال‌سازی یک‌بارمصرف می‌گیری و آن را در بخش «فعال‌سازی با کد» همین سایت وارد می‌کنی. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
+        <div class="a">اشتراک فقط ماهانه و <b>۴۰ هزار تومان</b> است. درگاه پرداخت نداریم؛ در بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) شماره کارت را می‌بینی، کارت‌به‌کارت می‌کنی و عکس رسید را برای بات می‌فرستی. بعد از تأیید مدیر، اشتراک روی حساب تلگرامت آماده می‌شود؛ در بخش «ورود با تلگرام» همین سایت با کد یک‌بارمصرف بات وارد می‌شوی و اشتراکت فعال می‌شود. هر حساب در هر لحظه فقط یک اشتراک دارد. قبل از واریز حتماً نام صاحب کارت را با چیزی که بات نشان می‌دهد چک کن.</div></details>
       <details><summary>مدت اشتراک از کی شروع می‌شود؟</summary>
-        <div class="a">از لحظه‌ای که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید. پس اگر کد را چند روز بعد وارد کنی، چیزی از اشتراک یک‌ماهه‌ات کم نمی‌شود. فقط کد تا ۳۰ روز بعد از خرید قابل استفاده است.</div></details>
-      <details><summary>کد را گم کردم یا دستگاهم عوض شد؛ چه کار کنم؟</summary>
-        <div class="a">وضعیت اشتراکت در بات با دستور <span class="mono" dir="ltr">/status</span> دیده می‌شود و روی دستگاه جدید با دستور <span class="mono" dir="ltr">/newcode</span> کد تازه می‌گیری. هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ برای دستگاه سوم اول از یکی از دستگاه‌های قبلی خارج شو یا در بات با دستور <span class="mono" dir="ltr">/devices</span> آن را حذف کن.</div></details>
+        <div class="a">از اولین ورودت به سایت بعد از تأیید رسید، نه از زمان خرید. پس اگر چند روز بعد از خرید وارد شوی، چیزی از اشتراک یک‌ماهه‌ات کم نمی‌شود.</div></details>
+      <details><summary>دستگاهم عوض شد یا اشتراکم تمام شد؛ چه کار کنم؟</summary>
+        <div class="a">روی دستگاه جدید کافی است دوباره از بات کد ورود بگیری و با همان حساب تلگرامت وارد شوی؛ اشتراک و پرامپت‌هایت سر جایشان هستند. هر حساب حداکثر روی ۲ دستگاه هم‌زمان وارد می‌شود؛ برای دستگاه سوم اول از یکی از دستگاه‌های قبلی خارج شو یا در بات با دستور <span class="mono" dir="ltr">/devices</span> آن را حذف کن. وقتی اشتراکت تمام شد، تمدید از همان بات باز می‌شود و یک ماه دیگر به حسابت اضافه می‌شود؛ وضعیت اشتراکت را هم در پنل «حساب من» و با دستور <span class="mono" dir="ltr">/status</span> در بات می‌بینی.</div></details>
       <details><summary>پشتیبانی چطور است؟</summary>
         <div class="a">داخل بات تلگرام پرامپتینو (<span class="mono" dir="ltr">@Promptino_Bot</span>) دکمه «پشتیبانی» را بزن و پیامت را بنویس؛ پیام مستقیم برای مدیر می‌رود و جوابش داخل همان بات برایت می‌آید.</div></details>
     </div>
@@ -984,15 +991,15 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
 </footer>
 </div><!-- /homeView -->
 
-<!-- ============ PRO: BUY VIA TELEGRAM / ACTIVATE WITH CODE ============ -->
+<!-- ============ ACCOUNT: TELEGRAM LOGIN / BUY / PANEL ============ -->
 <div id="proView">
   <div class="pro-wrap">
     <a class="btn btn-ghost btn-sm" href="#builder">بازگشت به پرامپت‌ساز</a>
     <div class="pro-grid">
       <aside class="pro-side">
-        <span class="pro-badge">اشتراک حرفه‌ای</span>
-        <h2 style="margin-top:12px">پرامپتینو حرفه‌ای</h2>
-        <p>خرید اشتراک از بات تلگرام انجام می‌شود؛ بدون درگاه پرداخت. در اولین فعال‌سازی با کد، با شماره موبایل و ایمیلت حساب اشتراک ساخته می‌شود و پنل «حساب من» را داری. نسخه رایگان هم بدون هیچ حسابی همیشه باز است. مدت اشتراک از لحظه‌ای شروع می‌شود که کد فعال‌سازی را در سایت وارد می‌کنی، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است. هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ برای دستگاه سوم باید از یکی از دستگاه‌های قبلی خارج شوی.</p>
+        <span class="pro-badge">حساب پرامپتینو</span>
+        <h2 style="margin-top:12px">حسابت، همان حساب تلگرامت است</h2>
+        <p>در پرامپتینو رمز عبور و ثبت‌نام جدا نداریم؛ هر حساب تلگرام دقیقاً یک حساب در سایت دارد. با کد یک‌بارمصرفی که بات برایت می‌فرستد وارد می‌شوی و اشتراکت هم به همان حساب وصل است. هر حساب در هر لحظه فقط یک اشتراک دارد؛ وقتی تمام شد، از همان بات تمدیدش می‌کنی. نسخه رایگان هم بدون ورود همیشه باز است.</p>
         <ul>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهبود پرامپت با هوش مصنوعی واقعی (روزانه تا ۱۵ بار)</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>۴ دسته‌بندی ویژه + کتابخانه طلایی پرامپت‌ها</li>
@@ -1000,7 +1007,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بهینه‌ساز پرامپت خام و زنجیره سه‌مرحله‌ای</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>تقویم محتوای ۳۰ روزه آماده دانلود</li>
           <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>نسخه بهینه برای ChatGPT، Claude و Gemini</li>
-          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بدون تبلیغ، با تاریخچه نامحدود و خروجی گرفتن</li>
+          <li><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg>بدون تبلیغ، با تاریخچه نامحدود و همگام‌سازی بین دستگاه‌ها</li>
         </ul>
         <a class="bot-chip" href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
@@ -1009,85 +1016,40 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       </aside>
 
       <div class="pro-card">
-        <div class="steps" aria-hidden="true">
-          <span id="step1" class="on">۱. اشتراک ماهانه</span>
-          <span id="step2">۲. پرداخت در تلگرام</span>
-          <span id="step3">۳. فعال‌سازی با کد</span>
-        </div>
-        <div class="auth-tabs" role="tablist" aria-label="خرید اشتراک یا فعال‌سازی با کد">
-          <button type="button" role="tab" id="tabBuy" aria-selected="true">خرید اشتراک</button>
-          <button type="button" role="tab" id="tabCode" aria-selected="false">فعال‌سازی با کد</button>
+        <div class="auth-tabs" role="tablist" aria-label="ورود با تلگرام، خرید اشتراک یا حساب من">
+          <button type="button" role="tab" id="tabLogin" aria-selected="true">ورود با تلگرام</button>
+          <button type="button" role="tab" id="tabBuy" aria-selected="false">خرید اشتراک</button>
           <button type="button" role="tab" id="tabAccount" aria-selected="false" hidden>حساب من</button>
         </div>
 
-        <!-- buy -->
-        <div id="buyPane">
-          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">اشتراک ماهانه حرفه‌ای</h3>
-          <p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ۴۰ هزار تومان. با زدن دکمه، بات تلگرام پرامپتینو باز می‌شود.</p>
-          <div class="order-row"><span>اشتراک حرفه‌ای پرامپتینو</span><b id="orderPlan">ماهانه</b></div>
-          <div class="order-row"><span>روش پرداخت</span><span>کارت‌به‌کارت در بات تلگرام</span></div>
-          <div class="order-row total"><span>مبلغ قابل پرداخت</span><span id="orderPrice">۴۰٬۰۰۰ تومان</span></div>
-          <a class="btn btn-tg" id="tgBuyBtn" href="https://t.me/Promptino_Bot?start=plan_monthly" target="_blank" rel="noopener" style="margin-top:18px">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
-            ادامه خرید در بات تلگرام
-          </a>
+        <!-- login with Telegram -->
+        <div id="loginPane">
+          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">ورود با حساب تلگرام</h3>
+          <p style="color:var(--muted);margin:0 0 6px">رمز عبور لازم نیست. اول از بات کد ورود بگیر، بعد همان کد را اینجا وارد کن؛ اگر اولین بارت باشد، حسابت خودکار با همان حساب تلگرام ساخته می‌شود و اشتراکی که خریده باشی روی همین حساب فعال می‌شود.</p>
           <ol class="flow">
-            <li><b>در بات، شماره کارت را می‌بینی</b> و مبلغ پلن را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>
-            <li><b>عکس رسید را برای بات می‌فرستی</b> تا سفارشت ثبت شود.</li>
-            <li><b>بعد از تأیید مدیر،</b> یک <b>کد فعال‌سازی یک‌بارمصرف</b> داخل بات می‌گیری. تا وقتی کد را وارد نکنی، مدت اشتراکت شروع نمی‌شود.</li>
-            <li><b>کد را در تب «فعال‌سازی با کد»</b> همین صفحه وارد می‌کنی؛ در اولین فعال‌سازی شماره موبایل و ایمیل معتبرت را هم برای ساخت حساب اشتراک وارد می‌کنی. امکانات حرفه‌ای باز می‌شود و <b>مدت اشتراک از همان لحظه شروع می‌شود</b>. کد تا ۳۰ روز بعد از خرید قابل استفاده است.</li>
+            <li><b>دکمه زیر را بزن</b> تا بات تلگرام پرامپتینو باز شود و دکمه «شروع» (Start) را بزن.</li>
+            <li><b>بات یک کد ورود ۶ رقمی</b> برایت می‌فرستد؛ کد یک‌بارمصرف است و ۱۰ دقیقه اعتبار دارد.</li>
+            <li><b>کد را اینجا وارد کن</b> تا وارد حسابت شوی؛ روی هر دستگاه دیگری هم با همین روش وارد می‌شوی (حداکثر ۲ دستگاه هم‌زمان).</li>
           </ol>
-          <p class="auth-note">شماره کارت فقط داخل بات نمایش داده می‌شود تا هر پرداخت به سفارش خودش وصل باشد. کد داری؟ <a href="#activate">اینجا فعالش کن</a></p>
-        </div>
-
-        <!-- activate with code -->
-        <div id="codePane" hidden>
-          <h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">کد فعال‌سازی را وارد کن</h3>
-          <p style="color:var(--muted);margin:0 0 18px">کدی که بعد از تأیید رسید، داخل بات تلگرام گرفته‌ای را اینجا بچسبان. مدت اشتراکت از همین لحظه‌ای که کد را وارد می‌کنی شروع می‌شود، نه از زمان خرید؛ کد تا ۳۰ روز بعد از خرید قابل استفاده است.</p>
-          <p style="background:var(--accent-soft);color:var(--accent);border-radius:12px;padding:11px 14px;font-weight:700;font-size:.92rem;margin:0 0 18px">در اولین فعال‌سازی، شماره موبایل و ایمیل معتبر برای ساخت حساب اشتراک لازم است. اگر قبلاً حساب ساخته‌ای، همان شماره و ایمیل حسابت را وارد کن.</p>
-          <p class="api-status" id="apiStatus">اتصال سایت به بات هنوز فعال نشده است؛ کدت را نگه دار و کمی بعد دوباره تلاش کن. مدت اشتراکت تا وقتی کد را وارد نکنی شروع نمی‌شود.</p>
-          <form id="codeForm" novalidate autocomplete="off">
+          <a class="btn btn-tg" href="https://t.me/Promptino_Bot?start=login" target="_blank" rel="noopener" style="margin-top:18px">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+            گرفتن کد ورود از بات تلگرام
+          </a>
+          <form id="loginForm" novalidate autocomplete="off" style="margin-top:24px">
             <div class="field">
-              <label for="codeInput">کد فعال‌سازی</label>
-              <input id="codeInput" class="code-input" type="text" maxlength="19" dir="ltr"
-                     placeholder="PRM-XXXX-XXXX-XXXX" aria-describedby="errCode" />
-              <p class="field-err" id="errCode"></p>
+              <label for="loginCode">کد ورود ۶ رقمی</label>
+              <input id="loginCode" class="code-input login-code" type="text" inputmode="numeric" dir="ltr"
+                     maxlength="6" placeholder="------" aria-describedby="errLogin" autocomplete="one-time-code" />
+              <p class="field-err" id="errLogin"></p>
             </div>
-            <div class="field">
-              <label for="phoneInput">شماره موبایل <span class="req">*</span></label>
-              <input id="phoneInput" type="tel" inputmode="tel" dir="ltr" maxlength="16" autocomplete="tel"
-                     placeholder="09xxxxxxxxx" aria-describedby="errPhone" style="text-align:left" />
-              <p class="field-err" id="errPhone"></p>
-            </div>
-            <div class="field">
-              <label for="emailInput">ایمیل معتبر <span class="req">*</span></label>
-              <input id="emailInput" type="email" inputmode="email" dir="ltr" maxlength="120" autocomplete="email"
-                     placeholder="you@example.com" aria-describedby="errEmail" style="text-align:left" />
-              <p class="field-err" id="errEmail"></p>
-            </div>
-            <button class="btn btn-primary" type="submit" id="redeemBtn" style="width:100%">فعال‌سازی اشتراک حرفه‌ای</button>
-            <p class="auth-note">کد یک‌بارمصرف است و اشتراک را روی همین دستگاه فعال می‌کند؛ هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود. هنوز اشتراک نداری؟ <a href="#buy">از بات تلگرام بخر</a></p>
+            <button class="btn btn-primary" type="submit" id="loginBtn" style="width:100%">ورود به حساب</button>
+            <p class="auth-note">کد را با کسی به اشتراک نگذار؛ هر کس کد را داشته باشد می‌تواند وارد حسابت شود. هنوز اشتراک نداری؟ <a href="#buy">خرید اشتراک</a> هم از همان بات انجام می‌شود.</p>
           </form>
         </div>
 
-        <!-- success -->
-        <div id="successPane" hidden>
-          <div class="success-box">
-            <span class="ok"><svg viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
-            <h3 style="margin:0 0 8px;font-size:1.25rem;font-weight:900">اشتراک حرفه‌ای فعال است</h3>
-            <p style="color:var(--muted);margin:0 0 22px" id="successSub">همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.</p>
-            <a class="btn btn-primary" href="#account">حساب من</a>
-            <a class="btn btn-ghost" href="#pro-tools">ابزارهای حرفه‌ای</a>
-            <a class="btn btn-ghost" href="#builder">ساخت پرامپت</a>
-            <p class="auth-note">برای تمدید یا دیدن وضعیت اشتراک، داخل بات دستور <span class="mono" dir="ltr">/status</span> را بزن. <a href="#buy">تمدید اشتراک</a></p>
-            <p class="auth-note">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود؛ دستگاه‌های فعالت را با دستور <span class="mono" dir="ltr">/devices</span> در بات می‌بینی. برای پشتیبانی هم در بات دکمه «پشتیبانی» را بزن؛ پیامت مستقیم برای مدیر می‌رود.</p>
-            <button class="btn btn-ghost btn-sm" type="button" id="logoutDeviceBtn" style="margin-top:14px">خروج از اشتراک در این دستگاه</button>
-            <div class="logout-confirm" id="logoutConfirm" hidden>
-              <p>اتصال به سرور اشتراک برقرار نشد؛ خروج فقط روی همین دستگاه انجام شود؟ ممکن است جای این دستگاه روی سرور آزاد نشود و برای آزاد کردنش لازم باشد در بات دستور <span class="mono" dir="ltr">/devices</span> را بزنی.</p>
-              <button class="btn btn-primary btn-sm" type="button" id="logoutConfirmYes">بله، خارج شو</button>
-              <button class="btn btn-ghost btn-sm" type="button" id="logoutConfirmNo">لغو</button>
-            </div>
-          </div>
+        <!-- buy / renew (rendered by renderBuy based on account state) -->
+        <div id="buyPane" hidden>
+          <div id="buyState"></div>
         </div>
 
         <!-- account panel -->
@@ -1096,54 +1058,59 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
             <span class="acct-avatar" id="acctAvatar" aria-hidden="true">پ</span>
             <div>
               <h3 id="acctName">حساب من</h3>
-              <p id="acctSub">اشتراک حرفه‌ای پرامپتینو</p>
+              <p id="acctSub">حساب پرامپتینو</p>
             </div>
-            <span style="margin-inline-start:auto" class="pro-badge" id="acctPlanBadge">حرفه‌ای فعال</span>
+            <span style="margin-inline-start:auto" class="pro-badge" id="acctPlanBadge">رایگان</span>
           </div>
           <div class="acct-grid">
             <div class="acct-tile highlight">
               <div class="t-label">روزهای باقی‌مانده اشتراک</div>
               <div class="t-value" id="acctDays">—</div>
-              <div class="t-sub" id="acctExpires">تاریخ پایان: —</div>
+              <div class="t-sub" id="acctExpires">—</div>
             </div>
             <div class="acct-tile">
               <div class="t-label">بهبود با هوش مصنوعی امروز</div>
-              <div class="t-value" id="acctAiUsed">— از ۱۵</div>
+              <div class="t-value" id="acctAiUsed">—</div>
               <div class="usage-bar" aria-hidden="true"><i id="acctAiBar"></i></div>
               <div class="t-sub" id="acctAiLeft">سهمیه روزانه هر اشتراک ۱۵ بار است</div>
             </div>
             <div class="acct-tile">
-              <div class="t-label">دستگاه‌های فعال</div>
+              <div class="t-label">دستگاه‌های واردشده</div>
               <div class="t-value" id="acctDevices">— از ۲</div>
-              <div class="t-sub">هر اشتراک حداکثر روی ۲ دستگاه فعال می‌شود</div>
+              <div class="t-sub">هر حساب حداکثر روی ۲ دستگاه هم‌زمان وارد می‌شود؛ مدیریت دستگاه‌ها با دستور <span class="mono" dir="ltr">/devices</span> در بات</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">حساب تلگرام</div>
+              <div class="t-value mono" id="acctTg" dir="ltr" style="text-align:right">—</div>
+              <div class="t-sub">حساب سایتت به همین حساب تلگرام وصل است</div>
+            </div>
+            <div class="acct-tile">
+              <div class="t-label">وضعیت اشتراک</div>
+              <div class="t-value" id="acctStatus">—</div>
+              <div class="t-sub" id="acctStatusSub">—</div>
             </div>
             <div class="acct-tile">
               <div class="t-label">پلن اشتراک</div>
               <div class="t-value" id="acctPlan">—</div>
-              <div class="t-sub" id="acctPlanSub">تمدید از بات تلگرام انجام می‌شود</div>
-            </div>
-            <div class="acct-tile">
-              <div class="t-label">شماره موبایل</div>
-              <div class="t-value mono" id="acctPhone" dir="ltr" style="text-align:right">—</div>
-              <div class="t-sub">شماره ثبت‌شده حساب اشتراک</div>
-            </div>
-            <div class="acct-tile">
-              <div class="t-label">ایمیل</div>
-              <div class="t-value mono" id="acctEmail" dir="ltr" style="text-align:right;font-size:.98rem">—</div>
-              <div class="t-sub">ایمیل ثبت‌شده حساب اشتراک</div>
+              <div class="t-sub" id="acctPlanSub">اشتراک فقط ماهانه و ۴۰ هزار تومان است</div>
             </div>
           </div>
           <div class="acct-actions">
             <button class="btn btn-ghost btn-sm" type="button" id="acctRefresh">به‌روزرسانی اطلاعات</button>
-            <a class="btn btn-primary btn-sm" href="#buy">تمدید اشتراک</a>
+            <a class="btn btn-primary btn-sm" href="#buy" id="acctBuyBtn">خرید اشتراک</a>
             <a class="btn btn-ghost btn-sm" href="#builder">ساخت پرامپت تازه</a>
-            <button class="btn btn-danger-ghost btn-sm" type="button" id="acctLogoutBtn">خروج از اشتراک در این دستگاه</button>
+            <button class="btn btn-danger-ghost btn-sm" type="button" id="acctLogoutBtn">خروج از حساب در این دستگاه</button>
+          </div>
+          <div class="logout-confirm" id="logoutConfirm" hidden>
+            <p>اتصال به سرور حساب برقرار نشد؛ خروج فقط روی همین دستگاه انجام شود؟ ممکن است جای این دستگاه روی سرور آزاد نشود و برای آزاد کردنش لازم باشد در بات دستور <span class="mono" dir="ltr">/devices</span> را بزنی.</p>
+            <button class="btn btn-primary btn-sm" type="button" id="logoutConfirmYes">بله، خارج شو</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="logoutConfirmNo">لغو</button>
           </div>
           <p class="acct-note" id="acctStatusNote" role="status" aria-live="polite"></p>
 
           <div class="acct-hist">
             <h3>پرامپت‌های ساخته‌شده من</h3>
-            <p class="hist-desc">همه پرامپت‌هایی که با اشتراکت ساخته‌ای اینجا می‌ماند؛ روی این دستگاه نگه داشته می‌شود و پرامپت‌های اخیر بین دستگاه‌هایت همگام می‌شود. متن کامل هر سه نسخه را ببین، کپی کن یا دوباره استفاده کن.</p>
+            <p class="hist-desc">هر پرامپتی که در پرامپت‌ساز بسازی اینجا در حسابت می‌ماند و بین دستگاه‌هایی که با همین حساب تلگرام وارد شده‌ای همگام می‌شود. متن کامل هر سه نسخه را ببین، کپی کن یا دوباره استفاده کن.</p>
             <div class="hist-tools-row">
               <div class="search">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1557,15 +1524,15 @@ var LIB = [
 /* ---------- state ---------- */
 var state = { cat:"caption", tone:TONES[0], length:LENGTHS[1], lang:LANGS[0], count:COUNTS[1],
               variant:"pro", prompts:null, libFilter:"همه",
-              pro:false, sub:null, period:"monthly", brand:null, model:null, displayText:null };
+              pro:false, account:null, sub:null, period:"monthly", brand:null, model:null, displayText:null };
 var promptHistory = [];
 var aiPromptText = "";
 var aiBusy = false;
 var favorites = {};
-/* ---------- Promptino subscription config ----------
-   خرید اشتراک در بات تلگرام انجام می‌شود (کارت‌به‌کارت + تأیید مدیر).
-   بعد از تأیید، بات یک کد فعال‌سازی یک‌بارمصرف می‌دهد و سایت آن را
-   از سرور Apps Script بررسی می‌کند (آدرس Web App منتشرشده). */
+/* ---------- Promptino account config ----------
+   حساب سایت = حساب تلگرام: ورود با کد یک‌بارمصرف بات، خرید اشتراک هم در
+   همان بات (کارت‌به‌کارت + تأیید مدیر). سرور Apps Script (آدرس Web App
+   منتشرشده) حساب، نشست و اشتراک هر کاربر تلگرام را نگه می‌دارد. */
 var BOT_USERNAME = "Promptino_Bot";
 var PROMPTINO_API_URL = "https://script.google.com/macros/s/AKfycbx0Wjr8Q9lXIKbR0IfarbxtIYFLpdcw6pIjtQwUAb83ygfXNJuVCuO8VwrdgTMeDXNWjA/exec";
 var LOCK_SVG = '<svg class="lock-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -1585,9 +1552,16 @@ function normFa(s){
 }
 function requirePro(feature){
   if(state.pro) return true;
-  toast("«"+feature+"» ویژه اشتراک حرفه‌ای است");
-  showPro("buy");
-  history.replaceState(null, "", "#buy");
+  if(isLoggedIn()){
+    toast("«"+feature+"» ویژه اشتراک حرفه‌ای است"
+      + (subStatus() === "expired" ? "؛ اشتراکت را از بات تمدید کن" : "؛ از بات تلگرام اشتراک بخر"));
+    showPro("buy");
+    history.replaceState(null, "", "#buy");
+  } else {
+    toast("«"+feature+"» ویژه اشتراک حرفه‌ای است؛ اول با تلگرام وارد شو");
+    showPro("login");
+    history.replaceState(null, "", "#login");
+  }
   return false;
 }
 
@@ -2092,11 +2066,10 @@ function aiStatus(html){
   st.innerHTML = html;
   st.classList.add("show");
 }
-function aiNeedsNewCode(){
-  aiStatus("نشست هوش مصنوعی روی این دستگاه فعال نیست. در بات تلگرام "
-    + '<a href="https://t.me/' + BOT_USERNAME + '" target="_blank" rel="noopener" class="mono" dir="ltr">@' + BOT_USERNAME + "</a>"
-    + ' دستور <span class="mono" dir="ltr">/newcode</span> را بزن و کد تازه‌ای که می‌گیری را '
-    + '<a href="#activate">در بخش فعال‌سازی با کد</a> وارد کن تا بهبود با هوش مصنوعی باز شود.');
+function aiNeedsLogin(){
+  aiStatus("برای بهبود با هوش مصنوعی باید با حسابت وارد باشی و اشتراک فعال داشته باشی. "
+    + 'از بات تلگرام <a href="https://t.me/' + BOT_USERNAME + '?start=login" target="_blank" rel="noopener">کد ورود بگیر</a> '
+    + 'و در بخش <a href="#login">ورود با تلگرام</a> وارد شو تا بهبود با هوش مصنوعی باز شود.');
 }
 function aiViaJsonp(promptText, category, done){
   var cbName = "__promptinoAiCb" + Math.random().toString(36).slice(2, 10);
@@ -2115,7 +2088,7 @@ function aiViaJsonp(promptText, category, done){
   script.onerror = function(){ finish(null, "network"); };
   var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
   script.src = PROMPTINO_API_URL + sep + "action=ai"
-             + "&token=" + encodeURIComponent(state.sub.sessionToken)
+             + "&token=" + encodeURIComponent(state.account.token)
              + "&prompt=" + encodeURIComponent(promptText.slice(0, 2500))
              + "&category=" + encodeURIComponent(category)
              + "&callback=" + cbName;
@@ -2125,7 +2098,7 @@ $("aiBtn").addEventListener("click", function(){
   if(aiBusy) return;
   if(!state.pro){ requirePro("بهبود با هوش مصنوعی"); return; }
   if(!state.prompts){ toast("اول یک پرامپت بساز، بعد با هوش مصنوعی بهبودش بده"); return; }
-  if(!state.sub || !state.sub.sessionToken){ aiNeedsNewCode(); return; }
+  if(!isLoggedIn()){ aiNeedsLogin(); return; }
   aiBusy = true;
   var btn = $("aiBtn");
   btn.disabled = true;
@@ -2141,9 +2114,8 @@ $("aiBtn").addEventListener("click", function(){
     if(err || !data || !data.ok){
       var code = err || (data && data.error);
       if(code === "unauthorized"){
-        if(state.sub){ state.sub.sessionToken = ""; saveSub(); }
-        setSyncStatus("err", "برای همگام‌سازی کد تازه بگیر");
-        aiNeedsNewCode(); return;
+        sessionExpired();
+        aiNeedsLogin(); return;
       }
       aiStatus(esc(AI_ERRORS[code] || AI_ERRORS.server_error));
       return;
@@ -2166,7 +2138,7 @@ $("aiBtn").addEventListener("click", function(){
         state.sub.aiRemaining = Math.max(0, limit - data.aiUsedToday);
         remaining = state.sub.aiRemaining;
       }
-      saveSub();
+      saveAccount();
     }
     renderAccount();
     checkStatus(function(){ renderAccount(); });
@@ -2422,12 +2394,106 @@ function setPeriod(){
   state.period = "monthly";
   $("proPrice").textContent = PLANS.monthly.price;
   $("proPeriod").textContent = PLANS.monthly.per;
-  $("orderPlan").textContent = PLANS.monthly.label;
-  $("orderPrice").textContent = PLANS.monthly.price;
-  $("tgBuyBtn").setAttribute("href", "https://t.me/" + BOT_USERNAME + "?start=plan_monthly");
 }
 
-/* ---------- pro: buy via Telegram bot + activate with code ---------- */
+/* ---------- account: ورود با تلگرام ----------
+   حساب سایت = حساب تلگرام؛ رمز عبور و ثبت‌نام جدا نداریم. کاربر از بات یک کد
+   ورود یک‌بارمصرف ۶ رقمی می‌گیرد (اعتبار ۱۰ دقیقه) و اینجا وارد می‌کند؛ اولین
+   ورود، حساب را خودکار می‌سازد. هر حساب در هر لحظه فقط یک اشتراک دارد: خرید
+   در بات فقط وقتی ممکن است که اشتراک فعالی نباشد و تمدید بعد از پایان اشتراک
+   باز می‌شود. مدت اشتراک از اولین درخواست احرازشده (ورود یا بررسی وضعیت)
+   بعد از تأیید رسید شروع می‌شود، نه از زمان خرید.
+
+   قرارداد سرور (Apps Script با JSONP):
+   - action=login&code=123456&device=... ->
+     {ok:true, sessionToken, name, username,
+      subscription:{status:"active"|"pending"|"expired"|"none", plan, expiresAt, daysRemaining},
+      aiUsedToday, aiLimit, aiRemaining, devices, deviceLimit}
+     خطاها: invalid_code | expired_code | device_limit (کد مصرف نمی‌شود) |
+            rate_limited | server_error
+   - action=status&token=... -> همان پاسخ (بدون sessionToken)
+   - action=logout&token=... -> {ok:true} و جای این دستگاه آزاد می‌شود
+   - action=ai / getdata / savedata با همان token حساب کار می‌کنند */
+var AI_DAILY_LIMIT = 15;
+var deviceCount = null, deviceLimit = 2;
+
+function isLoggedIn(){ return !!(state.account && state.account.token); }
+function subStatus(){
+  var s = state.sub;
+  if(!isLoggedIn() || !s || !s.status) return "none";
+  if(s.status === "active" && s.expiresAt && Date.parse(s.expiresAt) <= Date.now()) return "expired";
+  return s.status;
+}
+function computePro(){ return isLoggedIn() && subStatus() === "active"; }
+function faDate(iso){
+  try { return new Date(iso).toLocaleDateString("fa-IR", { year:"numeric", month:"long", day:"numeric" }); }
+  catch(e){ return iso; }
+}
+function daysLeft(){
+  if(!state.sub || !state.sub.expiresAt) return 0;
+  return Math.max(0, Math.ceil((Date.parse(state.sub.expiresAt) - Date.now()) / 86400000));
+}
+
+/* --- ماندگاری نشست روی همین دستگاه --- */
+var ACCOUNT_KEY = "promptino_account_v2";
+function saveAccount(){
+  try {
+    if(!isLoggedIn()){ localStorage.removeItem(ACCOUNT_KEY); return; }
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({
+      token: state.account.token, name: state.account.name, username: state.account.username,
+      sub: state.sub, devices: deviceCount, deviceLimit: deviceLimit
+    }));
+  } catch(e){}
+}
+function restoreAccount(){
+  /* سیستم حساب قدیمی (کد فعال‌سازی + موبایل/ایمیل) کامل حذف شده است */
+  try { localStorage.removeItem("promptino_sub"); } catch(e){}
+  try {
+    var raw = localStorage.getItem(ACCOUNT_KEY);
+    if(!raw) return;
+    var a = JSON.parse(raw);
+    if(!a || typeof a.token !== "string" || !a.token) return;
+    state.account = { token: a.token,
+                      name: typeof a.name === "string" ? a.name : "",
+                      username: typeof a.username === "string" ? a.username : "" };
+    state.sub = (a.sub && typeof a.sub === "object") ? a.sub : null;
+    if(typeof a.devices === "number") deviceCount = a.devices;
+    if(typeof a.deviceLimit === "number" && a.deviceLimit > 0) deviceLimit = a.deviceLimit;
+    state.pro = computePro();
+  } catch(e){ try { localStorage.removeItem(ACCOUNT_KEY); } catch(_){} }
+}
+
+/* پاسخ ورود/وضعیت سرور را روی وضعیت محلی می‌نشاند */
+function applyAccountData(data, token){
+  if(token || !state.account){
+    state.account = { token: token || "", name: "", username: "" };
+  }
+  if(typeof data.name === "string" && data.name) state.account.name = clean(data.name).slice(0, 80);
+  if(typeof data.username === "string") state.account.username = clean(data.username).replace(/^@/, "").slice(0, 64);
+  var s = (data.subscription && typeof data.subscription === "object") ? data.subscription : null;
+  if(s){
+    var prev = state.sub || {};
+    state.sub = {
+      status: ["active","pending","expired","none"].indexOf(s.status) !== -1 ? s.status : "none",
+      plan: validPlan(s.plan) ? s.plan : "monthly",
+      expiresAt: typeof s.expiresAt === "string" ? s.expiresAt : "",
+      daysRemaining: typeof s.daysRemaining === "number" ? s.daysRemaining : null,
+      aiUsedToday: typeof data.aiUsedToday === "number" ? data.aiUsedToday
+        : (typeof prev.aiUsedToday === "number" ? prev.aiUsedToday : null),
+      aiLimit: typeof data.aiLimit === "number" ? data.aiLimit
+        : (typeof prev.aiLimit === "number" ? prev.aiLimit : AI_DAILY_LIMIT),
+      aiRemaining: typeof data.aiRemaining === "number" ? data.aiRemaining
+        : (typeof prev.aiRemaining === "number" ? prev.aiRemaining : null)
+    };
+  }
+  if(typeof data.devices === "number") deviceCount = data.devices;
+  if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
+  state.pro = computePro();
+  saveAccount();
+  applyProUI();
+}
+
+/* --- نمایش بخش حساب (ورود / خرید / پنل) --- */
 function setErr(id, msg){
   var el = $(id);
   el.textContent = msg || "";
@@ -2435,26 +2501,18 @@ function setErr(id, msg){
   return !msg;
 }
 function showPro(pane){
+  if(pane === "account" && !isLoggedIn()) pane = "login";
+  if(pane === "login" && isLoggedIn()) pane = "account";
   document.body.classList.add("view-pro");
   document.body.classList.toggle("view-account", pane === "account");
+  $("loginPane").hidden = pane !== "login";
   $("buyPane").hidden = pane !== "buy";
-  $("codePane").hidden = pane !== "code";
-  $("successPane").hidden = pane !== "success";
   $("accountPane").hidden = pane !== "account";
+  $("tabLogin").setAttribute("aria-selected", pane === "login" ? "true" : "false");
   $("tabBuy").setAttribute("aria-selected", pane === "buy" ? "true" : "false");
-  $("tabCode").setAttribute("aria-selected", pane === "code" || pane === "success" ? "true" : "false");
   $("tabAccount").setAttribute("aria-selected", pane === "account" ? "true" : "false");
-  $("step1").classList.toggle("on", pane === "buy");
-  $("step2").classList.toggle("on", pane === "buy");
-  $("step3").classList.toggle("on", pane === "code" || pane === "success" || pane === "account");
-  if(pane === "code"){
-    $("apiStatus").classList.toggle("show", !PROMPTINO_API_URL);
-    if(state.sub){
-      if(state.sub.phone && !$("phoneInput").value) $("phoneInput").value = state.sub.phone;
-      if(state.sub.email && !$("emailInput").value) $("emailInput").value = state.sub.email;
-    }
-    setTimeout(function(){ $("codeInput").focus(); }, 60);
-  }
+  if(pane === "login") setTimeout(function(){ $("loginCode").focus(); }, 60);
+  if(pane === "buy") renderBuy();
   if(pane === "account"){
     renderAccount();
     renderAccountHistory();
@@ -2470,23 +2528,17 @@ function showHome(anchor){
     if(el) setTimeout(function(){ el.scrollIntoView({behavior:"smooth"}); }, 30);
   }
 }
+$("tabLogin").addEventListener("click", function(){
+  showPro("login"); history.replaceState(null, "", "#login");
+});
 $("tabBuy").addEventListener("click", function(){
   showPro("buy"); history.replaceState(null, "", "#buy");
 });
-$("tabCode").addEventListener("click", function(){
-  showPro(state.pro && state.sub && state.sub.sessionToken ? "success" : "code");
-  history.replaceState(null, "", "#activate");
+$("tabAccount").addEventListener("click", function(){
+  showPro("account"); history.replaceState(null, "", "#account");
 });
 
-/* --- activation code redemption (Apps Script JSONP) --- */
-var redeemFails = 0, redeemLockedUntil = 0, redeemBusy = false;
-function normalizeCode(raw){
-  return String(raw || "")
-    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
-    .replace(/[\s_]+/g, "-").replace(/-+/g, "-")
-    .trim().toUpperCase();
-}
-/* برچسب خوانای این دستگاه برای سرور اشتراک (محدودیت ۲ دستگاه) */
+/* برچسب خوانای این دستگاه برای سرور حساب (محدودیت ۲ دستگاه) */
 function deviceLabel(){
   var ua = navigator.userAgent || "";
   var browser = /Edg\//.test(ua) ? "Edge"
@@ -2503,11 +2555,11 @@ function deviceLabel(){
     : /Linux/.test(ua) ? "Linux" : (navigator.platform || "دستگاه");
   return (browser + " روی " + os).slice(0, 80);
 }
-function redeemViaJsonp(code, phone, email, done){
+function apiRequest(params, timeoutMs, done){
   var cbName = "__promptinoCb" + Math.random().toString(36).slice(2, 10);
   var script = document.createElement("script");
   var finished = false;
-  var timer = setTimeout(function(){ finish(null, "network"); }, 20000);
+  var timer = setTimeout(function(){ finish(null, "network"); }, timeoutMs);
   function finish(data, err){
     if(finished) return;
     finished = true;
@@ -2518,261 +2570,235 @@ function redeemViaJsonp(code, phone, email, done){
   }
   window[cbName] = function(data){ finish(data, null); };
   script.onerror = function(){ finish(null, "network"); };
+  var qs = Object.keys(params).map(function(k){
+    return k + "=" + encodeURIComponent(params[k]);
+  }).join("&");
   var sep = PROMPTINO_API_URL.indexOf("?") === -1 ? "?" : "&";
-  script.src = PROMPTINO_API_URL + sep + "action=redeem&code=" + encodeURIComponent(code)
-             + "&phone=" + encodeURIComponent(phone)
-             + "&email=" + encodeURIComponent(email)
-             + "&device=" + encodeURIComponent(deviceLabel())
-             + "&callback=" + cbName;
+  script.src = PROMPTINO_API_URL + sep + qs + "&callback=" + cbName;
   document.head.appendChild(script);
 }
-var REDEEM_ERRORS = {
-  invalid_phone: "شماره موبایل معتبر نیست؛ یک شماره موبایل ایرانی درست وارد کن (مثل 09123456789). کدت مصرف نشده است.",
-  invalid_email: "ایمیل معتبر نیست؛ یک ایمیل درست وارد کن (مثل you@example.com). کدت مصرف نشده است.",
-  invalid_code: "این کد معتبر نیست؛ حروف و عددهایش را دقیق مثل پیامی که بات فرستاده وارد کن.",
-  already_used: "این کد قبلاً استفاده شده است. اگر اشتراکت روی دستگاه دیگری فعال بوده، از داخل بات پیام بده تا کد تازه بگیری.",
-  device_limit: "اشتراک روی دو دستگاه فعال است؛ از یکی از دستگاه‌ها خارج شوید یا در بات تلگرام دستور /devices را بزنید، بعد دوباره کد را وارد کنید. کدت مصرف نشده است.",
-  expired: "مهلت استفاده از این کد تمام شده است (کد تا ۳۰ روز بعد از خرید قابل استفاده است)؛ از داخل بات پیام بده تا راهنمایی‌ات کنیم.",
-  rate_limited: "تلاش‌های ناموفق زیاد شده؛ چند دقیقه صبر کن و دوباره تلاش کن.",
-  server_error: "سرور اشتراک پاسخ درستی نداد؛ کمی بعد دوباره تلاش کن.",
-  network: "اتصال به سرور اشتراک برقرار نشد؛ اینترنتت را چک کن و دوباره تلاش کن."
+
+/* --- ورود با کد یک‌بارمصرف بات --- */
+var loginFails = 0, loginLockedUntil = 0, loginBusy = false;
+var LOGIN_ERRORS = {
+  invalid_code: "این کد درست نیست؛ کد ۶ رقمی‌ای که بات فرستاده را دقیق وارد کن، یا از بات کد تازه بگیر.",
+  expired_code: "اعتبار این کد تمام شده است (کد ورود ۱۰ دقیقه اعتبار دارد)؛ از بات کد تازه بگیر و همان را وارد کن.",
+  device_limit: "حسابت الان روی ۲ دستگاه وارد شده است؛ از یکی از دستگاه‌ها خارج شو یا در بات دستور /devices را بزن، بعد دوباره تلاش کن. کدت مصرف نشده است.",
+  rate_limited: "تلاش‌های ناموفق زیاد شده؛ چند دقیقه صبر کن و بعد با کد تازه دوباره تلاش کن.",
+  server_error: "سرور حساب پاسخ درستی نداد؛ کمی بعد دوباره تلاش کن.",
+  network: "اتصال به سرور حساب برقرار نشد؛ اینترنتت را چک کن و دوباره تلاش کن."
 };
-$("codeForm").addEventListener("submit", function(e){
+function normalizeLoginCode(raw){
+  return String(raw || "")
+    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
+    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
+    .replace(/\D/g, "").slice(0, 6);
+}
+$("loginCode").addEventListener("input", function(){
+  var v = normalizeLoginCode(this.value);
+  if(this.value !== v) this.value = v;
+});
+$("loginForm").addEventListener("submit", function(e){
   e.preventDefault();
-  if(redeemBusy) return;
+  if(loginBusy) return;
   var now = Date.now();
-  if(now < redeemLockedUntil){
-    var sec = Math.ceil((redeemLockedUntil - now) / 1000);
-    setErr("errCode", "به دلیل تلاش‌های ناموفق، فعال‌سازی موقتاً قفل است؛ " + FA_NUM(sec) + " ثانیه دیگر تلاش کن.");
+  if(now < loginLockedUntil){
+    setErr("errLogin", "به دلیل تلاش‌های ناموفق، ورود موقتاً قفل است؛ "
+      + FA_NUM(Math.ceil((loginLockedUntil - now) / 1000)) + " ثانیه دیگر تلاش کن.");
     return;
   }
-  var code = normalizeCode($("codeInput").value);
-  $("codeInput").value = code;
-  var phone = normalizePhone($("phoneInput").value);
-  var email = validEmail($("emailInput").value);
-  var codeOk = /^PRM-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code);
-  setErr("errCode", codeOk ? "" : "قالب کد درست نیست؛ باید شبیه PRM-XXXX-XXXX-XXXX باشد.");
-  setErr("errPhone", phone ? "" : "شماره موبایل معتبر وارد کن؛ در اولین فعال‌سازی برای ساخت حساب اشتراک لازم است (مثل 09123456789 یا +989123456789).");
-  setErr("errEmail", email ? "" : "ایمیل معتبر وارد کن؛ در اولین فعال‌سازی برای ساخت حساب اشتراک لازم است (مثل you@example.com).");
-  if(!codeOk){ $("codeInput").focus(); return; }
-  if(!phone){ $("phoneInput").focus(); return; }
-  if(!email){ $("emailInput").focus(); return; }
-  $("phoneInput").value = phone;
-  $("emailInput").value = email;
-  if(!PROMPTINO_API_URL){
-    $("apiStatus").classList.add("show");
-    setErr("errCode", "اتصال سایت به بات هنوز فعال نشده است؛ کدت را نگه دار و کمی بعد دوباره تلاش کن.");
+  var code = normalizeLoginCode($("loginCode").value);
+  $("loginCode").value = code;
+  if(code.length !== 6){
+    setErr("errLogin", "کد ورود باید ۶ رقم باشد؛ همان کدی که بات تلگرام برایت فرستاده است.");
+    $("loginCode").focus();
     return;
   }
-  redeemBusy = true;
-  var btn = $("redeemBtn");
+  setErr("errLogin", "");
+  loginBusy = true;
+  var btn = $("loginBtn");
   btn.disabled = true;
-  btn.textContent = "در حال بررسی کد…";
-  redeemViaJsonp(code, phone, email, function(data, err){
-    redeemBusy = false;
+  btn.textContent = "در حال ورود…";
+  apiRequest({action:"login", code:code, device:deviceLabel()}, 20000, function(data, err){
+    loginBusy = false;
     btn.disabled = false;
-    btn.textContent = "فعال‌سازی اشتراک حرفه‌ای";
-    if(err || !data || !data.ok){
+    btn.textContent = "ورود به حساب";
+    if(err || !data || !data.ok || typeof data.sessionToken !== "string" || !data.sessionToken){
       var errCode = err || (data && data.error);
-      if(errCode === "device_limit"){
-        /* کد مصرف نشده و این خطا جزو تلاش ناموفق حساب نمی‌شود */
-        setErr("errCode", REDEEM_ERRORS.device_limit);
-        return;
-      }
-      if(errCode === "invalid_phone"){
-        setErr("errPhone", REDEEM_ERRORS.invalid_phone);
-        $("phoneInput").focus();
-        return;
-      }
-      if(errCode === "invalid_email"){
-        setErr("errEmail", REDEEM_ERRORS.invalid_email);
-        $("emailInput").focus();
-        return;
-      }
-      redeemFails++;
-      if(redeemFails >= 5){
-        redeemLockedUntil = Date.now() + 60000;
-        redeemFails = 0;
-        setErr("errCode", "تلاش‌های ناموفق زیاد شد؛ فعال‌سازی برای ۶۰ ثانیه قفل شد.");
+      if(errCode === "device_limit"){ setErr("errLogin", LOGIN_ERRORS.device_limit); return; }
+      loginFails++;
+      if(loginFails >= 5){
+        loginLockedUntil = Date.now() + 60000;
+        loginFails = 0;
+        setErr("errLogin", "تلاش‌های ناموفق زیاد شد؛ ورود برای ۶۰ ثانیه قفل شد.");
       } else {
-        setErr("errCode", REDEEM_ERRORS[errCode] || REDEEM_ERRORS.server_error);
+        setErr("errLogin", LOGIN_ERRORS[errCode] || LOGIN_ERRORS.server_error);
       }
       return;
     }
-    redeemFails = 0;
-    var expiresAt = data.expiresAt || "";
-    if(!expiresAt || Date.parse(expiresAt) <= Date.now()){
-      setErr("errCode", REDEEM_ERRORS.expired);
-      return;
-    }
-    state.sub = { plan: validPlan(data.plan) ? data.plan : "monthly", expiresAt: expiresAt,
-                  sessionToken: typeof data.sessionToken === "string" ? data.sessionToken : "",
-                  phone: typeof data.phone === "string" && data.phone ? data.phone : phone,
-                  email: typeof data.email === "string" && data.email ? data.email : email,
-                  name: typeof data.name === "string" ? data.name : "" };
-    if(typeof data.daysRemaining === "number") state.sub.daysRemaining = data.daysRemaining;
-    if(typeof data.aiUsedToday === "number") state.sub.aiUsedToday = data.aiUsedToday;
-    if(typeof data.aiLimit === "number") state.sub.aiLimit = data.aiLimit;
-    if(typeof data.aiRemaining === "number") state.sub.aiRemaining = data.aiRemaining;
-    saveSub();
-    $("codeInput").value = "";
-    if(typeof data.devices === "number") deviceCount = data.devices;
-    if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
-    activatePro(true);
+    loginFails = 0;
+    $("loginCode").value = "";
+    applyAccountData(data, data.sessionToken);
+    var name = state.account.name;
+    toast(state.pro
+      ? "خوش آمدی" + (name ? "، " + name : "") + "؛ اشتراک حرفه‌ای‌ات فعال است"
+      : "خوش آمدی" + (name ? "، " + name : "") + "؛ وارد حسابت شدی");
     syncPull();
-    checkStatus();
-    updateSuccessText();
     showPro("account");
     history.replaceState(null, "", "#account");
   });
 });
 
-/* --- subscription state on this device (plan + expiry only) --- */
-var SUB_KEY = "promptino_sub";
-function saveSub(){
-  try { localStorage.setItem(SUB_KEY, JSON.stringify(state.sub)); } catch(e){}
-}
-function clearSub(){
-  try { localStorage.removeItem(SUB_KEY); } catch(e){}
-}
-function restoreSub(){
-  try {
-    var raw = localStorage.getItem(SUB_KEY);
-    if(!raw) return;
-    var sub = JSON.parse(raw);
-    if(sub && sub.expiresAt && Date.parse(sub.expiresAt) > Date.now()){
-      state.sub = { plan: validPlan(sub.plan) ? sub.plan : "monthly", expiresAt: sub.expiresAt,
-                    sessionToken: typeof sub.sessionToken === "string" ? sub.sessionToken : "",
-                    phone: typeof sub.phone === "string" ? sub.phone : "",
-                    email: typeof sub.email === "string" ? sub.email : "",
-                    name: typeof sub.name === "string" ? sub.name : "" };
-      ["daysRemaining","aiUsedToday","aiLimit","aiRemaining"].forEach(function(k){
-        if(typeof sub[k] === "number") state.sub[k] = sub[k];
-      });
-      state.pro = true;
-    } else {
-      clearSub();
+/* --- بررسی وضعیت حساب و اشتراک از سرور ---
+   خطای شبکه وضعیت محلی را دست‌نخورده نگه می‌دارد؛ نشست مرده یعنی خروج و ورود دوباره.
+   تمام شدن اشتراک، حساب را نمی‌بندد؛ فقط امکانات حرفه‌ای قفل و تمدید باز می‌شود. */
+function checkStatus(done){
+  if(!isLoggedIn() || !PROMPTINO_API_URL){ if(done) done(false); return; }
+  apiRequest({action:"status", token:state.account.token}, 20000, function(data, err){
+    if(err || !data){ if(done) done(false); return; }
+    if(!data.ok){
+      if(data.error === "unauthorized") sessionExpired();
+      if(done) done(false);
+      return;
     }
-  } catch(e){ clearSub(); }
+    var wasPro = state.pro;
+    applyAccountData(data);
+    if(!wasPro && state.pro)
+      toast("اشتراک حرفه‌ای‌ات فعال شد؛ همه ابزارها باز شدند و تبلیغ‌ها حذف شدند");
+    else if(wasPro && !state.pro && subStatus() === "expired")
+      toast("اشتراکت تمام شده است؛ برای تمدید از بات تلگرام اقدام کن");
+    if(done) done(true);
+  });
 }
-function faDate(iso){
-  try {
-    return new Date(iso).toLocaleDateString("fa-IR", { year:"numeric", month:"long", day:"numeric" });
-  } catch(e){ return iso; }
-}
-function daysLeft(){
-  if(!state.sub) return 0;
-  return Math.max(0, Math.ceil((Date.parse(state.sub.expiresAt) - Date.now()) / 86400000));
-}
-var deviceCount = null, deviceLimit = 2;
-function updateSuccessText(){
-  if(!state.sub) return;
-  $("successSub").textContent = "پلن " + planLabel(state.sub.plan) + " فعال است و تا "
-    + faDate(state.sub.expiresAt) + " (" + FA_NUM(daysLeft()) + " روز دیگر) اعتبار دارد. "
-    + (deviceCount !== null ? "دستگاه‌های فعال: " + FA_NUM(deviceCount) + " از " + FA_NUM(deviceLimit) + ". " : "")
-    + "همه ابزارهای قفل‌شده باز شدند و تبلیغ‌ها حذف شدند.";
-}
-function activatePro(announce){
-  state.pro = true;
-  applyProUI();
-  if(announce) toast("اشتراک حرفه‌ای فعال شد؛ تبلیغ‌ها هم حذف شدند");
-}
-/* خروج محلی: فقط وضعیت حرفه‌ای و نشست پاک می‌شود؛ پیش‌نویس و تاریخچه محلی سر جایش می‌ماند */
-function finishLogout(msg, goHome){
+
+/* --- خروج از حساب در این دستگاه --- */
+function clearSessionLocal(){
   clearTimeout(syncTimer); clearTimeout(syncRetryTimer);
   syncDirty = false; syncReady = false;
   setSyncStatus("", "");
-  state.pro = false;
+  state.account = null;
   state.sub = null;
+  state.pro = false;
   deviceCount = null;
+  saveAccount();
   $("aiQuota").textContent = "";
   document.body.classList.remove("view-account");
-  clearSub();
+  $("logoutConfirm").hidden = true;
   state.brand = null;
   $("brandActive").classList.remove("show");
-  $("logoutConfirm").hidden = true;
   if(catById(state.cat).pro){ state.cat = "caption"; renderFields(); }
   if(PRO_TONES.indexOf(state.tone) !== -1) state.tone = TONES[0];
   if(PRO_COUNTS.indexOf(state.count) !== -1) state.count = COUNTS[1];
   applyProUI();
   regenerateSilent();
-  toast(msg || "اشتراک از این دستگاه خارج شد؛ نسخه رایگان همچنان بدون ثبت‌نام باز است");
-  if(goHome !== false) showHome("#builder");
 }
-/* خروج از اشتراک در این دستگاه: اول سرور جا را آزاد می‌کند، بعد وضعیت محلی پاک می‌شود */
+function sessionExpired(){
+  if(!isLoggedIn()) return;
+  var inPro = document.body.classList.contains("view-pro");
+  clearSessionLocal();
+  toast("نشستت پایان یافته است؛ دوباره با کد بات تلگرام وارد شو");
+  if(inPro){ showPro("login"); history.replaceState(null, "", "#login"); }
+}
+function finishLogout(msg){
+  clearSessionLocal();
+  toast(msg || "از حسابت در این دستگاه خارج شدی؛ نسخه رایگان همچنان بدون ورود باز است");
+  showHome("#builder");
+  history.replaceState(null, "", "#builder");
+}
 var logoutBusy = false;
 function requestLogout(){
   if(logoutBusy) return;
-  if(!state.sub || !state.sub.sessionToken || !PROMPTINO_API_URL){ finishLogout(); return; }
+  if(!isLoggedIn()){ finishLogout(); return; }
   logoutBusy = true;
-  var btn = $("logoutDeviceBtn");
+  var btn = $("acctLogoutBtn");
   btn.disabled = true;
   btn.textContent = "در حال خروج…";
-  $("acctLogoutBtn").disabled = true;
-  $("acctLogoutBtn").textContent = "در حال خروج…";
-  jsonpRequest("logout", {}, 20000, function(data, err){
+  apiRequest({action:"logout", token:state.account.token}, 20000, function(data, err){
     logoutBusy = false;
     btn.disabled = false;
-    btn.textContent = "خروج از اشتراک در این دستگاه";
-    $("acctLogoutBtn").disabled = false;
-    $("acctLogoutBtn").textContent = "خروج از اشتراک در این دستگاه";
+    btn.textContent = "خروج از حساب در این دستگاه";
     if(err){
       /* خطای شبکه: بدون تأیید کاربر چیزی پاک نمی‌شود */
-      showPro("success");
+      showPro("account");
       $("logoutConfirm").hidden = false;
-      toast("اتصال به سرور اشتراک برقرار نشد");
+      toast("اتصال به سرور حساب برقرار نشد");
       return;
     }
-    finishLogout("از اشتراک در این دستگاه خارج شدی؛ جا برای دستگاه دیگر آزاد شد");
+    finishLogout("از حسابت در این دستگاه خارج شدی؛ جای این دستگاه برای ورود تازه آزاد شد");
   });
 }
 function logout(){ requestLogout(); }
-$("logoutDeviceBtn").addEventListener("click", requestLogout);
+$("acctLogoutBtn").addEventListener("click", requestLogout);
 $("logoutConfirmYes").addEventListener("click", function(){
-  finishLogout("اشتراک از این دستگاه خارج شد؛ اگر جا روی سرور آزاد نشد، در بات دستور /devices را بزن");
+  finishLogout("از حسابت در این دستگاه خارج شدی؛ اگر جای دستگاه روی سرور آزاد نشد، در بات دستور /devices را بزن");
 });
 $("logoutConfirmNo").addEventListener("click", function(){
   $("logoutConfirm").hidden = true;
 });
-/* بررسی نشست هنگام بارگذاری: تاریخ پایان و تعداد دستگاه‌ها از سرور به‌روز می‌شود؛
-   اگر نشست این دستگاه پایان یافته باشد اشتراک محلی غیرفعال می‌شود.
-   خطای شبکه (آفلاین) وضعیت محلی را دست‌نخورده نگه می‌دارد. */
-function checkStatus(done){
-  if(!hasSession()){ if(done) done(false); return; }
-  jsonpRequest("status", {}, 20000, function(data, err){
-    if(err || !data || !state.sub){ if(done) done(false); return; }
-    if(!data.ok){
-      if(data.error === "unauthorized"){
-        var inPro = document.body.classList.contains("view-pro");
-        finishLogout("نشست این دستگاه پایان یافته یا اشتراک منقضی شده است؛ برای فعال‌سازی دوباره از بات کد تازه بگیر", false);
-        if(inPro) showPro("code");
-      }
-      if(done) done(false);
-      return;
-    }
-    if(data.expiresAt && Date.parse(data.expiresAt) <= Date.now()){
-      var inPro2 = document.body.classList.contains("view-pro");
-      finishLogout("اشتراکت منقضی شده است؛ برای تمدید از بات تلگرام اقدام کن", false);
-      if(inPro2) showPro("buy");
-      if(done) done(false);
-      return;
-    }
-    if(data.expiresAt) state.sub.expiresAt = data.expiresAt;
-    if(validPlan(data.plan)) state.sub.plan = data.plan;
-    if(typeof data.phone === "string" && data.phone) state.sub.phone = data.phone;
-    if(typeof data.email === "string" && data.email) state.sub.email = data.email;
-    if(typeof data.name === "string" && data.name) state.sub.name = data.name;
-    ["daysRemaining","aiUsedToday","aiLimit","aiRemaining"].forEach(function(k){
-      if(typeof data[k] === "number") state.sub[k] = data[k];
-    });
-    saveSub();
-    if(typeof data.devices === "number") deviceCount = data.devices;
-    if(typeof data.deviceLimit === "number" && data.deviceLimit > 0) deviceLimit = data.deviceLimit;
-    applyProUI();
-    renderAccount();
-    if(done) done(true);
-  });
+
+/* --- خرید / تمدید: هر حساب فقط یک اشتراک دارد --- */
+function buyFlowHtml(renew){
+  return '<div class="order-row"><span>اشتراک حرفه‌ای پرامپتینو</span><b>ماهانه</b></div>'
+    + '<div class="order-row"><span>روش پرداخت</span><span>کارت‌به‌کارت در بات تلگرام</span></div>'
+    + '<div class="order-row total"><span>مبلغ قابل پرداخت</span><span>۴۰٬۰۰۰ تومان</span></div>'
+    + '<a class="btn btn-tg" href="https://t.me/' + BOT_USERNAME + '?start=plan_monthly" target="_blank" rel="noopener" style="margin-top:18px">'
+    + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>'
+    + (renew ? "تمدید اشتراک در بات تلگرام" : "خرید اشتراک در بات تلگرام") + '</a>'
+    + '<ol class="flow">'
+    + '<li><b>در بات، شماره کارت را می‌بینی</b> و ۴۰ هزار تومان را کارت‌به‌کارت می‌کنی. نام صاحب کارت: <b>امیر اسلامی‌نژاد</b> — قبل از واریز حتماً چک کن.</li>'
+    + '<li><b>عکس رسید را برای بات می‌فرستی</b> تا سفارشت ثبت شود.</li>'
+    + '<li><b>بعد از تأیید مدیر،</b> اشتراک روی حساب تلگرامت آماده می‌شود؛ با کد ورود بات وارد سایت می‌شوی و اشتراک فعال می‌شود. <b>مدت اشتراک از همان اولین ورود شروع می‌شود، نه از زمان خرید.</b></li>'
+    + '</ol>';
 }
+function renderBuy(){
+  var box = $("buyState");
+  if(!box) return;
+  var st = subStatus();
+  if(isLoggedIn() && st === "active"){
+    box.innerHTML = '<div class="status-box"><h3>اشتراک حرفه‌ای‌ات فعال است</h3>'
+      + '<p>تا ' + faDate(state.sub.expiresAt) + ' (' + FA_NUM(daysLeft()) + ' روز دیگر) اعتبار دارد. '
+      + 'هر حساب در هر لحظه فقط یک اشتراک دارد، پس خرید دوباره تا وقتی این اشتراک تمام نشده ممکن نیست؛ '
+      + 'تمدید بعد از پایانش از همین بات باز می‌شود.</p></div>'
+      + '<a class="btn btn-primary" href="#account">حساب من</a> '
+      + '<a class="btn btn-ghost" href="#pro-tools">ابزارهای حرفه‌ای</a>';
+    return;
+  }
+  if(isLoggedIn() && st === "pending"){
+    box.innerHTML = '<div class="status-box warn"><h3>اشتراکت در انتظار تأیید است</h3>'
+      + '<p>اگر رسید را برای بات فرستاده‌ای، منتظر تأیید مدیر بمان. به‌محض تأیید، اشتراکت فعال می‌شود '
+      + 'و مدتش از همان لحظه شروع می‌شود؛ چیزی از آن کم نمی‌شود. وضعیت را از اینجا تازه کن یا در بات '
+      + 'دستور <span class="mono" dir="ltr">/status</span> را بزن.</p></div>'
+      + '<button class="btn btn-primary" type="button" id="buyRefresh">به‌روزرسانی وضعیت</button> '
+      + '<a class="btn btn-ghost" href="https://t.me/' + BOT_USERNAME + '" target="_blank" rel="noopener">رفتن به بات تلگرام</a>';
+    $("buyRefresh").addEventListener("click", function(){
+      var b = this;
+      b.disabled = true;
+      b.textContent = "در حال بررسی…";
+      checkStatus(function(){ renderBuy(); });
+    });
+    return;
+  }
+  var renew = isLoggedIn() && st === "expired";
+  var head = renew
+    ? '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">اشتراکت تمام شده؛ تمدیدش کن</h3>'
+      + '<p style="color:var(--muted);margin:0 0 18px">اشتراک قبلی‌ات تا ' + faDate(state.sub.expiresAt)
+      + ' بود. با تمدید، یک ماه دیگر همه امکانات حرفه‌ای روی همین حساب تلگرامت فعال می‌شود.</p>'
+    : '<h3 style="margin:0 0 6px;font-size:1.15rem;font-weight:900">اشتراک ماهانه حرفه‌ای</h3>'
+      + '<p style="color:var(--muted);margin:0 0 18px">فقط یک پلن داریم: ماهانه ۴۰ هزار تومان. خرید در بات '
+      + 'تلگرام انجام می‌شود و اشتراک به حساب تلگرامت وصل می‌شود؛ هر حساب در هر لحظه فقط یک اشتراک دارد.</p>';
+  var note = isLoggedIn()
+    ? '<p class="auth-note">وارد حساب '
+      + (state.account.username
+          ? '<span class="mono" dir="ltr">@' + esc(state.account.username) + '</span>'
+          : 'تلگرامت')
+      + ' هستی؛ اشتراک روی همین حساب فعال می‌شود. با حساب دیگری خرید نکن.</p>'
+    : '<p class="auth-note">خرید را با همان حساب تلگرامی انجام بده که می‌خواهی با آن وارد سایت شوی؛ '
+      + 'بعد از تأیید رسید، از بخش <a href="#login">ورود با تلگرام</a> وارد شو تا اشتراکت فعال شود. '
+      + 'شماره کارت فقط داخل بات نمایش داده می‌شود.</p>';
+  box.innerHTML = head + buyFlowHtml(renew) + note;
+}
+
+/* --- اعمال وضعیت حساب/اشتراک روی کل صفحه --- */
 function applyProUI(){
   document.body.classList.toggle("is-pro", state.pro);
   Array.prototype.forEach.call(document.querySelectorAll("[data-pro-badge]"), function(b){
@@ -2787,23 +2813,34 @@ function applyProUI(){
   });
   $("breakdown").classList.toggle("locked", !state.pro);
   if(lastBreakdown) renderBreakdown(lastBreakdown);
-  if(state.pro){
-    $("navAuth").innerHTML = '<span class="nav-user"><span class="pro-badge">حرفه‌ای فعال</span>'
+  var nav = $("navAuth");
+  if(!isLoggedIn()){
+    nav.innerHTML = '<a class="btn btn-ghost btn-sm hide-m" href="#login">ورود با تلگرام</a> '
+      + '<a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>';
+    $("proCta").textContent = "خرید اشتراک در تلگرام";
+    $("proCta").setAttribute("href", "#buy");
+  } else if(state.pro){
+    nav.innerHTML = '<span class="nav-user"><span class="pro-badge">حرفه‌ای فعال</span>'
       + '<span class="hide-m" style="color:var(--muted);font-size:.85rem">' + FA_NUM(daysLeft()) + ' روز مانده</span></span> '
       + '<a class="btn btn-primary btn-sm" href="#account">حساب من</a> '
       + '<button class="btn btn-ghost btn-sm hide-m" type="button" id="logoutBtn">خروج</button>';
     $("logoutBtn").addEventListener("click", logout);
     $("proCta").textContent = "اشتراک حرفه‌ای تو فعال است";
     $("proCta").setAttribute("href", "#pro-tools");
-    updateSuccessText();
   } else {
-    $("navAuth").innerHTML = '<a class="btn btn-ghost btn-sm hide-m" href="#activate">فعال‌سازی با کد</a> '
-      + '<a class="btn btn-primary btn-sm" href="#buy">خرید اشتراک</a>';
-    $("proCta").textContent = "خرید اشتراک در تلگرام";
+    var nm = state.account.name
+      || (state.account.username ? "@" + state.account.username : "حساب من");
+    nav.innerHTML = '<span class="nav-user hide-m"><span class="u-name">' + esc(nm) + '</span></span> '
+      + '<a class="btn btn-ghost btn-sm" href="#account">حساب من</a> '
+      + '<a class="btn btn-primary btn-sm" href="#buy">'
+      + (subStatus() === "expired" ? "تمدید اشتراک" : "خرید اشتراک") + '</a>';
+    $("proCta").textContent = subStatus() === "expired" ? "تمدید اشتراک در تلگرام" : "خرید اشتراک در تلگرام";
     $("proCta").setAttribute("href", "#buy");
   }
-  $("tabAccount").hidden = !state.pro;
+  $("tabLogin").hidden = isLoggedIn();
+  $("tabAccount").hidden = !isLoggedIn();
   renderAccount();
+  renderBuy();
   renderCats();
   renderStyleChips();
   renderLibFilters();
@@ -2811,22 +2848,6 @@ function applyProUI(){
 }
 
 /* ---------- account panel (حساب من) ---------- */
-var AI_DAILY_LIMIT = 15;
-
-function normalizePhone(raw){
-  var s = String(raw || "")
-    .replace(/[۰-۹]/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(d); })
-    .replace(/[٠-٩]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩".indexOf(d); })
-    .replace(/[\s\-()]+/g, "");
-  if(s.indexOf("+98") === 0) s = "0" + s.slice(3);
-  else if(s.indexOf("0098") === 0) s = "0" + s.slice(4);
-  else if(/^98\d{10}$/.test(s)) s = "0" + s.slice(2);
-  return /^09\d{9}$/.test(s) ? s : "";
-}
-function validEmail(raw){
-  var s = String(raw || "").trim().toLowerCase();
-  return (s.length <= 120 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) ? s : "";
-}
 function aiUsage(){
   var sub = state.sub || {};
   var limit = (typeof sub.aiLimit === "number" && sub.aiLimit > 0) ? sub.aiLimit : AI_DAILY_LIMIT;
@@ -2837,34 +2858,79 @@ function aiUsage(){
   return { limit: limit, used: used, remaining: remaining };
 }
 function renderAccount(){
-  var sub = state.sub;
   var usage = aiUsage();
-  if(state.pro){
-    $("aiQuota").textContent = usage.used !== null
-      ? "امروز " + FA_NUM(usage.used) + " از " + FA_NUM(usage.limit) + " بار استفاده شده"
-      : "سهمیه روزانه: " + FA_NUM(usage.limit) + " بار";
-  }
-  if(!sub) return;
-  var name = clean(sub.name || "");
-  $("acctName").textContent = name ? name : "حساب من";
+  $("aiQuota").textContent = state.pro
+    ? (usage.used !== null
+        ? "امروز " + FA_NUM(usage.used) + " از " + FA_NUM(usage.limit) + " بار استفاده شده"
+        : "سهمیه روزانه: " + FA_NUM(usage.limit) + " بار")
+    : "";
+  if(!isLoggedIn()) return;
+  var name = clean(state.account.name || "");
+  var username = clean(state.account.username || "");
+  var st = subStatus();
+  $("acctName").textContent = name || "حساب من";
   $("acctAvatar").textContent = name ? name.charAt(0) : "پ";
-  $("acctSub").textContent = "اشتراک حرفه‌ای پرامپتینو · پلن " + planLabel(sub.plan);
-  $("acctPlanBadge").textContent = state.pro ? "حرفه‌ای فعال" : "اشتراک غیرفعال";
-  var days = (typeof sub.daysRemaining === "number") ? sub.daysRemaining : daysLeft();
-  $("acctDays").textContent = FA_NUM(days) + " روز";
-  $("acctExpires").textContent = "تاریخ پایان: " + faDate(sub.expiresAt);
-  $("acctAiUsed").textContent = (usage.used !== null ? FA_NUM(usage.used) : "—") + " از " + FA_NUM(usage.limit) + " بار";
-  $("acctAiBar").style.width = usage.used !== null
-    ? Math.min(100, Math.round(100 * usage.used / usage.limit)) + "%" : "0";
-  $("acctAiLeft").textContent = usage.remaining !== null
-    ? (usage.remaining > 0
-        ? "امروز " + FA_NUM(usage.remaining) + " بار دیگر می‌توانی از بهبود با هوش مصنوعی استفاده کنی"
-        : "سهمیه امروز تمام شده؛ فردا از نو شارژ می‌شود")
-    : "سهمیه روزانه هر اشتراک " + FA_NUM(usage.limit) + " بار است";
-  $("acctDevices").textContent = (deviceCount !== null ? FA_NUM(deviceCount) : "۱") + " از " + FA_NUM(deviceLimit);
-  $("acctPlan").textContent = planLabel(sub.plan);
-  $("acctPhone").textContent = sub.phone ? FA_NUM(sub.phone) : "ثبت نشده";
-  $("acctEmail").textContent = sub.email ? sub.email : "ثبت نشده";
+  $("acctSub").textContent = (username ? "@" + username + " · " : "")
+    + (st === "active" ? "اشتراک حرفه‌ای فعال"
+       : st === "pending" ? "اشتراک در انتظار تأیید"
+       : st === "expired" ? "اشتراک تمام‌شده" : "حساب رایگان");
+  $("acctPlanBadge").textContent = st === "active" ? "حرفه‌ای فعال"
+    : st === "pending" ? "در انتظار تأیید"
+    : st === "expired" ? "اشتراک تمام‌شده" : "رایگان";
+  if(st === "active"){
+    var days = (state.sub && typeof state.sub.daysRemaining === "number")
+      ? state.sub.daysRemaining : daysLeft();
+    $("acctDays").textContent = FA_NUM(days) + " روز";
+    $("acctExpires").textContent = "تاریخ پایان: " + faDate(state.sub.expiresAt);
+  } else if(st === "pending"){
+    $("acctDays").textContent = "در انتظار تأیید";
+    $("acctExpires").textContent = "بعد از تأیید مدیر، مدت اشتراک از همان لحظه شروع می‌شود";
+  } else if(st === "expired"){
+    $("acctDays").textContent = "تمام شده";
+    $("acctExpires").textContent = "پایان اشتراک قبلی: " + faDate(state.sub.expiresAt)
+      + " — تمدید از بات ممکن است";
+  } else {
+    $("acctDays").textContent = "بدون اشتراک";
+    $("acctExpires").textContent = "با خرید اشتراک، همه ابزارهای حرفه‌ای باز می‌شوند";
+  }
+  if(state.pro){
+    $("acctAiUsed").textContent = (usage.used !== null ? FA_NUM(usage.used) : "—")
+      + " از " + FA_NUM(usage.limit) + " بار";
+    $("acctAiBar").style.width = usage.used !== null
+      ? Math.min(100, Math.round(100 * usage.used / usage.limit)) + "%" : "0";
+    $("acctAiLeft").textContent = usage.remaining !== null
+      ? (usage.remaining > 0
+          ? "امروز " + FA_NUM(usage.remaining) + " بار دیگر می‌توانی از بهبود با هوش مصنوعی استفاده کنی"
+          : "سهمیه امروز تمام شده؛ فردا از نو شارژ می‌شود")
+      : "سهمیه روزانه هر اشتراک " + FA_NUM(usage.limit) + " بار است";
+  } else {
+    $("acctAiUsed").textContent = "ویژه حرفه‌ای";
+    $("acctAiBar").style.width = "0";
+    $("acctAiLeft").textContent = "با اشتراک حرفه‌ای روزانه تا " + FA_NUM(AI_DAILY_LIMIT)
+      + " بار بهبود با هوش مصنوعی داری";
+  }
+  $("acctDevices").textContent = (deviceCount !== null ? FA_NUM(deviceCount) : "۱")
+    + " از " + FA_NUM(deviceLimit);
+  $("acctTg").textContent = username ? "@" + username : (name || "حساب تلگرام");
+  $("acctStatus").textContent = st === "active" ? "فعال"
+    : st === "pending" ? "در انتظار تأیید مدیر"
+    : st === "expired" ? "تمام‌شده" : "نداری";
+  $("acctStatusSub").textContent = st === "active"
+      ? "هر حساب فقط یک اشتراک دارد؛ تمدید بعد از پایان ممکن است"
+    : st === "pending" ? "به‌محض تأیید، اشتراک فعال می‌شود"
+    : st === "expired" ? "همین حالا از بات تمدیدش کن"
+    : "خرید از بات تلگرام، بدون درگاه پرداخت";
+  $("acctPlan").textContent = st === "none" ? "رایگان" : planLabel(state.sub.plan);
+  $("acctPlanSub").textContent = st === "active"
+    ? "تمدید بعد از پایان اشتراک، از بات تلگرام"
+    : "اشتراک فقط ماهانه و ۴۰ هزار تومان است";
+  var buyBtn = $("acctBuyBtn");
+  if(st === "active" || st === "pending"){
+    buyBtn.hidden = true;
+  } else {
+    buyBtn.hidden = false;
+    buyBtn.textContent = st === "expired" ? "تمدید اشتراک" : "خرید اشتراک";
+  }
 }
 
 function histCatTitle(h){
@@ -3000,26 +3066,20 @@ $("histFilter").addEventListener("change", renderAccountHistory);
 $("acctRefresh").addEventListener("click", function(){
   $("acctStatusNote").textContent = "در حال به‌روزرسانی اطلاعات حساب…";
   checkStatus(function(ok){
+    if(!isLoggedIn()) return;
     $("acctStatusNote").textContent = ok
       ? "اطلاعات حساب به‌روز شد."
-      : "اتصال به سرور اشتراک برقرار نشد؛ اطلاعات نمایش‌داده‌شده آخرین وضعیت ذخیره‌شده روی این دستگاه است.";
+      : "اتصال به سرور حساب برقرار نشد؛ اطلاعات نمایش‌داده‌شده آخرین وضعیت ذخیره‌شده روی این دستگاه است.";
     renderAccount();
     renderAccountHistory();
   });
-});
-$("acctLogoutBtn").addEventListener("click", requestLogout);
-$("tabAccount").addEventListener("click", function(){
-  showPro("account");
-  history.replaceState(null, "", "#account");
 });
 
 /* ---------- routing ---------- */
 function paneForHash(hash){
   if(hash === "#buy" || hash === "#signup") return "buy";
-  if(hash === "#activate" || hash === "#login")
-    return state.pro && state.sub && state.sub.sessionToken ? "success" : "code";
-  if(hash === "#account")
-    return state.pro ? "account" : "code";
+  if(hash === "#login" || hash === "#activate") return isLoggedIn() ? "account" : "login";
+  if(hash === "#account") return isLoggedIn() ? "account" : "login";
   return null;
 }
 document.addEventListener("click", function(e){
@@ -3030,7 +3090,8 @@ document.addEventListener("click", function(e){
   if(pane){
     e.preventDefault();
     showPro(pane);
-    history.replaceState(null, "", hash === "#signup" ? "#buy" : hash === "#login" ? "#activate" : hash);
+    history.replaceState(null, "",
+      pane === "account" ? "#account" : pane === "login" ? "#login" : "#buy");
   } else if(hash.length > 1){
     if(document.body.classList.contains("view-pro")){
       e.preventDefault();
@@ -3041,17 +3102,17 @@ document.addEventListener("click", function(e){
 });
 
 
-/* ---------- user data: local save for everyone, server sync for subscribers ----------
-   رایگان: همه اطلاعات فقط روی همین دستگاه ذخیره می‌شود و هیچ درخواستی ارسال نمی‌شود.
-   مشترک: همان داده با نشست اشتراک روی سرور (Google Sheets) همگام می‌شود تا روی
-   دستگاه جدید برگردد. sessionToken هیچ‌وقت جزو داده همگام‌شده نیست. */
+/* ---------- user data: local save for everyone, server sync when logged in ----------
+   واردنشده: همه اطلاعات فقط روی همین دستگاه ذخیره می‌شود و هیچ درخواستی ارسال نمی‌شود.
+   واردشده با تلگرام: همان داده با نشست حساب روی سرور (Google Sheets) همگام می‌شود تا
+   روی دستگاه جدید برگردد. token نشست هیچ‌وقت جزو داده همگام‌شده نیست. */
 var USERDATA_KEY = "promptino_userdata_v1";
 var uiReady = false;
 var pendingDraft = null;
 var syncTimer = null, syncRetryTimer = null;
 var syncDirty = false, syncBusy = false, syncReady = false;
 
-function hasSession(){ return !!(state.pro && state.sub && state.sub.sessionToken && PROMPTINO_API_URL); }
+function hasSession(){ return !!(isLoggedIn() && PROMPTINO_API_URL); }
 function clipStr(s, n){ return String(s || "").slice(0, n); }
 
 function currentDraft(){
@@ -3274,7 +3335,7 @@ function jsonpRequest(action, params, timeoutMs, done){
   window[cbName] = function(data){ finish(data, null); };
   script.onerror = function(){ finish(null, "network"); };
   var qs = "action=" + encodeURIComponent(action)
-         + "&token=" + encodeURIComponent(state.sub.sessionToken);
+         + "&token=" + encodeURIComponent(state.account.token);
   Object.keys(params || {}).forEach(function(k){
     qs += "&" + k + "=" + encodeURIComponent(params[k]);
   });
@@ -3282,11 +3343,7 @@ function jsonpRequest(action, params, timeoutMs, done){
   script.src = PROMPTINO_API_URL + sep + qs + "&callback=" + cbName;
   document.head.appendChild(script);
 }
-function syncSessionExpired(){
-  if(state.sub){ state.sub.sessionToken = ""; saveSub(); }
-  syncDirty = false; syncReady = false;
-  setSyncStatus("err", "برای همگام‌سازی کد تازه بگیر");
-}
+function syncSessionExpired(){ sessionExpired(); }
 function syncPull(){
   if(!hasSession()){ setSyncStatus("", ""); return; }
   setSyncStatus("busy", "در حال همگام‌سازی…");
@@ -3327,7 +3384,7 @@ function syncPull(){
   });
 }
 function scheduleSync(delay){
-  if(!hasSession()) return;      /* کاربر رایگان هیچ درخواستی نمی‌فرستد */
+  if(!hasSession()) return;      /* کاربر واردنشده هیچ درخواستی نمی‌فرستد */
   syncDirty = true;
   if(!syncReady) return;         /* تا داده سرور نیامده، چیزی رویش نوشته نمی‌شود */
   setSyncStatus("busy", "در حال همگام‌سازی…");
@@ -3400,7 +3457,7 @@ if(themeMq.addEventListener) themeMq.addEventListener("change", syncThemeToggle)
 syncThemeToggle();
 
 /* ---------- init ---------- */
-restoreSub();
+restoreAccount();
 restoreLocalData();
 renderFields();
 applyDraft();
