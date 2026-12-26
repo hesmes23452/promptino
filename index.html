@@ -192,10 +192,17 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .promptHistory{margin-top:20px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;display:none}
   .promptHistory.show{display:block}
   .promptHistory h3{margin:0 0 10px;font-size:.92rem;color:var(--panel-muted)}
-  .hist-item{display:flex;width:100%;align-items:center;gap:10px;background:none;border:none;color:var(--panel-ink);
+  .hist-row{display:flex;align-items:center;gap:2px}
+  .hist-item{display:flex;flex:1;min-width:0;align-items:center;gap:10px;background:none;border:none;color:var(--panel-ink);
     text-align:right;padding:10px 8px;border-radius:10px;font-size:.92rem;min-height:44px}
   .hist-item:hover{background:rgba(255,255,255,.07)}
+  .hist-item span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .hist-item time{color:var(--panel-muted);font-size:.8rem;margin-inline-start:auto;white-space:nowrap}
+  .hist-del{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+    background:none;border:none;border-radius:10px;color:var(--panel-muted)}
+  .hist-del:hover{background:rgba(255,255,255,.07);color:#f0856f}
+  .hist-del svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .btn .hist-del-ic{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
   /* library */
   .lib-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
@@ -277,8 +284,11 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .share-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .share-btn-nav{background:var(--accent-soft);color:var(--accent)}
   .share-btn-nav:hover{filter:brightness(.97)}
-  .share-btn-foot{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
-  .share-btn-foot:hover{border-color:var(--accent);color:var(--accent)}
+  /* اشتراک‌گذاری فوتر هم‌سبک بقیه لینک‌های فوتر است، نه یک باکس جدا */
+  .share-btn-foot{background:none;border:none;color:var(--muted);font-size:inherit;font-weight:700;
+    padding:9px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+  .share-btn-foot svg{width:16px;height:16px}
+  .share-btn-foot:hover{color:var(--accent);background:var(--surface2)}
   .share-pop{position:fixed;z-index:70;width:min(280px,calc(100vw - 24px));background:var(--surface);
     border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:10px}
   .share-pop[hidden]{display:none}
@@ -300,6 +310,24 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
     font-weight:800;padding:13px 24px;border-radius:999px;box-shadow:var(--shadow);z-index:60;
     opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}
   .toast.show{opacity:1;transform:none}
+  .toast.has-action{display:flex;align-items:center;gap:16px;padding-inline-start:22px;padding-inline-end:10px}
+  .toast.has-action.show{pointer-events:auto}
+  .toast .toast-action{background:none;border:none;color:#2dd4bf;font-weight:900;font-size:.95rem;
+    min-height:44px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+  .toast .toast-action:hover{background:rgba(45,212,191,.16)}
+
+  /* تأیید درون‌صفحه‌ای (پاک کردن همه) */
+  .confirm-pop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;
+    padding:20px;background:rgba(10,8,26,.55)}
+  .confirm-pop[hidden]{display:none}
+  .confirm-card{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);max-width:400px;width:100%;padding:24px}
+  .confirm-card h3{margin:0 0 8px;font-size:1.12rem;font-weight:900}
+  .confirm-card p{margin:0 0 20px;color:var(--muted);line-height:1.9}
+  .confirm-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .confirm-actions .btn{flex:1}
+  .btn-danger{background:var(--danger);color:#fff;border-color:transparent}
+  .btn-danger:hover{filter:brightness(1.07)}
 
   /* ---------- pro / locks / ads ---------- */
   .lock-ic{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -399,8 +427,9 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
   .bd-lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:10px}
   .breakdown.locked .bd-lock{display:flex}
   .bd-lock p{margin:0;font-size:.88rem;font-weight:700}
-  .hist-tools{display:none;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-  body.is-pro .hist-tools{display:flex}
+  .hist-tools{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+  #exportHistory{display:none}
+  body.is-pro #exportHistory{display:inline-flex}
   .lib-card.pro-card{border-color:var(--amber)}
   .lib-card .lock-veil{position:relative}
   .lib-card.locked p{filter:blur(4px);user-select:none}
@@ -817,7 +846,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
           <h3>پرامپت‌های ساخته‌شده اخیر</h3>
           <div class="hist-tools">
             <button class="btn btn-panel btn-sm" id="exportHistory" type="button">خروجی گرفتن از همه</button>
-            <button class="btn btn-panel btn-sm" id="clearHistory" type="button">پاک کردن تاریخچه</button>
+            <button class="btn btn-panel btn-sm" id="clearHistory" type="button">پاک کردن همه</button>
           </div>
           <div id="historyList"></div>
         </div>
@@ -1087,7 +1116,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
       <a href="#faq">پرسش‌ها</a>
       <a href="https://t.me/Promptino_Bot" target="_blank" rel="noopener">بات تلگرام <span class="mono" dir="ltr">@Promptino_Bot</span></a>
       <a href="https://t.me/Promptino_Channel" target="_blank" rel="noopener">کانال تلگرام <span class="mono" dir="ltr">@Promptino_Channel</span></a>
-      <button class="btn btn-sm share-btn share-btn-foot" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
+      <button class="share-btn share-btn-foot" type="button" data-share-btn aria-haspopup="true" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
         برای دوستت بفرست
       </button>
@@ -1260,6 +1289,7 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
                 <input id="histSearch" type="search" maxlength="80" placeholder="جست‌وجو در پرامپت‌های من…" aria-label="جست‌وجو در پرامپت‌های ساخته‌شده" />
               </div>
               <select id="histFilter" aria-label="فیلتر دسته‌بندی پرامپت‌های من"></select>
+              <button class="btn btn-danger-ghost btn-sm" id="clearHistoryPanel" type="button" hidden>پاک کردن همه</button>
             </div>
             <div id="histPanelList"></div>
           </div>
@@ -1294,6 +1324,17 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+
+<div class="confirm-pop" id="confirmPop" hidden>
+  <div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <h3 id="confirmTitle">پاک کردن همه پرامپت‌ها؟</h3>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-danger btn-sm" id="confirmYes" type="button">پاک کردن همه</button>
+      <button class="btn btn-ghost btn-sm" id="confirmNo" type="button">انصراف</button>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -1852,6 +1893,49 @@ var promptHistory = [];
 var aiPromptText = "";
 var aiBusy = false;
 var favorites = {};
+/* نشانه‌های حذف تاریخچه (tombstone): تا پرامپت حذف‌شده از نسخه سرور یا
+   دستگاه دیگر برنگردد. k: کلید آیتم -> زمان حذف، r: کلید -> زمان برگرداندن
+   (undo)، c: زمان «پاک کردن همه»، cu: زمان برگرداندن پاک‌کردن همه.
+   این داده همراه بقیه اطلاعات کاربر ذخیره و همگام می‌شود و در merge
+   همگام‌سازی آیتم‌های حذف‌شده از هر دو طرف فیلتر می‌شوند. علاقه‌مندی‌ها
+   (پرامپت‌های کتابخانه) از تاریخچه مستقل‌اند و اینجا دست نمی‌خورند. */
+var histDel = { k:{}, r:{}, c:0, cu:0 };
+function newHistId(){
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+/* کلید پایدار آیتم‌های قدیمی که id ندارند: از روی فیلدهایی ساخته می‌شود که
+   در نسخه محلی و نسخه همگام‌شده سرور یکسان‌اند (برش‌ها طوری‌اند که کوتاه‌سازی
+   نسخه همگام‌سازی نتیجه را عوض نکند) تا روی همه دستگاه‌ها یک کلید بدهد. */
+function histDerivedKey(t, topicOrText, ts, time){
+  var s = String(t || "").slice(0, 50) + "|" + (Number(ts) || 0) + "|"
+        + String(topicOrText || "").slice(0, 60) + "|" + String(time || "");
+  var hash = 5381;
+  for(var i = 0; i < s.length; i++) hash = ((hash << 5) + hash + s.charCodeAt(i)) >>> 0;
+  return "h" + hash.toString(36);
+}
+function histKeyOfSerialized(h){
+  if(h && typeof h.id === "string" && h.id) return h.id;
+  var topic = (h && h.inp && h.inp.v && typeof h.inp.v.topic === "string")
+    ? h.inp.v.topic : (h ? h.p : "");
+  return histDerivedKey(h && h.t, topic, h && h.ts, h && h.time);
+}
+function ensureHistId(h){
+  if(!h.id){
+    var topic = (h.inputs && h.inputs.v && typeof h.inputs.v.topic === "string")
+      ? h.inputs.v.topic : (h.prompts ? h.prompts.pro : "");
+    h.id = histDerivedKey(h.title, topic, h.ts, h.time);
+  }
+  return h.id;
+}
+function histIsDeleted(key, ts){
+  var deletedAt = histDel.k[key] || 0;
+  var revivedAt = histDel.r[key] || 0;
+  if(deletedAt && revivedAt <= deletedAt) return true;
+  /* پاک‌کردن همه فقط پرامپت‌هایی را می‌گیرد که قبل از آن ساخته شده‌اند؛
+     پرامپت تازه‌ای که بعدش ساخته شود نمی‌میرد */
+  if(histDel.c > histDel.cu && ts && ts < histDel.c && revivedAt <= histDel.c) return true;
+  return false;
+}
 /* ---------- Promptino account config ----------
    حساب سایت = حساب تلگرام: ورود با کد یک‌بارمصرف بات، خرید اشتراک هم در
    همان بات (کارت‌به‌کارت + تأیید مدیر). سرور Apps Script (آدرس Web App
@@ -2342,7 +2426,7 @@ function generate(){
 
   var now = new Date();
   var time = FA_NUM(now.getHours()) + ":" + FA_NUM(String(now.getMinutes()).padStart(2,"0"));
-  promptHistory.unshift({ title:d.cat.title + " — " + d.v[reqField.id].slice(0,42), prompts:state.prompts, q:q, bd:bd, time:time,
+  promptHistory.unshift({ id:newHistId(), title:d.cat.title + " — " + d.v[reqField.id].slice(0,42), prompts:state.prompts, q:q, bd:bd, time:time,
     ts: now.getTime(),
     inputs:{ cat:state.cat, v:d.v, goal:d.goal, tone:state.tone, length:state.length, lang:state.lang, count:state.count } });
   promptHistory = promptHistory.slice(0, state.pro ? 200 : 6);
@@ -2367,15 +2451,21 @@ function regenerateSilent(){
   renderBreakdown(qualityBreakdown(d));
 }
 
+var TRASH_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M6 7l1 13a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
+
 function renderHistory(){
   if(!promptHistory.length){ $("promptHistory").classList.remove("show"); $("historyList").innerHTML=""; return; }
   $("promptHistory").classList.add("show");
   $("historyList").innerHTML = promptHistory.map(function(h,i){
-    return '<button type="button" class="hist-item" data-i="'+i+'"><span>'+esc(h.title)+'</span><time>'+h.time+'</time></button>';
+    return '<div class="hist-row">'
+      + '<button type="button" class="hist-item" data-i="'+i+'"><span>'+esc(h.title)+'</span><time>'+h.time+'</time></button>'
+      + '<button type="button" class="hist-del" data-hdel="'+i+'" aria-label="حذف این پرامپت از تاریخچه" title="حذف">'+TRASH_SVG+'</button>'
+      + '</div>';
   }).join("");
-  Array.prototype.forEach.call($("historyList").children, function(btn){
+  Array.prototype.forEach.call($("historyList").querySelectorAll(".hist-item"), function(btn){
     btn.addEventListener("click", function(){
       var h = promptHistory[Number(btn.dataset.i)];
+      if(!h) return;
       state.lastData = (h.inputs && h.inputs.cat === state.cat)
         ? { cat: catById(h.inputs.cat), v: h.inputs.v || {}, goal: h.inputs.goal || "" } : null;
       state.prompts = h.prompts;
@@ -2385,16 +2475,127 @@ function renderHistory(){
       showPrompt();
     });
   });
+  Array.prototype.forEach.call($("historyList").querySelectorAll("[data-hdel]"), function(btn){
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      deleteHistoryItem(Number(btn.dataset.hdel));
+    });
+  });
 }
+
+/* حذف یک پرامپت از تاریخچه با امکان برگرداندن؛ نشانه حذف هم ذخیره و همگام
+   می‌شود تا آیتم از سرور یا دستگاه دیگر برنگردد */
+function deleteHistoryItem(index){
+  var h = promptHistory[index];
+  if(!h) return;
+  var key = ensureHistId(h);
+  promptHistory.splice(index, 1);
+  histDel.k[key] = Date.now();
+  renderHistory();
+  renderAccountHistory();
+  persistAndSync();
+  scheduleSync(700);
+  toastUndo("پرامپت از تاریخچه حذف شد", function(){
+    histDel.r[key] = Date.now();
+    if(!promptHistory.some(function(x){ return ensureHistId(x) === key; }))
+      promptHistory.splice(Math.min(index, promptHistory.length), 0, h);
+    renderHistory();
+    renderAccountHistory();
+    persistAndSync();
+    scheduleSync(700);
+    toast("پرامپت برگردانده شد");
+  });
+}
+
+/* پاک کردن همه تاریخچه: اول تأیید درون‌صفحه‌ای، بعد حذف با امکان برگرداندن.
+   زمان پاک‌کردن و کلید همه آیتم‌های فعلی نشانه حذف می‌شوند تا نسخه سرور
+   برنگردد؛ پرامپت‌هایی که بعد از پاک‌کردن ساخته شوند سر جایشان می‌مانند. */
+var confirmReturnFocus = null;
+function askClearAllHistory(fromBtn){
+  if(!promptHistory.length){ toast("تاریخچه‌ای برای پاک کردن نیست"); return; }
+  confirmReturnFocus = fromBtn || null;
+  $("confirmText").textContent = FA_NUM(promptHistory.length)
+    + " پرامپت ساخته‌شده از تاریخچه پاک می‌شود و از حساب و دستگاه‌های دیگر هم حذف می‌شود. علاقه‌مندی‌ها دست نمی‌خورند.";
+  $("confirmPop").hidden = false;
+  $("confirmNo").focus();
+}
+function closeConfirm(){
+  $("confirmPop").hidden = true;
+  if(confirmReturnFocus && confirmReturnFocus.focus) confirmReturnFocus.focus();
+  confirmReturnFocus = null;
+}
+function clearAllHistory(){
+  var removed = promptHistory.slice();
+  var now = Date.now();
+  histDel.c = now;
+  removed.forEach(function(h){ histDel.k[ensureHistId(h)] = now; });
+  promptHistory = [];
+  renderHistory();
+  renderAccountHistory();
+  persistAndSync();
+  scheduleSync(700);
+  toastUndo("همه پرامپت‌های تاریخچه پاک شد", function(){
+    var undoAt = Date.now();
+    histDel.cu = undoAt;
+    removed.forEach(function(h){ histDel.r[ensureHistId(h)] = undoAt; });
+    var seen = {};
+    promptHistory.forEach(function(h){ seen[ensureHistId(h)] = true; });
+    removed.forEach(function(h){ if(!seen[ensureHistId(h)]) promptHistory.push(h); });
+    promptHistory.sort(function(a, b){ return (b.ts || 0) - (a.ts || 0); });
+    renderHistory();
+    renderAccountHistory();
+    persistAndSync();
+    scheduleSync(700);
+    toast("تاریخچه برگردانده شد");
+  });
+}
+$("confirmYes").addEventListener("click", function(){
+  closeConfirm();
+  clearAllHistory();
+});
+$("confirmNo").addEventListener("click", closeConfirm);
+$("confirmPop").addEventListener("click", function(e){
+  if(e.target === $("confirmPop")) closeConfirm();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && !$("confirmPop").hidden) closeConfirm();
+});
 
 /* ---------- copy / download / toast ---------- */
 var toastTimer = null;
 function toast(text){
   var t = $("toast");
+  t.classList.remove("has-action");
   t.textContent = text;
   t.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+/* پیام با دکمه «برگردان» برای حذف‌های اشتباهی */
+function toastUndo(text, onUndo){
+  var t = $("toast");
+  t.textContent = "";
+  var label = document.createElement("span");
+  label.textContent = text;
+  var btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "toast-action";
+  btn.textContent = "برگردان";
+  btn.addEventListener("click", function(){
+    clearTimeout(toastTimer);
+    t.classList.remove("show");
+    t.classList.remove("has-action");
+    onUndo();
+  });
+  t.appendChild(label);
+  t.appendChild(btn);
+  t.classList.add("has-action");
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){
+    t.classList.remove("show");
+    t.classList.remove("has-action");
+  }, 6000);
 }
 
 function copyText(text, doneMsg){
@@ -3305,13 +3506,8 @@ $("exportHistory").addEventListener("click", function(){
   downloadText("my-prompts.txt", text);
   toast("فایل پرامپت‌هایت دانلود شد");
 });
-$("clearHistory").addEventListener("click", function(){
-  promptHistory = [];
-  renderHistory();
-  renderAccountHistory();
-  persistAndSync();
-  toast("تاریخچه پاک شد");
-});
+$("clearHistory").addEventListener("click", function(){ askClearAllHistory(this); });
+$("clearHistoryPanel").addEventListener("click", function(){ askClearAllHistory(this); });
 
 /* ---------- plans / period ---------- */
 function setPeriod(){
@@ -3900,6 +4096,7 @@ function renderAccountHistory(){
   filterEl.innerHTML = cats.map(function(c){
     return '<option'+(c === currentFilter ? ' selected' : '')+'>'+esc(c)+'</option>';
   }).join("");
+  $("clearHistoryPanel").hidden = !promptHistory.length;
 
   if(!promptHistory.length){
     list.innerHTML = '<div class="hist-empty"><b>هنوز پرامپتی نساخته‌ای</b>'
@@ -3933,7 +4130,8 @@ function renderAccountHistory(){
       + '<div class="h-actions">'
       + '<button type="button" class="btn btn-primary btn-sm" data-hreuse="'+r.i+'">استفاده دوباره</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" data-hcopy="'+r.i+':pro">کپی نسخه حرفه‌ای</button>'
-      + '<button type="button" class="btn btn-danger-ghost btn-sm" data-hdel="'+r.i+'">حذف</button>'
+      + '<button type="button" class="btn btn-danger-ghost btn-sm" data-hdel="'+r.i+'" aria-label="حذف این پرامپت از تاریخچه">'
+      + TRASH_SVG.replace("<svg ", '<svg class="hist-del-ic" ') + 'حذف</button>'
       + '</div></article>';
   }).join("");
   Array.prototype.forEach.call(list.querySelectorAll("[data-hcopy]"), function(btn){
@@ -3950,11 +4148,7 @@ function renderAccountHistory(){
   });
   Array.prototype.forEach.call(list.querySelectorAll("[data-hdel]"), function(btn){
     btn.addEventListener("click", function(){
-      promptHistory.splice(Number(btn.dataset.hdel), 1);
-      renderHistory();
-      renderAccountHistory();
-      persistAndSync();
-      toast("پرامپت از تاریخچه حذف شد");
+      deleteHistoryItem(Number(btn.dataset.hdel));
     });
   });
 }
@@ -4072,6 +4266,81 @@ function applyDraft(){
   if(pendingDraft.goal && c.goals.indexOf(pendingDraft.goal) !== -1) $("goal").value = pendingDraft.goal;
 }
 
+/* نشانه‌های حذف به‌صورت فشرده ذخیره می‌شوند: "کلید.زمان‌base36,کلید.زمان,..."
+   از تازه‌ترین به قدیمی‌ترین و با سقف تعداد تا داده همگام‌سازی سنگین نشود
+   (کلیدها فقط حرف و عدد کوچک‌اند، پس جداکننده‌ها امن‌اند) */
+function histDelEntries(map, cap){
+  return Object.keys(map)
+    .sort(function(a, b){ return map[b] - map[a]; })
+    .slice(0, cap)
+    .map(function(k){ return k + "." + map[k].toString(36); })
+    .join(",");
+}
+function serializeHistDel(forSync){
+  var k = histDelEntries(histDel.k, forSync ? 60 : 200);
+  var r = histDelEntries(histDel.r, forSync ? 30 : 100);
+  if(!k && !r && !histDel.c && !histDel.cu) return null;
+  var out = {};
+  if(k) out.k = k;
+  if(r) out.r = r;
+  if(histDel.c) out.c = histDel.c.toString(36);
+  if(histDel.cu) out.cu = histDel.cu.toString(36);
+  return out;
+}
+function parseHistDel(raw){
+  var out = { k:{}, r:{}, c:0, cu:0 };
+  if(!raw || typeof raw !== "object") return out;
+  [["k", out.k], ["r", out.r]].forEach(function(pair){
+    var str = raw[pair[0]];
+    if(typeof str !== "string" || !str) return;
+    str.split(",").slice(0, 300).forEach(function(e){
+      var dot = e.lastIndexOf(".");
+      if(dot <= 0) return;
+      var key = e.slice(0, dot);
+      var ts = parseInt(e.slice(dot + 1), 36);
+      if(/^[a-z0-9]+$/.test(key) && ts > 0 && ts > (pair[1][key] || 0)) pair[1][key] = ts;
+    });
+  });
+  var c = parseInt(raw.c, 36); if(c > 0) out.c = c;
+  var cu = parseInt(raw.cu, 36); if(cu > 0) out.cu = cu;
+  return out;
+}
+function pruneHistDelMemory(){
+  function cap(map, limit, dropPairedDeletion){
+    var keys = Object.keys(map);
+    if(keys.length <= limit) return;
+    keys.sort(function(a, b){ return map[b] - map[a]; });
+    keys.slice(limit).forEach(function(key){
+      var v = map[key];
+      delete map[key];
+      /* اگر نشانه برگرداندن حذف شود ولی نشانه حذفش بماند، پرامپت
+         برگردانده‌شده بی‌صدا دوباره حذف می‌شود؛ هر دو با هم می‌روند */
+      if(dropPairedDeletion && histDel.k[key] && histDel.k[key] < v) delete histDel.k[key];
+    });
+  }
+  cap(histDel.r, 100, true);
+  cap(histDel.k, 200, false);
+}
+function mergeHistDel(other){
+  ["k", "r"].forEach(function(f){
+    Object.keys(other[f]).forEach(function(key){
+      if(other[f][key] > (histDel[f][key] || 0)) histDel[f][key] = other[f][key];
+    });
+  });
+  if(other.c > histDel.c) histDel.c = other.c;
+  if(other.cu > histDel.cu) histDel.cu = other.cu;
+  pruneHistDelMemory();
+}
+function histDelHasLocalExtras(serverDel){
+  var found = histDel.c > serverDel.c || histDel.cu > serverDel.cu;
+  ["k", "r"].forEach(function(f){
+    Object.keys(histDel[f]).forEach(function(key){
+      if(histDel[f][key] > (serverDel[f][key] || 0)) found = true;
+    });
+  });
+  return found;
+}
+
 function buildUserData(forSync){
   var favIdx = Object.keys(favorites).slice(forSync ? -20 : -60);
   var hist = promptHistory.slice(0, forSync ? 20 : 200).map(function(h){
@@ -4086,7 +4355,8 @@ function buildUserData(forSync){
       inp = { cat:h.inputs.cat, v:iv, goal:h.inputs.goal, tone:h.inputs.tone,
               length:h.inputs.length, lang:h.inputs.lang, count:h.inputs.count };
     }
-    var item = { t: clipStr(h.title, forSync ? 50 : 90),
+    var item = { id: ensureHistId(h),
+                 t: clipStr(h.title, forSync ? 50 : 90),
                  p: inp ? "" : clipStr(h.prompts.pro, forSync ? 200 : 3600),
                  inp: inp,
                  q: h.q || 0, time: h.time || "", ts: h.ts || 0,
@@ -4115,6 +4385,7 @@ function buildUserData(forSync){
     favorites: forSync ? favIdx.map(function(i){ return Number(i); })
       : favIdx.map(function(i){ return { i: Number(i), t: clipStr(LIB[i] ? LIB[i].title : "", 70) }; }),
     history: hist,
+    histDel: serializeHistDel(forSync),
     prefs: { cat: state.cat, tone: state.tone, length: state.length, lang: state.lang,
              count: state.count, period: state.period, variant: state.variant, libFilter: state.libFilter },
     draft: draft
@@ -4138,12 +4409,23 @@ function buildUserData(forSync){
     }
     while(encodedLen() > 7000 && data.draft){ data.draft = null; }
     while(encodedLen() > 7000 && data.favorites.length) data.favorites.shift();
+    /* نشانه‌های حذف آخرین چیزی‌اند که کوتاه می‌شوند؛ وگرنه پرامپت حذف‌شده
+       از نسخه سرور برمی‌گردد. از قدیمی‌ترین نشانه شروع می‌شود. */
+    function dropOldestTombstone(field, keep){
+      var parts = data.histDel[field].split(",");
+      if(parts.length <= keep) return false;
+      data.histDel[field] = parts.slice(0, parts.length - 1).join(",");
+      return true;
+    }
+    while(encodedLen() > 7000 && data.histDel && data.histDel.k && dropOldestTombstone("k", 20)){}
+    while(encodedLen() > 7000 && data.histDel && data.histDel.r && dropOldestTombstone("r", 0)){}
+    if(data.histDel && !data.histDel.r) delete data.histDel.r;
   }
   return data;
 }
 function hasMeaningfulData(data){
   return !!(data && (data.brand || (data.favorites && data.favorites.length)
-    || (data.history && data.history.length) || data.draft));
+    || (data.history && data.history.length) || data.draft || data.histDel));
 }
 function persistLocal(){
   try { localStorage.setItem(USERDATA_KEY, JSON.stringify(buildUserData(false))); } catch(e){}
@@ -4169,6 +4451,9 @@ function fillBrandInputs(){
 
 function applyUserData(data){
   if(!data || typeof data !== "object") return;
+  /* نشانه‌های حذف همیشه اجتماع گرفته می‌شوند تا حذف یا برگرداندنی که روی
+     این دستگاه ثبت شده با داده قدیمی‌تر سرور از بین نرود */
+  if(data.histDel) mergeHistDel(parseHistDel(data.histDel));
   if(data.brand && typeof data.brand === "object"){
     state.brand = {
       name: clean(data.brand.name), audience: clean(data.brand.audience),
@@ -4213,10 +4498,15 @@ function applyUserData(data){
         state.cat = keep.cat; state.tone = keep.tone; state.length = keep.length;
         state.lang = keep.lang; state.count = keep.count;
       }
-      return { title: String(h.t || "پرامپت ذخیره‌شده"), prompts: prompts, inputs: h.inp || null,
+      return { id: histKeyOfSerialized(h),
+               title: String(h.t || "پرامپت ذخیره‌شده"), prompts: prompts, inputs: h.inp || null,
                q: q, bd: bd, time: String(h.time || ""), ts: Number(h.ts) || 0 };
     });
   }
+  /* پرامپت حذف‌شده، از هر منبعی که آمده باشد، وارد تاریخچه نمی‌شود */
+  promptHistory = promptHistory.filter(function(h){
+    return !histIsDeleted(ensureHistId(h), h.ts);
+  });
   var pr = data.prefs || {};
   if(pr.cat && CATS.some(function(c){ return c.id === pr.cat; }) && (!catById(pr.cat).pro || state.pro))
     state.cat = pr.cat;
@@ -4300,17 +4590,29 @@ function syncPull(){
          دوره رایگان یا تغییری که همین حالا داده شده) به آن اضافه می‌شود */
       var local = buildUserData(false);
       var merged = data.data, extras = false;
+      /* نشانه‌های حذف دو طرف اجتماع گرفته می‌شوند و آیتم حذف‌شده از هیچ
+         طرفی برنمی‌گردد؛ اگر سرور هنوز آیتم یا نشانه قدیمی دارد، نسخه
+         اصلاح‌شده دوباره بالا فرستاده می‌شود */
+      var serverDel = parseHistDel(merged.histDel);
+      if(histDelHasLocalExtras(serverDel)) extras = true;
+      mergeHistDel(serverDel);
       var serverFav = {};
       (merged.favorites || []).forEach(function(f){ serverFav[typeof f === "number" ? f : f.i] = true; });
       var localFav = Object.keys(favorites).map(Number).filter(function(i){ return !serverFav[i]; });
       if(localFav.length){ merged.favorites = (merged.favorites || []).concat(localFav); extras = true; }
-      function histKey(h){
-        return h.t + "|" + (h.inp && h.inp.v ? String(h.inp.v.topic || "") : String(h.p || "").slice(0, 60));
-      }
+      var serverHistory = (merged.history || []).filter(function(h){
+        return h && !histIsDeleted(histKeyOfSerialized(h), Number(h.ts) || 0);
+      });
+      if(serverHistory.length !== (merged.history || []).length) extras = true;
+      merged.history = serverHistory;
       var serverHist = {};
-      (merged.history || []).forEach(function(h){ serverHist[histKey(h)] = true; });
-      var localHist = (local.history || []).filter(function(h){ return !serverHist[histKey(h)]; });
-      if(localHist.length){ merged.history = (merged.history || []).concat(localHist).slice(0, 200); extras = true; }
+      merged.history.forEach(function(h){ serverHist[histKeyOfSerialized(h)] = true; });
+      var localHist = (local.history || []).filter(function(h){
+        var key = histKeyOfSerialized(h);
+        return !serverHist[key] && !histIsDeleted(key, Number(h.ts) || 0);
+      });
+      if(localHist.length){ merged.history = merged.history.concat(localHist).slice(0, 200); extras = true; }
+      merged.histDel = serializeHistDel(false);
       if(!merged.brand && local.brand){ merged.brand = local.brand; extras = true; }
       if(local.draft) merged.draft = local.draft;
       applyUserData(merged);
