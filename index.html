@@ -993,6 +993,66 @@ try{var _t=localStorage.getItem("promptino-theme");if(_t==="light"||_t==="dark")
 </section>
 
 <!-- ============ PRO TOOLS ============ -->
+
+<section id="smart-tools" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>ابزارهای هوشمند پرامپت</h2>
+      <p>سه ابزار رایگان برای همه و سه ابزار حرفه‌ای برای مشترک‌ها؛ بدون ثبت‌نام امتحانشان کن.</p>
+    </div>
+    <div class="pro-tools-grid">
+      <div class="tool-card">
+        <h3>پرامپت‌ساز هوشمند <span class="pro-badge">رایگان</span></h3>
+        <p class="tool-desc">فقط موضوعت را بنویس؛ هدف، نقش، لحن، محدودیت و قالب خروجی خودش مشخص می‌شود.</p>
+        <div class="field"><label for="smartTopic">موضوع تو</label>
+          <input id="smartTopic" type="text" maxlength="200" placeholder="مثلاً: کپشن فروش کرم ضدآفتاب برای خانم‌ها" /></div>
+        <div class="tool-actions"><button class="btn btn-primary btn-sm" id="smartBtn" type="button">ساخت پرامپت هوشمند</button>
+        <button class="btn btn-ghost btn-sm" id="smartCopy" type="button">کپی</button></div>
+        <div class="prompt-box empty" id="smartOut" style="margin-top:10px;white-space:pre-wrap">خروجی اینجا می‌آید.</div>
+      </div>
+      <div class="tool-card">
+        <h3>تحلیل‌گر کیفیت پرامپت <span class="pro-badge">رایگان</span></h3>
+        <p class="tool-desc">هر پرامپتی داری بچسبان؛ نمره و ضعف‌هایش را با پیشنهاد اصلاح می‌گیری.</p>
+        <div class="field"><label for="anText">پرامپت تو</label>
+          <textarea id="anText" rows="4" maxlength="4000" placeholder="پرامپتت را اینجا بچسبان…"></textarea></div>
+        <div class="tool-actions"><button class="btn btn-primary btn-sm" id="anBtn" type="button">تحلیل کن</button></div>
+        <div class="prompt-box empty" id="anOut" style="margin-top:10px;white-space:pre-wrap">نتیجه تحلیل اینجا می‌آید.</div>
+      </div>
+      <div class="tool-card">
+        <h3>مقایسه دو پرامپت <span class="pro-badge">رایگان</span></h3>
+        <p class="tool-desc">دو نسخه را کنار هم بگذار و ببین کدام قوی‌تر است و چرا.</p>
+        <div class="field"><label for="cmpA">پرامپت اول</label><textarea id="cmpA" rows="3" maxlength="4000"></textarea></div>
+        <div class="field"><label for="cmpB">پرامپت دوم</label><textarea id="cmpB" rows="3" maxlength="4000"></textarea></div>
+        <div class="tool-actions"><button class="btn btn-primary btn-sm" id="cmpBtn" type="button">مقایسه کن</button></div>
+        <div class="prompt-box empty" id="cmpOut" style="margin-top:10px;white-space:pre-wrap">نتیجه مقایسه اینجا می‌آید.</div>
+      </div>
+      <div class="tool-card">
+        <h3>مترجم پرامپت <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+        <p class="tool-desc">پرامپت فارسی را به انگلیسی حرفه‌ای یا برعکس تبدیل می‌کند، با حفظ ساختار و جزئیات. از سهمیه بهبود هوش مصنوعی کم می‌شود.</p>
+        <div class="field"><label for="trText">متن پرامپت</label><textarea id="trText" rows="4" maxlength="2000"></textarea></div>
+        <div class="tool-actions">
+          <button class="btn btn-primary btn-sm" id="trEn" type="button">ترجمه به انگلیسی</button>
+          <button class="btn btn-ghost btn-sm" id="trFa" type="button">ترجمه به فارسی</button>
+          <button class="btn btn-ghost btn-sm" id="trCopy" type="button">کپی</button></div>
+        <div class="prompt-box empty" id="trOut" style="margin-top:10px;white-space:pre-wrap">ترجمه اینجا می‌آید.</div>
+      </div>
+      <div class="tool-card">
+        <h3>نسخه‌ها و خروجی <span class="pro-badge" data-pro-badge>حرفه‌ای</span></h3>
+        <p class="tool-desc">از پرامپت فعلی نسخه ذخیره کن، برگرد به نسخه‌های قبلی و خروجی JSON یا PDF بگیر.</p>
+        <div class="tool-actions">
+          <button class="btn btn-primary btn-sm" id="verSave" type="button">ذخیره نسخه فعلی</button>
+          <button class="btn btn-ghost btn-sm" id="expJson" type="button">خروجی JSON</button>
+          <button class="btn btn-ghost btn-sm" id="expPdf" type="button">خروجی PDF</button></div>
+        <div id="verList" style="margin-top:10px"></div>
+      </div>
+      <div class="tool-card">
+        <h3>امتیازدهی کتابخانه <span class="pro-badge">رایگان</span></h3>
+        <p class="tool-desc">در کتابخانه پرامپت‌های آماده، به هر پرامپت ستاره بده تا بهترین‌ها را سریع پیدا کنی. امتیازها روی دستگاهت ذخیره می‌شوند.</p>
+        <a class="btn btn-ghost btn-sm" href="#library">رفتن به کتابخانه</a>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="pro-tools" style="padding-top:8px">
   <div class="wrap">
     <div class="sec-head">
@@ -3120,6 +3180,7 @@ function renderLib(){
           ? lockCta
           : '<button type="button" class="btn btn-primary btn-sm" data-copy="'+esc(e.key)+'">کپی پرامپت</button>'
             + '<button type="button" class="btn btn-ghost btn-sm" data-use="'+esc(e.key)+'">استفاده در پرامپت‌ساز</button>')
+      + '<span class="rate-row" role="group" aria-label="امتیاز">' + [1,2,3,4,5].map(function(n){ var r=(JSON.parse(localStorage.getItem("promptino-ratings")||"{}"))[e.key]||0; return '<button type="button" class="rate-btn" data-rate="'+esc(e.key)+':'+n+'" aria-label="امتیاز '+n+'" style="background:none;border:none;cursor:pointer;font-size:18px;color:'+(n<=r?'var(--amber)':'var(--muted)')+'">★</button>'; }).join("") + '</span>'
       + '<button type="button" class="fav-btn" data-fav="'+esc(e.key)+'" aria-pressed="'+fav+'" aria-label="افزودن «'+esc(item.title)+'» به علاقه‌مندی‌ها">'
       + '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></button>'
       + '</div></article>';
@@ -5527,6 +5588,106 @@ if(menuToggle && mobileMenu){
   var onDesktop = function(e){ if(e.matches) setMenu(false, false); };
   if(desktopMq.addEventListener) desktopMq.addEventListener("change", onDesktop);
 }
+
+
+/* ---------- ابزارهای هوشمند ---------- */
+function analyzePrompt(t){
+  t=String(t||"").trim();
+  var checks=[
+    ["نقش متخصص",/نقش|تو یک|you are|act as/i.test(t),"نقش متخصص مشخص کن؛ مثلاً «تو یک کپی‌رایتر حرفه‌ای هستی»."],
+    ["هدف روشن",/هدف|می‌خواهم|باید|goal/i.test(t),"هدف نهایی را در یک جمله بنویس."],
+    ["مخاطب",/مخاطب|برای خانم|برای آقای|audience/i.test(t),"مخاطب خروجی را مشخص کن."],
+    ["قالب خروجی",/قالب|جدول|فهرست|تیتر|format|bullet/i.test(t),"قالب خروجی را بگو؛ جدول، فهرست یا پاراگراف."],
+    ["محدودیت و قوانین",/محدود|نباید|حداکثر|قوانین|avoid|limit/i.test(t),"محدودیت‌ها را بنویس؛ طول، لحن و چیزهای ممنوع."],
+    ["جزئیات کافی",t.length>=300,"جزئیات بیشتری بده؛ پرامپت کوتاه خروجی کلی می‌دهد."],
+    ["خودارزیابی",/خودارزیابی|معیار کیفیت|چک کن|review/i.test(t),"از مدل بخواه قبل از تحویل، خروجی را با معیارها چک کند."]
+  ];
+  var score=Math.round(checks.filter(function(c){return c[1];}).length/checks.length*100);
+  return {score:score,checks:checks};
+}
+function smartBuild(topic){
+  var role="متخصص تولید محتوای فارسی",goal="ساخت خروجی آماده انتشار",tone="صمیمی و مطمئن",format="تیتر، متن اصلی و دعوت به اقدام";
+  if(/کپشن|اینستاگرام|ریلز|استوری/.test(topic)){role="کپی‌رایتر اینستاگرام";goal="افزایش تعامل و فروش از اینستاگرام";format="هوک، کپشن، هشتگ و دعوت به اقدام";}
+  else if(/رزومه|مصاحبه|شغل/.test(topic)){role="مشاور کاریابی و رزومه‌نویس";goal="گرفتن مصاحبه شغلی";tone="حرفه‌ای و دقیق";format="رزومه یک‌صفحه‌ای ساخت‌یافته";}
+  else if(/مقاله|سئو|وبلاگ/.test(topic)){role="نویسنده سئو";goal="رتبه گرفتن در گوگل و جذب خواننده";format="تیترها، مقدمه، بدنه و جمع‌بندی";}
+  else if(/تصویر|عکس|لوگو/.test(topic)){role="طراح پرامپت تصویرسازی";goal="ساخت تصویر دقیق و باکیفیت";format="پرامپت انگلیسی تصویر با جزئیات نور و سبک";}
+  else if(/فروش|تبلیغ|محصول/.test(topic)){role="کپی‌رایتر فروش";goal="قانع کردن مشتری برای خرید";tone="متقاعدکننده بدون اغراق";format="تیتر، مزیت‌ها، رفع اعتراض و دعوت به اقدام";}
+  return "نقش تو: "+role+" هستی.\nموضوع: "+topic+"\nهدف: "+goal+"\nلحن: "+tone+"\nمحدودیت‌ها: ادعای بی‌اساس نساز، اغراق نکن، فارسی روان و بدون غلط بنویس.\nقالب خروجی: "+format+"\nمعیار کیفیت: قبل از تحویل، خروجی را از نظر وضوح هدف، تناسب با مخاطب و آماده بودن برای استفاده چک کن و ضعف‌ها را اصلاح کن.\nاگر اطلاعات مهمی کم است، اول سؤال‌های لازم را بپرس.";
+}
+(function(){
+  var smartOut="";
+  var sb=$("smartBtn"); if(sb) sb.addEventListener("click",function(){
+    var t=$("smartTopic").value.trim(); if(t.length<4){toast("اول موضوعت را بنویس");return;}
+    smartOut=smartBuild(t); var o=$("smartOut"); o.textContent=smartOut; o.classList.remove("empty");
+  });
+  var sc=$("smartCopy"); if(sc) sc.addEventListener("click",function(){ if(smartOut) copyText(smartOut); });
+  var ab=$("anBtn"); if(ab) ab.addEventListener("click",function(){
+    var r=analyzePrompt($("anText").value);
+    var lines=["نمره کیفیت: "+r.score+" از ۱۰۰",""];
+    r.checks.forEach(function(c){ lines.push((c[1]?"✅ ":"❌ ")+c[0]+(c[1]?"":" — "+c[2])); });
+    var o=$("anOut"); o.textContent=lines.join("\n"); o.classList.remove("empty");
+  });
+  var cb=$("cmpBtn"); if(cb) cb.addEventListener("click",function(){
+    var a=analyzePrompt($("cmpA").value), b=analyzePrompt($("cmpB").value);
+    var win=a.score===b.score?"هر دو هم‌سطح‌اند.":(a.score>b.score?"پرامپت اول قوی‌تر است.":"پرامپت دوم قوی‌تر است.");
+    var o=$("cmpOut"); o.textContent="نمره اول: "+a.score+" از ۱۰۰\nنمره دوم: "+b.score+" از ۱۰۰\n\n"+win+"\nضعف‌های اول: "+a.checks.filter(function(c){return !c[1];}).map(function(c){return c[0];}).join("، ")+"\nضعف‌های دوم: "+b.checks.filter(function(c){return !c[1];}).map(function(c){return c[0];}).join("، ");
+    o.classList.remove("empty");
+  });
+  function translate(dir){
+    if(!requirePro("مترجم پرامپت")) return;
+    var t=$("trText").value.trim(); if(t.length<10){toast("متن پرامپت را وارد کن");return;}
+    var draft=dir==="en" ? "Translate the following prompt into professional English, keeping its structure, placeholders and details exactly. Output only the translated prompt:\n\n"+t
+                          : "پرامپت زیر را به فارسی حرفه‌ای و روان ترجمه کن و ساختار، جای خالی‌ها و جزئیاتش را دقیق نگه دار. فقط متن ترجمه‌شده را بده:\n\n"+t;
+    var o=$("trOut"); o.textContent="در حال ترجمه…"; o.classList.remove("empty");
+    if(!isLoggedIn()){ o.textContent="برای ترجمه باید با حساب اشتراکی وارد باشی."; return; }
+    aiViaJsonp(draft,"ترجمه پرامپت",function(data,err){
+      o.textContent=(!err&&data&&data.ok&&data.prompt)?data.prompt:"ترجمه انجام نشد؛ دوباره تلاش کن.";
+    });
+  }
+  var te=$("trEn"); if(te) te.addEventListener("click",function(){translate("en");});
+  var tf=$("trFa"); if(tf) tf.addEventListener("click",function(){translate("fa");});
+  var tc=$("trCopy"); if(tc) tc.addEventListener("click",function(){ copyText($("trOut").textContent); });
+  function versions(){ try{return JSON.parse(localStorage.getItem("promptino-versions")||"[]");}catch(e){return[];} }
+  function renderVersions(){
+    var box=$("verList"); if(!box) return; box.innerHTML="";
+    versions().forEach(function(v,i){
+      var row=document.createElement("div"); row.style.cssText="display:flex;gap:8px;align-items:center;margin:6px 0";
+      var label=document.createElement("span"); label.textContent="نسخه "+(i+1)+" — "+v.time; label.style.flex="1";
+      var btn=document.createElement("button"); btn.className="btn btn-ghost btn-sm"; btn.textContent="کپی";
+      btn.addEventListener("click",function(){copyText(v.text);});
+      row.appendChild(label); row.appendChild(btn); box.appendChild(row);
+    });
+  }
+  var vs=$("verSave"); if(vs) vs.addEventListener("click",function(){
+    if(!requirePro("نسخه‌های پرامپت")) return;
+    var text=state.prompts?state.prompts[state.variant]:"";
+    if(!text){toast("اول یک پرامپت بساز");return;}
+    var list=versions(); list.unshift({text:text,time:new Date().toLocaleString("fa-IR")});
+    localStorage.setItem("promptino-versions",JSON.stringify(list.slice(0,20)));
+    renderVersions(); toast("نسخه ذخیره شد");
+  });
+  var ej=$("expJson"); if(ej) ej.addEventListener("click",function(){
+    if(!requirePro("خروجی JSON")) return;
+    var text=state.prompts?state.prompts[state.variant]:""; if(!text){toast("اول یک پرامپت بساز");return;}
+    downloadText("promptino-prompt.json",JSON.stringify({prompt:text,exportedAt:new Date().toISOString()},null,2),"application/json");
+  });
+  var ep=$("expPdf"); if(ep) ep.addEventListener("click",function(){
+    if(!requirePro("خروجی PDF")) return;
+    var text=state.prompts?state.prompts[state.variant]:""; if(!text){toast("اول یک پرامپت بساز");return;}
+    var w=window.open("","_blank"); if(!w){toast("پنجره باز نشد؛ اجازه پاپ‌آپ بده");return;}
+    w.document.write("<html dir='rtl' lang='fa'><head><meta charset='utf-8'><title>پرامپتینو</title></head><body style='font-family:Tahoma,sans-serif;line-height:2;padding:32px'><h2>پرامپت ساخته‌شده با پرامپتینو</h2><pre style='white-space:pre-wrap;font-family:inherit'>"+text.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"</pre><script>window.print()<\/script></body></html>");
+    w.document.close();
+  });
+  renderVersions();
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-rate]"); if(!b) return;
+    var parts=b.dataset.rate.split(":"); var key=parts.slice(0,-1).join(":"); var n=parseInt(parts[parts.length-1],10);
+    var ratings={}; try{ratings=JSON.parse(localStorage.getItem("promptino-ratings")||"{}");}catch(e){}
+    ratings[key]=n; localStorage.setItem("promptino-ratings",JSON.stringify(ratings));
+    toast("امتیازت ثبت شد");
+    if(typeof renderLib==="function") renderLib();
+  });
+})();
 
 /* ---------- init ---------- */
 restoreAccount();
